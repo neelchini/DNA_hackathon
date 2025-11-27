@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>m&lt;3m | Maternal Health</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES START HERE --- */
+        :root {
+            --primary: #FF8FA3; /* Soft Pink */
+            --secondary: #80CED7; /* Mint/Blue */
+            --pastel-green: #C3E8BD;
+            --pastel-blue: #D6E6FF;
+            --bg-color: #F7F9FC;
+            --text-color: #4A4A4A;
+            --white: #FFFFFF;
+            --danger: #FF6B6B;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+        body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 70px; }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .btn-main { background: var(--secondary); color: white; border: none; padding: 12px; width: 100%; border-radius: var(--radius); font-size: 1rem; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-main:hover { transform: translateY(-2px); opacity: 0.9; }
+        .btn-secondary { background: var(--white); border: 1px solid var(--secondary); color: var(--secondary); padding: 8px 15px; border-radius: 20px; cursor: pointer; margin-right: 5px; }
+        .btn-alert { background: var(--danger); color: white; border: none; padding: 8px 15px; border-radius: 20px; font-weight: bold; animation: pulse 2s infinite; }
+        .mt-20 { margin-top: 20px; }
+        .btn-back { background: #ddd; border:none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 20px; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+
+        /* Header */
+        #app-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: white; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+        .btn-sm { padding: 5px 10px; border-radius: 10px; border: 1px solid #ddd; background: white; cursor: pointer; }
+
+        /* Auth Page */
+        .auth-container { display: flex; min-height: 100vh; background: white; }
+        .auth-left { flex: 1; background: var(--pastel-blue); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; text-align: center; }
+        .auth-right { flex: 1; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .illustration-placeholder { width: 150px; height: 150px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--primary); font-size: 3rem; }
+
+        .tab-header { display: flex; margin-bottom: 20px; border-bottom: 2px solid #eee; }
+        .tab-btn { flex: 1; padding: 10px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #aaa; }
+        .tab-btn.active { border-bottom: 3px solid var(--primary); color: var(--primary); font-weight: bold; }
+
+        .auth-form input { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        .role-toggle { display: flex; gap: 15px; margin-bottom: 15px; }
+
+        /* Dashboard */
+        .page-section { padding: 20px; max-width: 800px; margin: 0 auto; min-height: 80vh; }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .sub-text { color: #888; font-size: 0.9rem; }
+        .info-bar { display: flex; overflow-x: auto; margin-bottom: 20px; gap: 10px; padding-bottom: 5px; }
+
+        .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .card { background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; transition: 0.2s; cursor: pointer; }
+        .card:hover { transform: translateY(-3px); }
+        .card-icon { font-size: 2rem; margin-bottom: 10px; }
+        .card h3 { font-size: 0.9rem; font-weight: 600; }
+
+        /* Features */
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: 500; }
+        .input-group input, .input-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        .checklist { text-align: left; margin-bottom: 15px; }
+        .checklist label { display: block; margin: 8px 0; }
+
+        .result-box { margin-top: 15px; padding: 15px; border-radius: 8px; font-weight: bold; color: white; }
+        .result-safe { background-color: var(--secondary); }
+        .result-danger { background-color: var(--danger); }
+        
+        /* Nutrition */
+        .split-view { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .upload-area { border: 2px dashed #ccc; padding: 20px; border-radius: 10px; color: #888; margin-bottom: 10px; }
+        .status-indicator { padding: 5px; border-radius: 5px; color: white; font-weight: bold; margin-bottom: 5px; }
+        .status-indicator.green { background: #4CAF50; }
+
+        /* Diet Chart */
+        .tabs { margin-bottom: 10px; }
+        .tab-btn-sm { padding: 5px 15px; border: 1px solid #ddd; background: white; border-radius: 15px; cursor: pointer; margin-right: 5px; }
+        .tab-btn-sm.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+        .diet-table table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .diet-table th, .diet-table td { border: 1px solid #eee; padding: 8px; text-align: left; font-size: 0.9rem; }
+        .diet-table th { background-color: var(--pastel-green); }
+
+        /* Gamification */
+        .gamification-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .badge { background: gold; padding: 5px 10px; border-radius: 12px; font-size: 0.8rem; }
+        .milestone-bar { display: flex; justify-content: space-between; margin-bottom: 20px; position: relative; }
+        .milestone-bar::before { content:''; position: absolute; top: 50%; left:0; right:0; height: 2px; background: #ddd; z-index: 0; }
+        .step { background: white; border: 2px solid #ddd; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; z-index: 1; position: relative;}
+        .step.completed { background: var(--secondary); color: white; border-color: var(--secondary); }
+        .step.active { border-color: var(--primary); color: var(--primary); }
+        .quest-list li { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .xp-gain { margin-left: auto; color: orange; font-weight: bold; font-size: 0.8rem; }
+        
+        /* CHW Dashboard */
+        .alert-block { background: #ffebeb; padding: 15px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid var(--danger); }
+        .registry-list li { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+        .tag { padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; color: white; }
+        .tag.green { background: #4CAF50; }
+        .tag.red { background: var(--danger); }
+        .fab { position: fixed; bottom: 80px; right: 20px; width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; }
+
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 99; }
+        .bottom-nav a { text-decoration: none; color: #aaa; font-size: 0.8rem; text-align: center; }
+        .bottom-nav a:hover { color: var(--secondary); }
+
+        /* Responsive for Auth */
+        @media (max-width: 768px) {
+            .auth-container { flex-direction: column; }
+            .auth-left { padding: 20px; flex: 0.4; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="app-header" class="hidden">
+        <div class="logo">m<span style="color:var(--primary)">&#10084;</span>m</div>
+        <div class="header-controls">
+            <button id="lang-toggle" class="btn-sm" onclick="toggleLanguage()">EN / BN</button>
+            <div class="profile-icon" style="display:inline-block; margin-left:10px;"><i class="fa-solid fa-user-circle fa-xl"></i></div>
+        </div>
+    </header>
+
+    <section id="auth-page" class="active-section">
+        <div class="auth-container">
+            <div class="auth-left">
+                <div class="illustration-placeholder">
+                    <i class="fa-solid fa-baby-carriage"></i>
+                </div>
+                <h1>Welcome to m<span style="color:var(--primary)">&#10084;</span>m</h1>
+                <p>Caring for you and your little one.</p>
+            </div>
+            <div class="auth-right">
+                <div class="tab-header">
+                    <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchAuthTab('signup')">Signup</button>
+                </div>
+                
+                <div id="login-form" class="auth-form">
+                    <div class="role-toggle">
+                        <label><input type="radio" name="role" value="mother" checked> Mother</label>
+                        <label><input type="radio" name="role" value="chw"> CHW</label>
+                    </div>
+                    <input type="text" placeholder="Phone Number">
+                    <input type="password" placeholder="Password">
+                    <button class="btn-main" onclick="handleLogin()">Login</button>
+                    <p style="margin-top:10px; font-size:0.9rem;"><a href="#" class="forgot-pass">Forgot Password?</a></p>
+                </div>
+
+                <div id="signup-form" class="auth-form hidden">
+                    <div class="role-toggle">
+                        <label><input type="radio" name="role-s" value="mother" checked> Mother</label>
+                        <label><input type="radio" name="role-s" value="chw"> CHW</label>
+                    </div>
+                    <input type="text" placeholder="Full Name">
+                    <input type="text" placeholder="Phone Number">
+                    <input type="password" placeholder="Password">
+                    <input type="password" placeholder="Confirm Password">
+                    <button class="btn-main" onclick="handleLogin()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mother-dashboard" class="page-section hidden">
+        <div class="dash-header">
+            <div>
+                <h2 data-en="Hello, Sultana" data-bn="হ্যালো, সুলতানা">Hello, Sultana</h2>
+                <p class="sub-text">Pregnancy Week: 24</p>
+            </div>
+            <button class="btn-alert" onclick="triggerSOS()">SOS / Emergency</button>
+        </div>
+
+        <div class="info-bar">
+            <button class="btn-secondary" onclick="alert('Sending health data to assigned doctor...')"><i class="fa-solid fa-file-medical"></i> Update Info for Doctor</button>
+            <button class="btn-secondary" onclick="alert('Nearest Gynecologist: Dr. A. Rahman (1.2km)')"><i class="fa-solid fa-user-doctor"></i> Nearby Doctors</button>
+        </div>
+
+        <div class="grid-container">
+            <div class="card" onclick="navTo('fetal-monitoring')">
+                <i class="fa-solid fa-heart-pulse card-icon" style="color: var(--primary)"></i>
+                <h3 data-en="AI Fetal Monitoring" data-bn="AI ভ্রূণ পর্যবেক্ষণ">AI Fetal Monitoring</h3>
+            </div>
+            <div class="card" onclick="navTo('nutrition-scanner')">
+                <i class="fa-solid fa-camera card-icon" style="color: var(--secondary)"></i>
+                <h3 data-en="Nutrition Scanner" data-bn="পুষ্টি স্ক্যানার">Nutrition Scanner</h3>
+            </div>
+            <div class="card" onclick="navTo('child-development')">
+                <i class="fa-solid fa-baby card-icon" style="color: var(--pastel-blue)"></i>
+                <h3 data-en="Child Development" data-bn="শিশু বিকাশ">Child Development</h3>
+            </div>
+            <div class="card" onclick="navTo('family-planning')">
+                <i class="fa-solid fa-shield-heart card-icon" style="color: var(--pastel-green)"></i>
+                <h3 data-en="Family Planning" data-bn="পরিবার পরিকল্পনা">Family Planning</h3>
+            </div>
+            <div class="card" onclick="navTo('tele-midwife')">
+                <i class="fa-solid fa-comments card-icon" style="color: orange"></i>
+                <h3 data-en="Tele-Midwife" data-bn="টেলি-মিডওয়াইফ">Tele-Midwife Chat</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="fetal-monitoring" class="page-section hidden">
+        <h2>AI Fetal Monitoring</h2>
+        <div class="card mt-20">
+            <div class="input-group">
+                <label>Systolic (Upper)</label>
+                <input type="number" id="sys-bp" placeholder="120">
+            </div>
+            <div class="input-group">
+                <label>Diastolic (Lower)</label>
+                <input type="number" id="dia-bp" placeholder="80">
+            </div>
+            <div class="checklist">
+                <h4>Symptoms</h4>
+                <label><input type="checkbox"> Headache</label>
+                <label><input type="checkbox"> Swelling</label>
+                <label><input type="checkbox"> Blurred Vision</label>
+                <label><input type="checkbox"> Reduced Movement</label>
+            </div>
+            <button class="btn-main" onclick="analyzeRisk()">Analyze Risk</button>
+            <div id="risk-result" class="result-box hidden">Result will appear here</div>
+        </div>
+        <button class="btn-back" onclick="navTo('mother-dashboard')">Back</button>
+    </section>
+
+    <section id="nutrition-scanner" class="page-section hidden">
+        <h2>Nutrition Scanner</h2>
+        
+        <div class="split-view mt-20">
+            <div class="card">
+                <div class="upload-area">
+                    <i class="fa-solid fa-cloud-upload-alt fa-2x"></i>
+                    <p style="margin-top:10px;">Upload Food Photo or MUAC</p>
+                </div>
+                <button class="btn-main">Scan Now</button>
+            </div>
+            <div class="card">
+                <h4>Status</h4>
+                <div class="status-indicator green" style="margin-top:10px;">Normal (Green)</div>
+                <p>MUAC: 13.5cm</p>
+                <div style="height:50px; background:#eee; margin-top:10px; display:flex; align-items:flex-end;">
+                     <div style="height:60%; width:20%; background:var(--secondary); margin:0 5px;"></div>
+                     <div style="height:80%; width:20%; background:var(--secondary); margin:0 5px;"></div>
+                     <div style="height:70%; width:20%; background:var(--secondary); margin:0 5px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-20">
+            <h3>Recommended Diet Chart</h3>
+            <div class="tabs" style="margin-top:10px;">
+                <button class="tab-btn-sm active" onclick="showDiet('pre')">Pre-Pregnancy</button>
+                <button class="tab-btn-sm" onclick="showDiet('post')">Post-Pregnancy</button>
+            </div>
+            <div id="diet-content" class="diet-table">
+                </div>
+        </div>
+        <button class="btn-back" onclick="navTo('mother-dashboard')">Back</button>
+    </section>
+
+    <section id="child-development" class="page-section hidden">
+        <div class="gamification-header">
+            <h2>Baby Steps Tracker</h2>
+            <div class="badge-area">
+                <span class="badge">🏆 Super Mom</span>
+                <span class="xp">XP: 450</span>
+            </div>
+        </div>
+
+        <div class="milestone-bar">
+            <div class="step completed">Birth</div>
+            <div class="step active">Rolls</div>
+            <div class="step">Sits</div>
+            <div class="step">Walks</div>
+        </div>
+
+        <div class="card">
+            <h3>Daily Quests</h3>
+            <ul class="quest-list">
+                <li>
+                    <input type="checkbox" onclick="addXP(50)"> 
+                    <span>Tummy Time (10 mins)</span> 
+                    <span class="xp-gain">+50 XP</span>
+                </li>
+                <li>
+                    <input type="checkbox" onclick="addXP(30)"> 
+                    <span>Sing a lullaby</span> 
+                    <span class="xp-gain">+30 XP</span>
+                </li>
+                <li>
+                    <div style="color:var(--secondary); cursor:pointer;">
+                         <i class="fa-solid fa-camera"></i> Upload Bath Time Photo
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <button class="btn-back" onclick="navTo('mother-dashboard')">Back</button>
+    </section>
+
+    <section id="family-planning" class="page-section hidden">
+        <h2>Family Planning Counselor</h2>
+        <div class="card mt-20">
+            <div id="wiz-step-1">
+                <h3>Step 1: Your Preferences</h3>
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" placeholder="25">
+                </div>
+                <div class="input-group">
+                    <label>Currently Breastfeeding? <input type="checkbox" style="width:auto;"></label>
+                </div>
+                <div class="input-group">
+                    <label>Duration Preference</label>
+                    <select>
+                        <option>Short Term (Pills/Condoms)</option>
+                        <option>Long Term (IUD/Implant)</option>
+                    </select>
+                </div>
+                <button class="btn-main mt-20" onclick="showWizStep(2)">Next</button>
+            </div>
+            <div id="wiz-step-2" class="hidden">
+                <h3>Recommended Options</h3>
+                <div class="card" style="margin-top:10px; text-align:left; border:1px solid #eee;">
+                    <h4>Copper IUD</h4>
+                    <p style="font-size:0.8rem; color:#666;">Effectiveness: 99% | Hormone Free</p>
+                </div>
+                <div class="card" style="margin-top:10px; text-align:left; border:1px solid #eee;">
+                    <h4>Mini Pill</h4>
+                    <p style="font-size:0.8rem; color:#666;">Safe for breastfeeding mothers</p>
+                </div>
+                <button class="btn-secondary mt-20" onclick="showWizStep(1)">Back</button>
+            </div>
+        </div>
+        <button class="btn-back" onclick="navTo('mother-dashboard')">Back</button>
+    </section>
+
+    <section id="tele-midwife" class="page-section hidden">
+        <h2>Tele-Midwife</h2>
+        <div class="card mt-20" style="height:300px; display:flex; flex-direction:column;">
+            <div style="flex:1; background:#f9f9f9; border-radius:10px; padding:10px; margin-bottom:10px; overflow-y:auto;">
+                <div style="background:#e1ffc7; padding:8px; border-radius:10px; display:inline-block; margin-bottom:5px;">Hello! How can I help you today?</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <input type="text" placeholder="Type a message..." style="flex:1; padding:10px; border-radius:20px; border:1px solid #ddd;">
+                <button class="btn-main" style="width:auto; margin-top:0;"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="btn-back" onclick="navTo('mother-dashboard')">Back</button>
+    </section>
+
+    <section id="chw-dashboard" class="page-section hidden">
+        <div class="dash-header">
+            <h2>CHW Dashboard</h2>
+            <span style="color:green;"><i class="fa-solid fa-check-circle"></i> Synced</span>
+        </div>
+        
+        <div class="alert-block">
+            <h3>⚠️ High Risk Alerts</h3>
+            <div style="margin-top:10px;">
+                <strong>Fatima Begum</strong> - High BP (150/100)
+                <br><button class="btn-sm" style="margin-top:5px;">View Case</button>
+            </div>
+        </div>
+
+        <div class="card mt-20">
+            <h3>Household Registry</h3>
+            <ul class="registry-list" style="margin-top:10px;">
+                <li>
+                    <span>Sultana (Week 24)</span>
+                    <span class="tag green">Normal</span>
+                </li>
+                <li>
+                    <span>Rahima (Week 32)</span>
+                    <span class="tag red">High Risk</span>
+                </li>
+            </ul>
+        </div>
+        <div class="fab">+</div>
+        <button class="btn-back" onclick="window.location.reload()">Logout</button>
+    </section>
+
+    <nav class="bottom-nav hidden" id="bottom-nav">
+        <a href="#" onclick="navTo('mother-dashboard')"><i class="fa-solid fa-house"></i><br>Home</a>
+        <a href="#" onclick="navTo('nutrition-scanner')"><i class="fa-solid fa-file-medical"></i><br>Records</a>
+        <a href="#" onclick="navTo('tele-midwife')"><i class="fa-solid fa-comment-medical"></i><br>Chat</a>
+        <a href="#" onclick="alert('Settings Page')"><i class="fa-solid fa-gear"></i><br>Settings</a>
+    </nav>
+
+    <script>
+        // --- JAVASCRIPT STARTS HERE ---
+        
+        // State Management
+        let currentRole = 'mother';
+        let currentLang = 'en';
+        let xp = 450;
+
+        // Navigation System
+        function navTo(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            // Show target section
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // Auth Logic
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if(tab === 'login') {
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('signup-form').classList.add('hidden');
+            } else {
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('signup-form').classList.remove('hidden');
+            }
+        }
+
+        function handleLogin() {
+            // Check which role is selected
+            // We check the "login" form toggle if it's visible, otherwise the signup one
+            const loginFormVisible = !document.getElementById('login-form').classList.contains('hidden');
+            const selector = loginFormVisible ? 'input[name="role"]:checked' : 'input[name="role-s"]:checked';
+            const roleInput = document.querySelector(selector);
+            
+            currentRole = roleInput ? roleInput.value : 'mother';
+            
+            document.getElementById('auth-page').classList.add('hidden');
+            document.getElementById('app-header').classList.remove('hidden');
+            
+            if (currentRole === 'chw') {
+                navTo('chw-dashboard');
+                // CHW typically doesn't need the mother's bottom nav
+                document.getElementById('bottom-nav').classList.add('hidden'); 
+            } else {
+                navTo('mother-dashboard');
+                document.getElementById('bottom-nav').classList.remove('hidden');
+            }
+        }
+
+        // Language Toggle
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'bn' : 'en';
+            
+            // Updates elements with data-en and data-bn attributes
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        // Feature: AI Fetal Monitor Mock
+        function analyzeRisk() {
+            const sys = document.getElementById('sys-bp').value;
+            const resultBox = document.getElementById('risk-result');
+            
+            resultBox.classList.remove('hidden', 'result-safe', 'result-danger');
+            resultBox.innerText = "Analyzing...";
+
+            setTimeout(() => {
+                if (sys && sys > 140) {
+                    resultBox.classList.add('result-danger');
+                    resultBox.innerHTML = "<i class='fa-solid fa-circle-exclamation'></i> High Risk detected. Please contact CHW.";
+                } else {
+                    resultBox.classList.add('result-safe');
+                    resultBox.innerHTML = "<i class='fa-solid fa-check-circle'></i> Vitals look stable.";
+                }
+            }, 1000);
+        }
+
+        // Feature: Gamification XP
+        function addXP(amount) {
+            xp += amount;
+            document.querySelector('.xp').innerText = `XP: ${xp}`;
+            alert(`Awesome! You gained +${amount} XP!`);
+        }
+
+        // Feature: Diet Chart Content
+        const diets = {
+            'pre': `
+                <table>
+                    <tr><th>Nutrient</th><th>Food Source</th></tr>
+                    <tr><td>Folic Acid</td><td>Spinach, Lentils</td></tr>
+                    <tr><td>Iron</td><td>Meat, Beans</td></tr>
+                    <tr><td>Calcium</td><td>Milk, Yogurt</td></tr>
+                </table>
+            `,
+            'post': `
+                <table>
+                    <tr><th>Nutrient</th><th>Food Source</th></tr>
+                    <tr><td>Protein</td><td>Eggs, Chicken, Fish</td></tr>
+                    <tr><td>Hydration</td><td>Water, Coconut Water</td></tr>
+                    <tr><td>Vitamins</td><td>Fruits (Orange, Guava)</td></tr>
+                </table>
+            `
+        };
+
+        function showDiet(type) {
+            document.getElementById('diet-content').innerHTML = diets[type];
+            // Update active button state
+            const buttons = document.querySelectorAll('.tab-btn-sm');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            // In a real app we'd target the specific clicked button more precisely
+        }
+
+        // Feature: Family Planning Wizard
+        function showWizStep(step) {
+            if(step === 2) {
+                document.getElementById('wiz-step-1').classList.add('hidden');
+                document.getElementById('wiz-step-2').classList.remove('hidden');
+            } else {
+                document.getElementById('wiz-step-2').classList.add('hidden');
+                document.getElementById('wiz-step-1').classList.remove('hidden');
+            }
+        }
+
+        // Feature: SOS Button
+        function triggerSOS() {
+            alert("INITIATING SOS...\n\n1. Calling Ambulance Service\n2. Alerting Husband\n3. Alerting Nearest Hospital");
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            showDiet('pre'); // Load default diet chart
+        });
+    </script>
+</body>
+</html>

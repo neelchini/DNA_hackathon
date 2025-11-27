@@ -1,0 +1,1873 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="dashboard-container">
+    <header class="app-header">
+        <div class="header-left">
+            <button class="btn-back" onclick="goBack()">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="logo">
+                <div class="logo-text">m<span style="color:var(--primary)">❤️</span>m</div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button id="lang-toggle" class="btn-icon" onclick="toggleLanguage()" title="Toggle Language">
+                <i class="fa-solid fa-globe"></i>
+            </button>
+            <div class="profile-dropdown">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="dropdown-menu">
+                    <a href="{{ url_for('profile') }}" class="dropdown-item">
+                        <i class="fa-solid fa-user-circle"></i>
+                        My Profile
+                    </a>
+                    <a href="{{ url_for('health_records') }}" class="dropdown-item">
+                        <i class="fa-solid fa-file-medical"></i>
+                        Health Records
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="{{ url_for('logout') }}" class="dropdown-item text-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <div class="user-greeting">
+                    <h1 class="greeting-text">Tele-Midwife Chat Support <span class="wave">💬</span></h1>
+                    <p class="section-subtitle">Get professional pregnancy and postpartum advice from certified midwives</p>
+                </div>
+                <div class="pregnancy-info">
+                    <div class="week-badge">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-quote">
+                <div class="quote-bubble">
+                    <i class="fa-solid fa-hands-holding-child quote-icon"></i>
+                    <p class="quote-text">"Your questions matter. We're here to support you every step of your pregnancy journey."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section class="chat-section">
+            <div class="card chat-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-user-nurse"></i> Live Chat with Midwife</h3>
+                    <p class="card-subtitle">Real-time support for your pregnancy questions</p>
+                </div>
+                
+                <div class="chat-header">
+                    <div class="midwife-info">
+                        <div class="midwife-avatar">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <div class="midwife-details">
+                            <h4>Midwife Sarah Johnson</h4>
+                            <div class="midwife-status">
+                                <span class="status-dot online"></span>
+                                <span class="status-text">Online - Certified Midwife</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-video" onclick="startVideoCall()">
+                            <i class="fa-solid fa-video"></i> Video Call
+                        </button>
+                        <button class="btn-voice" onclick="startVoiceCall()">
+                            <i class="fa-solid fa-phone"></i> Voice Call
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message-date">Today</div>
+                        
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fa-solid fa-user-nurse"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    <p><strong>Midwife Sarah:</strong> Hello! I'm here to help with any questions about your pregnancy, delivery, or postpartum care. How can I assist you today?</p>
+                                </div>
+                                <span class="message-time">10:00 AM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="message user-message">
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    <p><strong>You:</strong> I'm having some back pain in my 24th week. Is this normal?</p>
+                                </div>
+                                <span class="message-time">10:02 AM</span>
+                            </div>
+                            <div class="message-avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fa-solid fa-user-nurse"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    <p><strong>Midwife Sarah:</strong> Back pain is common during pregnancy as your baby grows. Try these tips:</p>
+                                    <ul>
+                                        <li>Practice good posture when sitting and standing</li>
+                                        <li>Use a pregnancy pillow for better sleep positioning</li>
+                                        <li>Do gentle stretching exercises daily</li>
+                                        <li>Apply warm compress to the affected area</li>
+                                        <li>Consider prenatal massage or chiropractic care</li>
+                                    </ul>
+                                    <p>If the pain is severe, persistent, or accompanied by other symptoms like fever or bleeding, please consult your doctor immediately.</p>
+                                </div>
+                                <span class="message-time">10:03 AM</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-questions">
+                        <h4><i class="fa-solid fa-bolt"></i> Quick Questions</h4>
+                        <div class="quick-buttons">
+                            <button class="btn-quick" onclick="askQuickQuestion('contraction-timing')">
+                                <i class="fa-solid fa-clock"></i> Contraction Timing
+                            </button>
+                            <button class="btn-quick" onclick="askQuickQuestion('emergency-signs')">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Emergency Signs
+                            </button>
+                            <button class="btn-quick" onclick="askQuickQuestion('breastfeeding')">
+                                <i class="fa-solid fa-child"></i> Breastfeeding
+                            </button>
+                            <button class="btn-quick" onclick="askQuickQuestion('postpartum-care')">
+                                <i class="fa-solid fa-heart"></i> Postpartum Care
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Type your message here..." onkeypress="handleKeyPress(event)">
+                            <div class="input-actions">
+                                <button class="btn-attach" title="Attach file">
+                                    <i class="fa-solid fa-paperclip"></i>
+                                </button>
+                                <button class="btn-send" onclick="sendMessage()">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Topics -->
+        <section class="topics-section">
+            <div class="card topics-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-folder-open"></i> Common Topics</h3>
+                    <p class="card-subtitle">Quick access to frequently discussed topics</p>
+                </div>
+                
+                <div class="topics-grid">
+                    <div class="topic-card" onclick="loadTopic('nutrition')">
+                        <div class="topic-icon nutrition">
+                            <i class="fa-solid fa-apple-whole"></i>
+                        </div>
+                        <div class="topic-info">
+                            <h4>Pregnancy Nutrition</h4>
+                            <p>Diet tips and food safety</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="loadTopic('exercise')">
+                        <div class="topic-icon exercise">
+                            <i class="fa-solid fa-person-walking"></i>
+                        </div>
+                        <div class="topic-info">
+                            <h4>Safe Exercises</h4>
+                            <p>Pregnancy-friendly workouts</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="loadTopic('labor')">
+                        <div class="topic-icon labor">
+                            <i class="fa-solid fa-baby"></i>
+                        </div>
+                        <div class="topic-info">
+                            <h4>Labor Signs</h4>
+                            <p>When to go to hospital</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="loadTopic('recovery')">
+                        <div class="topic-icon recovery">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div class="topic-info">
+                            <h4>Postpartum Recovery</h4>
+                            <p>Healing after delivery</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="loadTopic('medication')">
+                        <div class="topic-icon medication">
+                            <i class="fa-solid fa-pills"></i>
+                        </div>
+                        <div class="topic-info">
+                            <h4>Medication Safety</h4>
+                            <p>What's safe during pregnancy</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="loadTopic('mental-health')">
+                        <div class="topic-icon mental-health">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="topic-info">
+                            <h4>Mental Health</h4>
+                            <p>Managing stress and emotions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Resources -->
+        <section class="emergency-section">
+            <div class="card emergency-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> Emergency Resources</h3>
+                    <p class="card-subtitle">Immediate help when you need it most</p>
+                </div>
+                
+                <div class="emergency-contacts">
+                    <div class="contact-card">
+                        <div class="contact-icon ambulance">
+                            <i class="fa-solid fa-ambulance"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Emergency Ambulance</h4>
+                            <p>24/7 Emergency Service</p>
+                            <div class="contact-actions">
+                                <button class="btn-call" onclick="callEmergency('999')">
+                                    <i class="fa-solid fa-phone"></i> Call 999
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon hospital">
+                            <i class="fa-solid fa-hospital"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Nearest Hospital</h4>
+                            <p>City Medical Center - 2.1km away</p>
+                            <div class="contact-actions">
+                                <button class="btn-directions" onclick="getDirections()">
+                                    <i class="fa-solid fa-location-dot"></i> Directions
+                                </button>
+                                <button class="btn-call" onclick="callEmergency('+8801XXXXXXXXX')">
+                                    <i class="fa-solid fa-phone"></i> Call
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon emergency">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Emergency Alert</h4>
+                            <p>Notify all emergency contacts</p>
+                            <div class="contact-actions">
+                                <button class="btn-emergency-alert" onclick="triggerEmergencyAlert()">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Alert
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Midwives -->
+        <section class="midwives-section">
+            <div class="card midwives-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-user-nurse"></i> Available Midwives</h3>
+                    <p class="card-subtitle">Our team of certified professionals</p>
+                </div>
+                
+                <div class="midwives-list">
+                    <div class="midwife-profile">
+                        <div class="midwife-avatar primary">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <div class="midwife-details">
+                            <h4>Sarah Johnson</h4>
+                            <p>Certified Midwife · 8 years experience</p>
+                            <div class="specialties">
+                                <span class="specialty-tag">Labor & Delivery</span>
+                                <span class="specialty-tag">Postpartum Care</span>
+                            </div>
+                        </div>
+                        <div class="midwife-status online">
+                            <span class="status-dot"></span>
+                            Available
+                        </div>
+                    </div>
+                    
+                    <div class="midwife-profile">
+                        <div class="midwife-avatar secondary">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <div class="midwife-details">
+                            <h4>Dr. Maria Rodriguez</h4>
+                            <p>OB/GYN Specialist · 12 years experience</p>
+                            <div class="specialties">
+                                <span class="specialty-tag">High-Risk Pregnancy</span>
+                                <span class="specialty-tag">Ultrasound</span>
+                            </div>
+                        </div>
+                        <div class="midwife-status online">
+                            <span class="status-dot"></span>
+                            Available
+                        </div>
+                    </div>
+                    
+                    <div class="midwife-profile">
+                        <div class="midwife-avatar accent">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <div class="midwife-details">
+                            <h4>Lisa Chen</h4>
+                            <p>Lactation Consultant · 6 years experience</p>
+                            <div class="specialties">
+                                <span class="specialty-tag">Breastfeeding</span>
+                                <span class="specialty-tag">Newborn Care</span>
+                            </div>
+                        </div>
+                        <div class="midwife-status away">
+                            <span class="status-dot"></span>
+                            Back in 30 min
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-spacing"></div>
+    </main>
+
+    <nav class="bottom-navigation">
+        <a href="{{ url_for('dashboard') }}" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="{{ url_for('health_records') }}" class="nav-item">
+            <i class="fa-solid fa-file-medical"></i>
+            <span>Records</span>
+        </a>
+        <a href="{{ url_for('nutrition_scanner') }}" class="nav-item">
+            <i class="fa-solid fa-camera"></i>
+            <span>Scan</span>
+        </a>
+        <a href="{{ url_for('child_development') }}" class="nav-item">
+            <i class="fa-solid fa-baby"></i>
+            <span>Baby</span>
+        </a>
+        <a href="{{ url_for('tele_midwife') }}" class="nav-item active">
+            <i class="fa-solid fa-user-nurse"></i>
+            <span>Chat</span>
+        </a>
+    </nav>
+</div>
+
+<!-- Video Call Modal -->
+<div id="videoCallModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content video-call-modal">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-video"></i> Video Call</h3>
+            <button class="modal-close" onclick="closeVideoCallModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-call-content">
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <i class="fa-solid fa-user-nurse"></i>
+                        <p>Connecting to Midwife Sarah...</p>
+                    </div>
+                </div>
+                
+                <div class="call-controls">
+                    <button class="btn-call-control mute" onclick="toggleMute()">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <button class="btn-call-control video" onclick="toggleVideo()">
+                        <i class="fa-solid fa-video"></i>
+                    </button>
+                    <button class="btn-call-control end-call" onclick="endCall()">
+                        <i class="fa-solid fa-phone-slash"></i>
+                    </button>
+                </div>
+                
+                <div class="call-info">
+                    <p><i class="fa-solid fa-clock"></i> Call duration: <span id="callTimer">00:00</span></p>
+                    <p><i class="fa-solid fa-signal"></i> Connection: Excellent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let callTimer;
+let callSeconds = 0;
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    // Add scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(card);
+    });
+});
+
+// Send message function
+function sendMessage() {
+    const input = document.getElementById('message-input');
+    const message = input.value.trim();
+    
+    if (message) {
+        // Add user message
+        addMessage(message, 'user');
+        input.value = '';
+        
+        // Simulate bot response
+        setTimeout(() => {
+            const response = generateResponse(message);
+            addMessage(response, 'bot');
+        }, 1500);
+    }
+}
+
+// Add message to chat
+function addMessage(content, sender) {
+    const messagesContainer = document.getElementById('chat-messages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message`;
+    
+    const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    
+    messageDiv.innerHTML = `
+        <div class="message-avatar">
+            <i class="fa-solid fa-${sender === 'user' ? 'user' : 'user-nurse'}"></i>
+        </div>
+        <div class="message-content">
+            <div class="message-bubble">
+                <p><strong>${sender === 'user' ? 'You' : 'Midwife Sarah'}:</strong> ${content}</p>
+            </div>
+            <span class="message-time">${time}</span>
+        </div>
+    `;
+    
+    // For user messages, reverse the avatar position
+    if (sender === 'user') {
+        messageDiv.innerHTML = `
+            <div class="message-content">
+                <div class="message-bubble">
+                    <p><strong>You:</strong> ${content}</p>
+                </div>
+                <span class="message-time">${time}</span>
+            </div>
+            <div class="message-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+        `;
+    }
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+// Handle Enter key press
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+// Quick question function
+function askQuickQuestion(question) {
+    const questions = {
+        'contraction-timing': 'When should I start timing contractions?',
+        'emergency-signs': 'What are the emergency warning signs during pregnancy?',
+        'breastfeeding': 'I have questions about breastfeeding.',
+        'postpartum-care': 'What should I know about postpartum recovery?'
+    };
+    
+    const responses = {
+        'contraction-timing': 'Start timing contractions when they become regular, painful, and closer together. Time from the start of one contraction to the start of the next. Contact your provider when contractions are 5 minutes apart, lasting 60 seconds, for at least an hour.',
+        'emergency-signs': 'Emergency signs include: severe headache, vision changes, severe abdominal pain, vaginal bleeding, reduced fetal movement, water breaking before 37 weeks, fever over 100.4°F, or regular contractions before 37 weeks.',
+        'breastfeeding': 'Common breastfeeding tips: ensure proper latch, nurse frequently (8-12 times daily), watch for hunger cues, stay hydrated, and seek help for sore nipples or engorgement. I can connect you with our lactation consultant if needed.',
+        'postpartum-care': 'Postpartum care essentials: rest as much as possible, stay hydrated, eat nutritious meals, watch for signs of infection (fever, redness, unusual discharge), attend your 6-week checkup, and don\'t hesitate to ask for help with baby care and household tasks.'
+    };
+    
+    addMessage(questions[question], 'user');
+    setTimeout(() => {
+        addMessage(responses[question], 'bot');
+    }, 1500);
+}
+
+// Generate bot response
+function generateResponse(message) {
+    const lowerMessage = message.toLowerCase();
+    
+    if (lowerMessage.includes('pain') || lowerMessage.includes('hurt')) {
+        return 'Pain during pregnancy can be normal, but always important to monitor. Can you describe the pain location, intensity, and any other symptoms you\'re experiencing?';
+    } else if (lowerMessage.includes('eat') || lowerMessage.includes('food') || lowerMessage.includes('diet')) {
+        return 'Focus on balanced meals with lean protein, iron-rich foods, calcium sources, and folic acid. Avoid raw fish, unpasteurized dairy, deli meats, and limit caffeine. Small, frequent meals can help with nausea.';
+    } else if (lowerMessage.includes('exercise') || lowerMessage.includes('workout')) {
+        return 'Safe exercises include walking, swimming, prenatal yoga, stationary biking, and light strength training. Avoid lying on your back after the first trimester, contact sports, and activities with risk of falling. Aim for 30 minutes most days.';
+    } else if (lowerMessage.includes('sleep') || lowerMessage.includes('tired')) {
+        return 'Fatigue is common during pregnancy. Try sleeping on your side with a pregnancy pillow, establish a bedtime routine, limit fluids before bed, and nap when possible. If sleep problems persist, discuss with your provider.';
+    } else {
+        return 'Thank you for your question. This is an important topic to discuss with your healthcare provider during your next visit. Is there anything else I can help clarify in the meantime?';
+    }
+}
+
+// Start video call
+function startVideoCall() {
+    document.getElementById('videoCallModal').style.display = 'flex';
+    
+    // Start call timer
+    callSeconds = 0;
+    callTimer = setInterval(() => {
+        callSeconds++;
+        const minutes = Math.floor(callSeconds / 60);
+        const seconds = callSeconds % 60;
+        document.getElementById('callTimer').textContent = 
+            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+}
+
+// Start voice call
+function startVoiceCall() {
+    if (confirm('Start voice call with Midwife Sarah?')) {
+        alert('Connecting to Midwife Sarah...\n\nVoice call would be initiated in a real application.');
+    }
+}
+
+// Close video call modal
+function closeVideoCallModal() {
+    document.getElementById('videoCallModal').style.display = 'none';
+    clearInterval(callTimer);
+}
+
+// Toggle mute
+function toggleMute() {
+    const button = document.querySelector('.btn-call-control.mute');
+    button.classList.toggle('active');
+    button.innerHTML = button.classList.contains('active') ? 
+        '<i class="fa-solid fa-microphone-slash"></i>' : 
+        '<i class="fa-solid fa-microphone"></i>';
+}
+
+// Toggle video
+function toggleVideo() {
+    const button = document.querySelector('.btn-call-control.video');
+    button.classList.toggle('active');
+    button.innerHTML = button.classList.contains('active') ? 
+        '<i class="fa-solid fa-video-slash"></i>' : 
+        '<i class="fa-solid fa-video"></i>';
+}
+
+// End call
+function endCall() {
+    closeVideoCallModal();
+    alert('Call ended. Thank you for using our tele-midwife service!');
+}
+
+// Load topic
+function loadTopic(topic) {
+    const topics = {
+        'nutrition': 'Pregnancy Nutrition Guide',
+        'exercise': 'Safe Exercise Recommendations', 
+        'labor': 'Labor and Delivery Information',
+        'recovery': 'Postpartum Recovery Guide',
+        'medication': 'Medication Safety During Pregnancy',
+        'mental-health': 'Mental Health Support'
+    };
+    
+    addMessage(`I'd like information about ${topics[topic]}`, 'user');
+    setTimeout(() => {
+        addMessage(`I've loaded information about ${topics[topic].toLowerCase()}. What specific questions do you have about this topic?`, 'bot');
+    }, 1500);
+}
+
+// Call emergency
+function callEmergency(number) {
+    if (confirm(`Call emergency services at ${number}?`)) {
+        window.location.href = `tel:${number}`;
+    }
+}
+
+// Get directions
+function getDirections() {
+    alert('Opening maps to nearest hospital...\n\nCity Medical Center - 2.1km away\n\nThis would open your maps application in a real implementation.');
+}
+
+// Trigger emergency alert
+function triggerEmergencyAlert() {
+    if (confirm('Send emergency alert to all your contacts?')) {
+        alert('Emergency alert sent! Your contacts have been notified with your location and a request for immediate assistance.');
+    }
+}
+
+function goBack() {
+    window.history.back();
+}
+
+function toggleLanguage() {
+    alert("Language toggle would switch between English and Bengali");
+}
+</script>
+
+<style>
+:root {
+    --primary: #ff6b94;
+    --primary-light: #ffd6e7;
+    --secondary: #4fc3f7;
+    --accent: #ffd166;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --danger: #F44336;
+    --text-color: #333;
+    --pastel-blue: rgba(224, 247, 250, 0.7);
+    --pastel-pink: #ffefef;
+    --pastel-green: rgba(232, 245, 233, 0.7);
+    --pastel-sea-green: rgba(175, 238, 238, 0.2);
+}
+
+body {
+    background: var(--pastel-sea-green);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Styles */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-back {
+    background: white;
+    border: 2px solid var(--pastel-blue);
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: #555;
+    width: 40px;
+    height: 40px;
+}
+
+.btn-back:hover {
+    background: var(--pastel-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #333;
+    letter-spacing: -0.5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-icon {
+    background: white;
+    border: 2px solid var(--pastel-blue);
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #555;
+}
+
+.btn-icon:hover {
+    background: var(--pastel-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profile-avatar:hover {
+    transform: scale(1.05);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    padding: 10px 0;
+    min-width: 200px;
+    display: none;
+    z-index: 1000;
+}
+
+.profile-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #555;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--pastel-blue);
+    color: var(--primary);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #f0f0f0;
+    margin: 8px 0;
+}
+
+.text-danger {
+    color: var(--danger) !important;
+}
+
+/* Welcome Section */
+.welcome-section {
+    padding: 20px;
+    background: linear-gradient(135deg, #fff5f7, #f0f8ff);
+    border-radius: 20px;
+    margin: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-section::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.welcome-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.greeting-text {
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wave {
+    animation: wave 2s infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+.section-subtitle {
+    color: #666;
+    font-size: 1rem;
+}
+
+.pregnancy-info {
+    display: flex;
+    align-items: center;
+}
+
+.week-badge {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--secondary);
+    border-left: 4px solid var(--secondary);
+}
+
+.week-badge i {
+    font-size: 1.2rem;
+}
+
+.welcome-quote {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.quote-bubble {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border-left: 6px solid var(--secondary);
+    max-width: 400px;
+}
+
+.quote-icon {
+    color: var(--secondary);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.quote-text {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+/* Card Styles */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #f0f0f0;
+}
+
+.card-header {
+    margin-bottom: 25px;
+}
+
+.card-header h3 {
+    color: #333;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+}
+
+.card-header h3 i {
+    color: var(--primary);
+}
+
+.card-subtitle {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Chat Section */
+.chat-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #f0f0f0;
+    background: var(--pastel-blue);
+}
+
+.midwife-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.midwife-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #ff8e8e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+}
+
+.midwife-details h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.midwife-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+.status-dot.online {
+    background: var(--success);
+}
+
+.status-text {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.chat-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-video, .btn-voice {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.btn-video {
+    background: linear-gradient(135deg, var(--secondary), #42A5F5);
+    color: white;
+}
+
+.btn-video:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 195, 247, 0.3);
+}
+
+.btn-voice {
+    background: white;
+    color: #666;
+    border: 2px solid #e0e0e0;
+}
+
+.btn-voice:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--pastel-blue);
+}
+
+.message-date {
+    text-align: center;
+    color: #999;
+    font-size: 0.8rem;
+    margin: 10px 0;
+    position: relative;
+}
+
+.message-date::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e0e0e0;
+    z-index: 1;
+}
+
+.message-date span {
+    background: var(--pastel-blue);
+    padding: 0 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.message {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.user-message {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.bot-message .message-avatar {
+    background: linear-gradient(135deg, var(--primary), #ff8e8e);
+    color: white;
+}
+
+.user-message .message-avatar {
+    background: linear-gradient(135deg, var(--secondary), #42A5F5);
+    color: white;
+}
+
+.message-content {
+    flex: 1;
+    max-width: 70%;
+}
+
+.message-bubble {
+    background: white;
+    padding: 15px;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 5px;
+}
+
+.bot-message .message-bubble {
+    border-bottom-left-radius: 5px;
+}
+
+.user-message .message-bubble {
+    border-bottom-right-radius: 5px;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.message-bubble p {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.message-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.message-bubble ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.message-bubble li {
+    margin-bottom: 5px;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.message-time {
+    font-size: 0.75rem;
+    color: #999;
+    display: block;
+    text-align: right;
+}
+
+.user-message .message-time {
+    text-align: left;
+}
+
+.quick-questions {
+    padding: 15px 20px;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    background: white;
+}
+
+.quick-questions h4 {
+    margin: 0 0 12px 0;
+    color: #333;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quick-buttons {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.btn-quick {
+    background: white;
+    border: 2px solid #e0e0e0;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.btn-quick:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-quick:active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.chat-input-container {
+    padding: 15px 20px;
+    background: white;
+}
+
+.chat-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-family: 'Quicksand', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.chat-input input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 107, 148, 0.1);
+}
+
+.input-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-attach, .btn-send {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.btn-attach {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.btn-attach:hover {
+    background: #e0e0e0;
+}
+
+.btn-send {
+    background: linear-gradient(135deg, var(--primary), #ff8e8e);
+    color: white;
+}
+
+.btn-send:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 107, 148, 0.3);
+}
+
+/* Topics Section */
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.topic-card {
+    background: #fafafa;
+    border: 2px solid #f0f0f0;
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topic-card:hover {
+    background: white;
+    border-color: var(--primary-light);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.topic-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.topic-icon.nutrition {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+}
+
+.topic-icon.exercise {
+    background: linear-gradient(135deg, #FF9800, #FFB74D);
+}
+
+.topic-icon.labor {
+    background: linear-gradient(135deg, #E91E63, #EC407A);
+}
+
+.topic-icon.recovery {
+    background: linear-gradient(135deg, #9C27B0, #AB47BC);
+}
+
+.topic-icon.medication {
+    background: linear-gradient(135deg, #3F51B5, #5C6BC0);
+}
+
+.topic-icon.mental-health {
+    background: linear-gradient(135deg, #00BCD4, #26C6DA);
+}
+
+.topic-info h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1rem;
+}
+
+.topic-info p {
+    margin: 0;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Emergency Section */
+.emergency-contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.contact-card {
+    background: #fafafa;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.contact-icon.ambulance {
+    background: linear-gradient(135deg, var(--danger), #ff5252);
+}
+
+.contact-icon.hospital {
+    background: linear-gradient(135deg, var(--secondary), #42A5F5);
+}
+
+.contact-icon.emergency {
+    background: linear-gradient(135deg, var(--warning), #FFB74D);
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1rem;
+}
+
+.contact-info p {
+    margin: 0 0 10px 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.contact-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-call, .btn-directions, .btn-emergency-alert {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.btn-call {
+    background: var(--pastel-green);
+    color: var(--success);
+}
+
+.btn-call:hover {
+    background: #e8f5e9;
+    transform: scale(1.05);
+}
+
+.btn-directions {
+    background: var(--pastel-blue);
+    color: var(--secondary);
+}
+
+.btn-directions:hover {
+    background: #e3f2fd;
+    transform: scale(1.05);
+}
+
+.btn-emergency-alert {
+    background: #ffebee;
+    color: var(--danger);
+}
+
+.btn-emergency-alert:hover {
+    background: #ffcdd2;
+    transform: scale(1.05);
+}
+
+/* Midwives Section */
+.midwives-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.midwife-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #fafafa;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.midwife-profile:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.midwife-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.midwife-avatar.primary {
+    background: linear-gradient(135deg, var(--primary), #ff8e8e);
+}
+
+.midwife-avatar.secondary {
+    background: linear-gradient(135deg, var(--secondary), #42A5F5);
+}
+
+.midwife-avatar.accent {
+    background: linear-gradient(135deg, var(--accent), #FFB74D);
+}
+
+.midwife-details {
+    flex: 1;
+}
+
+.midwife-details h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.midwife-details p {
+    margin: 0 0 10px 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.specialties {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.specialty-tag {
+    background: var(--pastel-blue);
+    color: var(--secondary);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.midwife-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.midwife-status.online {
+    color: var(--success);
+}
+
+.midwife-status.away {
+    color: var(--warning);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.video-call-modal .modal-header {
+    background: linear-gradient(135deg, var(--secondary), #42A5F5);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.video-call-modal .modal-header h3 {
+    margin: 0;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: #e0e0e0;
+}
+
+.video-call-modal .modal-body {
+    padding: 25px;
+}
+
+.video-call-content {
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    height: 300px;
+    background: #f5f5f5;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.video-placeholder {
+    text-align: center;
+    color: #999;
+}
+
+.video-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.video-placeholder p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.call-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-call-control {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-call-control.mute, .btn-call-control.video {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.btn-call-control.mute:hover, .btn-call-control.video:hover {
+    background: #e0e0e0;
+}
+
+.btn-call-control.mute.active, .btn-call-control.video.active {
+    background: var(--warning);
+    color: white;
+}
+
+.btn-call-control.end-call {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-call-control.end-call:hover {
+    background: #d32f2f;
+    transform: scale(1.05);
+}
+
+.call-info {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.call-info p {
+    margin: 0 0 8px 0;
+    color: #666;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.call-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* Bottom Navigation */
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.bottom-spacing {
+    height: 80px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .welcome-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .welcome-quote {
+        justify-content: flex-start;
+    }
+    
+    .quote-bubble {
+        max-width: 100%;
+    }
+    
+    .chat-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .chat-actions {
+        align-self: flex-end;
+    }
+    
+    .topics-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .emergency-contacts {
+        grid-template-columns: 1fr;
+    }
+    
+    .message-content {
+        max-width: 85%;
+    }
+    
+    .card {
+        margin: 15px 10px;
+        padding: 20px;
+    }
+    
+    .welcome-section {
+        margin: 15px 10px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.5rem;
+    }
+    
+    .greeting-text {
+        font-size: 1.5rem;
+    }
+    
+    .card-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-quick {
+        text-align: left;
+        justify-content: flex-start;
+    }
+    
+    .midwife-profile {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .midwife-status {
+        align-self: center;
+    }
+}
+</style>
+{% endblock %}

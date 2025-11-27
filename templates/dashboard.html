@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maternal Health Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CORE VARIABLES ===== */
+        :root {
+            --primary: #FF6B95;
+            --primary-dark: #E55A81;
+            --primary-light: #FFE4EC;
+            --secondary: #6C63FF;
+            --accent-blue: #4FC3F7;
+            --bg-primary: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-primary: #2D3748;
+            --text-secondary: #718096;
+            --border-light: #E2E8F0;
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body { 
+            background-color: var(--bg-primary); 
+            font-family: 'Quicksand', sans-serif; 
+            color: var(--text-primary); 
+            font-size: 16px; 
+            line-height: 1.5;
+        }
+        
+        .dashboard-container { 
+            max-width: 100%; 
+            min-height: 100vh; 
+            padding-bottom: 80px; 
+        }
+
+        /* ===== HEADER ===== */
+        .app-header {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px 20px; 
+            background: var(--bg-card); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 10px;
+            display: block;
+        }
+        
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn-icon, .profile-avatar { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            font-size: 1.1rem;
+        }
+        
+        .btn-icon { 
+            background: white; 
+            border: 1px solid var(--border-light); 
+            color: var(--text-secondary); 
+        }
+        
+        .profile-avatar { 
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary)); 
+            color: white; 
+        }
+
+        /* Dropdown */
+        .profile-dropdown { 
+            position: relative; 
+        }
+        
+        .dropdown-menu { 
+            display: none; 
+            position: absolute; 
+            top: 45px; 
+            right: 0; 
+            background: white; 
+            width: 180px; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            padding: 8px; 
+            border: 1px solid #eee; 
+            z-index: 101;
+        }
+        
+        .profile-dropdown:hover .dropdown-menu { 
+            display: block; 
+        }
+        
+        .dropdown-item { 
+            display: flex; 
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px; 
+            color: var(--text-primary); 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-size: 0.9rem; 
+        }
+        
+        .dropdown-item:hover { 
+            background: var(--bg-primary); 
+        }
+        
+        .dropdown-divider { 
+            border-top: 1px solid #eee; 
+            margin: 6px 0; 
+        }
+        
+        .text-danger { 
+            color: #e53e3e !important; 
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .app-main { 
+            padding: 20px; 
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            margin-bottom: 25px;
+        }
+        
+        .welcome-content { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start;
+            margin-bottom: 20px; 
+        }
+        
+        .user-greeting {
+            flex: 1;
+        }
+        
+        .greeting-text { 
+            font-size: 1.6rem; 
+            font-weight: 700; 
+            margin-bottom: 8px; 
+        }
+        
+        .pregnancy-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .week-badge { 
+            background: var(--primary-light); 
+            color: var(--primary); 
+            padding: 8px 15px; 
+            border-radius: 20px; 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 6px; 
+        }
+        
+        .due-date { 
+            font-size: 0.9rem; 
+            color: var(--text-secondary);
+        }
+
+        .sos-button { 
+            background: #FFF5F5; 
+            border: 1px solid #FEB2B2; 
+            color: #E53E3E; 
+            padding: 12px 15px; 
+            border-radius: 16px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            font-size: 0.8rem; 
+            font-weight: 700; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sos-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.2);
+        }
+        
+        .sos-pulse { 
+            font-size: 1.2rem; 
+            margin-bottom: 4px; 
+            animation: pulse 2s infinite; 
+        }
+        
+        @keyframes pulse { 
+            0% { 
+                transform: scale(1); 
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); 
+            } 
+            70% { 
+                transform: scale(1.1); 
+                box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); 
+            } 
+            100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); 
+            } 
+        }
+
+        /* Quote */
+        .inspiration-card { 
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); 
+            color: white; 
+            padding: 20px; 
+            border-radius: 16px; 
+            position: relative; 
+            overflow: hidden;
+        }
+        
+        .inspiration-text { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 1.4rem; 
+            line-height: 1.4; 
+            margin: 8px 0; 
+        }
+        
+        .quote-author { 
+            font-size: 1rem; 
+            text-align: right; 
+            opacity: 0.9; 
+            margin-top: 8px; 
+        }
+
+        /* Quick Actions */
+        .quick-actions-section { 
+            margin-bottom: 30px; 
+        }
+        
+        .section-title { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            margin-bottom: 15px; 
+            color: var(--text-primary); 
+        }
+        
+        .section-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+        
+        .actions-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr;
+            gap: 15px; 
+        }
+        
+        .action-card { 
+            background: white; 
+            border: 1px solid var(--border-light); 
+            padding: 18px; 
+            border-radius: 16px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            cursor: pointer; 
+            width: 100%; 
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+        
+        .action-icon { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 14px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-size: 1.5rem; 
+            flex-shrink: 0; 
+        }
+        
+        .primary { 
+            background: var(--primary); 
+        }
+        
+        .secondary { 
+            background: var(--secondary); 
+        }
+        
+        .action-info h3 { 
+            font-size: 1.5rem; 
+            font-weight: 600; 
+        }
+        
+        .action-info p { 
+            font-size: 1rem; 
+            color: var(--text-secondary); 
+            margin-top: 4px; 
+        }
+
+        /* Features Grid */
+        .features-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-header {
+            margin-bottom: 15px;
+        }
+        
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+        }
+        
+        .feature-card { 
+            background: white; 
+            border: 1px solid var(--border-light); 
+            padding: 18px 15px; 
+            border-radius: 16px; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .feature-card:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+        
+        .feature-icon-container { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 14px; 
+            margin-bottom: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.3rem; 
+            color: white; 
+        }
+        
+        .feature-content h3 { 
+            font-size: 2rem; 
+            font-weight: 600; 
+            margin-bottom: 4px; 
+        }
+        
+        .feature-content p { 
+            font-size: 1rem; 
+            color: var(--text-secondary); 
+        }
+
+        /* Colors */
+        .pink { background: #FF9A9E; } 
+        .green { background: #A8E6CF; } 
+        .blue { background: #89C2D9; }
+        .purple { background: #CDB4DB; } 
+        .teal { background: #48CAE4; } 
+        .orange { background: #FFB4A2; }
+        .indigo { background: #9FA8DA; }
+
+        /* Memories */
+        .memories-section {
+            margin-bottom: 60px;
+        }
+        
+        .memories-scroller { 
+            display: flex; 
+            overflow-x: auto; 
+            gap: 30px; 
+            padding-bottom: 10px; 
+            scrollbar-width: none; 
+        }
+        
+        .memories-scroller::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .memory-card { 
+            min-width: 140px; 
+            background: rgb(255, 255, 255); 
+            padding: 90px; 
+            border-radius: 90px; 
+            border: 1px solid var(--border-light); 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+        
+        .memory-placeholder { 
+            background: #cacdd0; 
+            height: 100px; 
+            border: 2px dashed #CBD5E0; 
+            border-radius: 12px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            color: #000408; 
+            margin-bottom: 10px; 
+        }
+        
+        .memory-caption { 
+            font-size:1rem; 
+            text-align: center; 
+            font-weight: 600; 
+            color: var(--text-secondary); 
+        }
+
+        /* Bottom Nav */
+        .bottom-navigation { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%; 
+            background: rgb(241, 207, 207); 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 12px 10px; 
+            border-top: 1px solid #eee; 
+            z-index: 99; 
+        }
+        
+        .nav-item { 
+            text-decoration: none; 
+            color: #d50043; 
+            font-size: 0.75rem; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 5px; 
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active { 
+            color: var(--primary); 
+        }
+        
+        .nav-item i { 
+            font-size: 1.3rem; 
+        }
+
+        /* ===== POPUPS ===== */
+        .popup-overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.5); 
+            z-index: 1000; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px; 
+        }
+        
+        .popup-content { 
+            background: white; 
+            width: 100%; 
+            max-width: 450px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            animation: popIn 0.3s ease; 
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes popIn { 
+            from { 
+                transform: scale(0.9); 
+                opacity: 0; 
+            } 
+            to { 
+                transform: scale(1); 
+                opacity: 1; 
+            } 
+        }
+
+        .popup-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 18px 20px; 
+            border-bottom: 1px solid #eee; 
+            background: #fff; 
+            position: sticky;
+            top: 0;
+        }
+        
+        .popup-header h3 { 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            color: var(--text-primary); 
+        }
+        
+        .popup-close { 
+            background: none; 
+            border: none; 
+            font-size: 1.5rem; 
+            color: #aaa; 
+            cursor: pointer; 
+        }
+        
+        .popup-body { 
+            padding: 20px; 
+        }
+
+        /* Form Styles */
+        .form-section-label { 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            color: var(--text-secondary); 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            margin: 18px 0 10px 0; 
+        }
+        
+        .form-section-label:first-child { 
+            margin-top: 0; 
+        }
+
+        .form-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+        }
+        
+        .input-group label { 
+            display: block; 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            color: var(--text-primary); 
+        }
+        
+        .input-group input, .input-group textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid var(--border-light); 
+            border-radius: 12px; 
+            font-family: 'Quicksand', sans-serif; 
+            font-size: 0.95rem; 
+            transition: 0.2s; 
+        }
+        
+        .input-group input:focus, .input-group textarea:focus { 
+            border-color: var(--primary); 
+            outline: none; 
+            box-shadow: 0 0 0 2px rgba(255, 107, 149, 0.2);
+        }
+
+        .btn-save { 
+            width: 100%; 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            font-size: 1rem; 
+            margin-top: 20px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            transition: all 0.3s ease;
+        }
+        
+        .btn-save:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Doctor Card */
+        .doctors-list { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+        }
+        
+        .doctor-card { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            padding: 15px; 
+            border: 1px solid #eee; 
+            border-radius: 14px; 
+            transition: all 0.3s ease;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .doctor-avatar { 
+            width: 45px; 
+            height: 45px; 
+            background: #E0F3FA; 
+            color: #00B4D8; 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.2rem; 
+        }
+        
+        .doctor-info { 
+            flex: 1;
+        }
+        
+        .doctor-info h4 { 
+            font-size: 1rem; 
+            font-weight: 600; 
+        }
+        
+        .doctor-info p { 
+            font-size: 0.85rem; 
+            color: #718096; 
+            margin-top: 2px;
+        }
+        
+        .doctor-distance { 
+            font-size: 0.8rem; 
+            color: #aaa; 
+            margin-top: 4px; 
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-call { 
+            margin-left: auto; 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            background: #48CAE4; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.3s ease;
+        }
+        
+        .btn-call:hover {
+            background: #00B4D8;
+            transform: scale(1.05);
+        }
+        
+        .bottom-spacing {
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="app-header">
+            <div class="logo-container">
+                <img src="../image/logo.png" alt="m❤️m Logo" class="logo-img" onerror="this.onerror=null; this.style.display='none'; document.querySelector('.logo-text').style.display='block';">
+                <div class="logo-text" style="display: none;">m❤️m</div>
+            </div>
+            
+            <div class="header-right">
+                <button id="lang-toggle" class="btn-icon" onclick="toggleLanguage()" title="Toggle Language">
+                    <i class="fa-solid fa-globe"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="/profile" class="dropdown-item">
+                            <i class="fa-solid fa-user-circle"></i>
+                            My Profile
+                        </a>
+                        <a href="/health-records" class="dropdown-item">
+                            <i class="fa-solid fa-file-medical"></i>
+                            Health Records
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/logout" class="dropdown-item text-danger">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <div class="user-greeting">
+                        <h1 class="greeting-text">Hello, Sultana! <span class="wave">👋</span></h1>
+                        <div class="pregnancy-info">
+                            <div class="week-badge">
+                                <i class="fa-solid fa-baby"></i>
+                                <span>Week 24</span>
+                            </div>
+                            <div class="due-date">Due March 15, 2024</div>
+                        </div>
+                    </div>
+                    
+                    <button class="sos-button" onclick="navTo('sos-emergency')">
+                        <div class="sos-pulse">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <span>SOS</span>
+                    </button>
+                </div>
+
+                <div class="inspiration-card">
+                    <div class="quote-content">
+                        <i class="fa-solid fa-quote-left quote-icon"></i>
+                        <p class="inspiration-text">"A mother's love is the fuel that enables a normal human being to do the impossible."</p>
+                        <div class="quote-author">- Marion C. Garretty</div>
+                    </div>
+                    <div class="inspiration-decoration">✨</div>
+                </div>
+            </section>
+
+            <section class="quick-actions-section">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-card" onclick="showVitalsPopup()">
+                        <div class="action-icon primary">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div class="action-info">
+                            <h3>Update Vitals</h3>
+                            <p>Log weight, BP & labs</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right action-arrow"></i>
+                    </button>
+
+                    <button class="action-card" onclick="showDoctorsPopup()">
+                        <div class="action-icon secondary">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div class="action-info">
+                            <h3>Find Doctors</h3>
+                            <p>Nearby specialists</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right action-arrow"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="section-header">
+                    <h2 class="section-title">My Journey</h2>
+                    <p class="section-subtitle">Everything you need for your pregnancy</p>
+                </div>
+                
+                <div class="features-grid">
+                    <a href="/fetal-monitoring" class="feature-card">
+                        <div class="feature-icon-container pink">
+                            <i class="fa-solid fa-heartbeat"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Baby Monitor</h3>
+                            <p>Check baby's health</p>
+                        </div>
+                    </a>
+                    
+                    <a href="/nutrition_scanner" class="feature-card">
+                        <div class="feature-icon-container green">
+                            <i class="fa-solid fa-carrot"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Nutrition</h3>
+                            <p>Food scanner</p>
+                        </div>
+                    </a>
+                    
+                    <a href="/child-development" class="feature-card">
+                        <div class="feature-icon-container blue">
+                            <i class="fa-solid fa-baby"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Development</h3>
+                            <p>Track growth</p>
+                        </div>
+                    </a>
+                    
+                    <a href="/tele-midwife" class="feature-card">
+                        <div class="feature-icon-container purple">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Ask Midwife</h3>
+                            <p>Chat with experts</p>
+                        </div>
+                    </a>
+
+                    <a href="/health-records" class="feature-card">
+                        <div class="feature-icon-container teal">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Health Records</h3>
+                            <p>Medical history</p>
+                        </div>
+                    </a>
+
+                    <a href="/family-planning" class="feature-card">
+                        <div class="feature-icon-container orange">
+                            <i class="fa-solid fa-hands-holding-child"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Planning</h3>
+                            <p>Future care</p>
+                        </div>
+                    </a>
+                    
+                    <!-- New Postpartum Health Card -->
+                    <a href="/postpartum-health" class="feature-card">
+                        <div class="feature-icon-container indigo">
+                            <i class="fa-solid fa-person-breastfeeding"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Postpartum</h3>
+                            <p>Recovery & care</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <section class="memories-section">
+                <div class="section-header">
+                    <h2 class="section-title">Baby Memories</h2>
+                    <p class="section-subtitle">Capture your special moments</p>
+                </div>
+                
+                <div class="memories-scroller">
+                    <div class="memory-card" onclick="uploadMemory('ultrasound')">
+                        <div class="memory-placeholder">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Add Ultrasound</span>
+                        </div>
+                        <div class="memory-caption">First Look</div>
+                    </div>
+
+                    <div class="memory-card" onclick="uploadMemory('bump')">
+                        <div class="memory-placeholder">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Add Bump Photo</span>
+                        </div>
+                        <div class="memory-caption">Growing Journey</div>
+                    </div>
+
+                    <div class="memory-card" onclick="uploadMemory('shower')">
+                        <div class="memory-placeholder">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Add Celebration</span>
+                        </div>
+                        <div class="memory-caption">Baby Shower</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="bottom-spacing"></div>
+        </main>
+
+        <nav class="bottom-navigation">
+            <a href="/dashboard" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="/health-records" class="nav-item">
+                <i class="fa-solid fa-file-medical"></i>
+                <span>Records</span>
+            </a>
+            <a href="/tele-midwife" class="nav-item">
+                <i class="fa-solid fa-comment-medical"></i>
+                <span>Chat</span>
+            </a>
+            <a href="/child-development" class="nav-item">
+                <i class="fa-solid fa-baby"></i>
+                <span>Baby</span>
+            </a>
+            <a href="/profile" class="nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Vitals Popup -->
+    <div id="vitalsPopup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3><i class="fa-solid fa-heart-pulse" style="color:var(--primary)"></i> Update Health Data</h3>
+                <button class="popup-close" onclick="closeVitalsPopup()">&times;</button>
+            </div>
+            <div class="popup-body">
+                
+                <div class="form-section-label">General Vitals</div>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="e.g. 65.5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>BP (mmHg)</label>
+                        <input type="text" id="bloodPressure" placeholder="120/80">
+                    </div>
+                </div>
+
+                <div class="form-section-label">Lab Parameters</div>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-droplet" style="color:#e53e3e"></i> Hemoglobin</label>
+                        <input type="number" id="hemoglobin" placeholder="g/dL (e.g. 11.5)" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-cube" style="color:#DD6B20"></i> Glucose</label>
+                        <input type="number" id="glucose" placeholder="mg/dL (e.g. 95)">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-bone" style="color:#718096"></i> Calcium</label>
+                        <input type="number" id="calcium" placeholder="mg/dL (e.g. 9.0)" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-baby" style="color:var(--primary)"></i> Fetal Rate</label>
+                        <input type="number" id="fetalHeart" placeholder="bpm (e.g. 140)">
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-top:10px;">
+                    <label>Daily Symptoms / Notes</label>
+                    <textarea id="symptoms" placeholder="How are you feeling today?" rows="2"></textarea>
+                </div>
+
+                <button class="btn-save" onclick="saveVitals()">
+                    <i class="fa-solid fa-check-circle"></i>
+                    Save Records
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctors Popup -->
+    <div id="doctorsPopup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3>Nearby Doctors</h3>
+                <button class="popup-close" onclick="closeDoctorsPopup()">&times;</button>
+            </div>
+            <div class="popup-body">
+                <div class="doctors-list">
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="fa-solid fa-user-md"></i>
+                        </div>
+                        <div class="doctor-info">
+                            <h4>Dr. A. Rahman</h4>
+                            <p>Gynecologist</p>
+                            <div class="doctor-distance">
+                                <i class="fa-solid fa-location-dot"></i>
+                                1.2 km away
+                            </div>
+                        </div>
+                        <button class="btn-call">
+                            <i class="fa-solid fa-phone"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="fa-solid fa-user-md"></i>
+                        </div>
+                        <div class="doctor-info">
+                            <h4>Dr. S. Ahmed</h4>
+                            <p>Obstetrician</p>
+                            <div class="doctor-distance">
+                                <i class="fa-solid fa-location-dot"></i>
+                                2.1 km away
+                            </div>
+                        </div>
+                        <button class="btn-call">
+                            <i class="fa-solid fa-phone"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation function
+        function navTo(endpoint) {
+            window.location.href = '/' + endpoint;
+        }
+
+        // Language toggle
+        function toggleLanguage() {
+            const btn = document.getElementById('lang-toggle');
+            const isEN = btn.innerHTML.includes('globe'); // Simplified check
+            // In a real app, this would toggle a state variable
+            alert("Language toggle would switch between English and Bengali");
+        }
+
+        // Vitals Popup functions
+        function showVitalsPopup() {
+            document.getElementById('vitalsPopup').style.display = 'flex';
+        }
+
+        function closeVitalsPopup() {
+            document.getElementById('vitalsPopup').style.display = 'none';
+        }
+
+        function saveVitals() {
+            // Collect Data
+            const weight = document.getElementById('weight').value;
+            const bp = document.getElementById('bloodPressure').value;
+            const hg = document.getElementById('hemoglobin').value;
+            const glucose = document.getElementById('glucose').value;
+            
+            // Simple Validation
+            if (!weight && !bp) {
+                alert('Please enter at least Weight or Blood Pressure.');
+                return;
+            }
+            
+            // Success State
+            alert(`Health Data Saved!\n\nWeight: ${weight}kg\nBP: ${bp}\nHb: ${hg}\nGlucose: ${glucose}`);
+            closeVitalsPopup();
+        }
+
+        // Doctors Popup functions
+        function showDoctorsPopup() {
+            document.getElementById('doctorsPopup').style.display = 'flex';
+        }
+
+        function closeDoctorsPopup() {
+            document.getElementById('doctorsPopup').style.display = 'none';
+        }
+
+        // Memory upload function
+        function uploadMemory(type) {
+            const types = {
+                'ultrasound': 'ultrasound image',
+                'bump': 'bump photo', 
+                'shower': 'baby shower memory'
+            };
+            alert(`Upload ${types[type]} feature coming soon!`);
+        }
+
+        // Close popups when clicking outside
+        document.addEventListener('click', function(event) {
+            const vitalsPopup = document.getElementById('vitalsPopup');
+            const doctorsPopup = document.getElementById('doctorsPopup');
+            
+            if (event.target === vitalsPopup) closeVitalsPopup();
+            if (event.target === doctorsPopup) closeDoctorsPopup();
+        });
+
+        // Add click effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card, .action-card, .memory-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

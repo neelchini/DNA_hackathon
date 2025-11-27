@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="auth-page">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="logo-container">
+                <img src="logo.png" alt="m❤m" class="logo-image">
+            </div>
+            <h1>Welcome to m<span style="color:var(--primary)">❤️</span>m</h1>
+            <p>Caring for you and your little one.</p>
+        </div>
+        
+        <div class="auth-right">
+            <div class="tab-header">
+                <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchAuthTab('signup')">Signup</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <div class="role-toggle">
+                    <label>
+                        <input type="radio" name="role" value="mother" checked> 
+                        <i class="fa-solid fa-person-dress"></i> Mother
+                    </label>
+                    <label>
+                        <input type="radio" name="role" value="chw"> 
+                        <i class="fa-solid fa-user-doctor"></i> CHW
+                    </label>
+                </div>
+                
+                <input type="text" id="username" placeholder="Phone Number" value="mother">
+                <input type="password" id="password" placeholder="Password" value="mother123">
+                
+                <button class="btn-main" onclick="handleLogin()">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </button>
+                
+                <p style="margin-top:15px; text-align:center; font-size:0.9rem;">
+                    <a href="#" class="forgot-pass" onclick="alert('Password reset feature would be implemented here')">Forgot Password?</a>
+                </p>
+                
+                <!-- Demo Credentials -->
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; font-size: 0.8rem;">
+                    <strong>Demo Credentials:</strong><br>
+                    👩 Mother: username: <code>mother</code> / password: <code>mother123</code><br>
+                    🏥 CHW: username: <code>chw</code> / password: <code>chw123</code>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="auth-form hidden">
+                <div class="role-toggle">
+                    <label>
+                        <input type="radio" name="role-s" value="mother" checked> 
+                        <i class="fa-solid fa-person-dress"></i> Mother
+                    </label>
+                    <label>
+                        <input type="radio" name="role-s" value="chw"> 
+                        <i class="fa-solid fa-user-doctor"></i> CHW
+                    </label>
+                </div>
+                
+                <input type="text" placeholder="Full Name">
+                <input type="text" placeholder="Phone Number">
+                <input type="password" placeholder="Password">
+                <input type="password" placeholder="Confirm Password">
+                
+                <button class="btn-main" onclick="handleSignup()">
+                    <i class="fa-solid fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.logo-image {
+    max-width: 200px;
+    height: auto;
+}
+
+/* Additional styles to match the aesthetic */
+.auth-container {
+    display: flex;
+    max-width: 900px;
+    margin: 60px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(231, 0, 0, 0.1);
+    padding: 40px;
+}
+
+.auth-left {
+    flex: 1;
+    background: linear-gradient(135deg, #c6e2ff 0%, #e9ecef 100%);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.auth-right {
+    flex: 1;
+    padding: 40px;
+    background: linear-gradient(135deg, #fad8e7 0%, #e9ecef 100%);
+}
+
+.tab-header {
+    display: flex;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+.role-toggle {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.role-toggle label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.role-toggle input[type="radio"] {
+    display: none;
+}
+
+.role-toggle input[type="radio"]:checked + i + span,
+.role-toggle input[type="radio"]:checked + span {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.role-toggle input[type="radio"]:checked ~ * {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.role-toggle label:has(input[type="radio"]:checked) {
+    border-color: var(--primary);
+    background-color: rgba(var(--primary-rgb), 0.05);
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.btn-main {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-main:hover {
+    background-color: var(--primary-dark);
+}
+
+.hidden {
+    display: none;
+}
+
+.forgot-pass {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.forgot-pass:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        flex-direction: column;
+    }
+    
+    .auth-left, .auth-right {
+        padding: 30px 20px;
+    }
+}
+</style>
+
+<script>
+// Make functions globally available
+window.switchAuthTab = switchAuthTab;
+window.handleLogin = handleLogin;
+window.handleSignup = handleSignup;
+
+function switchAuthTab(tab) {
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const loginBtn = document.querySelector('.tab-btn:nth-child(1)');
+    const signupBtn = document.querySelector('.tab-btn:nth-child(2)');
+    
+    if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        loginBtn.classList.add('active');
+        signupBtn.classList.remove('active');
+    } else {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        loginBtn.classList.remove('active');
+        signupBtn.classList.add('active');
+    }
+}
+
+function handleLogin() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const role = document.querySelector('input[name="role"]:checked').value;
+    
+    // Simple validation
+    if (!username || !password) {
+        alert('Please enter both username and password');
+        return;
+    }
+    
+    // In a real application, this would be an API call
+    console.log('Login attempt:', { username, password, role });
+    
+    // For demo purposes, redirect based on role
+    if (role === 'mother') {
+        window.location.href = '/mother-dashboard';
+    } else {
+        window.location.href = '/chw-dashboard';
+    }
+}
+
+function handleSignup() {
+    // Get form values
+    const role = document.querySelector('input[name="role-s"]:checked').value;
+    const inputs = document.querySelectorAll('#signup-form input[type="text"], #signup-form input[type="password"]');
+    
+    // Simple validation
+    for (let input of inputs) {
+        if (!input.value) {
+            alert('Please fill in all fields');
+            return;
+        }
+    }
+    
+    // Check if passwords match
+    if (inputs[2].value !== inputs[3].value) {
+        alert('Passwords do not match');
+        return;
+    }
+    
+    // In a real application, this would be an API call
+    console.log('Signup attempt:', {
+        name: inputs[0].value,
+        username: inputs[1].value,
+        password: inputs[2].value,
+        role
+    });
+    
+    alert('Signup functionality would be implemented here');
+}
+
+// Add enter key support
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input');
+    inputs.forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('login-form').classList.contains('hidden')) {
+                    handleSignup();
+                } else {
+                    handleLogin();
+                }
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
