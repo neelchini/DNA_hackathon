@@ -1,0 +1,598 @@
+<!-- templates/mom_articles.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mom Articles - m💡m</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Quicksand', sans-serif;
+            color: #2D3748;
+            padding-top: 20px;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 20px;
+        }
+        
+        .header-section {
+            margin-bottom: 25px;
+        }
+        
+        .page-title {
+            color: #FF6B95;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .page-subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+        
+        .search-card {
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+        
+        .category-filter {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            background: white;
+            font-size: 0.95rem;
+            color: #4A5568;
+        }
+        
+        .category-header {
+            color: #4A5568;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .article-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .bookmark-btn {
+            background: none;
+            border: none;
+            color: #A0AEC0;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .bookmark-btn.active {
+            color: #FF6B95;
+        }
+        
+        .article-title {
+            font-weight: 600;
+            color: #2D3748;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .article-desc {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #A0AEC0;
+            font-size: 0.8rem;
+            margin-top: 15px;
+        }
+        
+        .read-btn {
+            background: #FF6B95;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .read-btn:hover {
+            background: #E55A81;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+        }
+        
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .modal-title {
+            color: #2D3748;
+            font-weight: 600;
+        }
+        
+        .modal-body {
+            max-height: 60vh;
+            overflow-y: auto;
+            color: #4A5568;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header-section">
+            <h2 class="page-title">
+                <i class="fas fa-book-reader" style="color:#FF6B95;"></i> Mom Articles & Resources
+            </h2>
+            <p class="page-subtitle">Essential reading for your pregnancy and motherhood journey</p>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-card">
+            <div class="row">
+                <div class="col-md-8 mb-3 mb-md-0">
+                    <div style="position:relative;">
+                        <i class="fas fa-search" style="position:absolute; left:15px; top:14px; color:#A0AEC0;"></i>
+                        <input type="text" class="search-input" placeholder="Search articles..." style="padding-left:45px;" onkeyup="filterArticles()">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select class="category-filter" onchange="filterArticles()">
+                        <option value="">All Categories</option>
+                        <option value="pregnancy">Pregnancy</option>
+                        <option value="postpartum">Postpartum</option>
+                        <option value="baby-care">Baby Care</option>
+                        <option value="nutrition">Nutrition</option>
+                        <option value="mental-health">Mental Health</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Articles Container -->
+        <div id="articlesContainer">
+            <!-- Pregnancy Articles -->
+            <div class="category-header" data-category="pregnancy">
+                <i class="fas fa-baby me-2"></i>Pregnancy Care
+            </div>
+            
+            <div class="article-card" data-category="pregnancy">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#E0F3FA; color:#00B4D8;">Pregnancy</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">First Trimester: What to Expect</div>
+                <div class="article-desc">
+                    A week-by-week guide to your first 12 weeks, from early symptoms to important tests.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>8 min read</span>
+                    <span>Updated: Dec 2023</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(1)">
+                    Read Article
+                </button>
+            </div>
+
+            <div class="article-card" data-category="pregnancy">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#E0F3FA; color:#00B4D8;">Pregnancy</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">Safe Exercises During Pregnancy</div>
+                <div class="article-desc">
+                    Stay active safely with these approved exercises for each trimester.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>6 min read</span>
+                    <span>Updated: Jan 2024</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(2)">
+                    Read Article
+                </button>
+            </div>
+
+            <div class="article-card" data-category="pregnancy">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#E0F3FA; color:#00B4D8;">Pregnancy</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">Preparing Your Birth Plan</div>
+                <div class="article-desc">
+                    A step-by-step guide to creating a birth plan that works for you.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>10 min read</span>
+                    <span>Updated: Nov 2023</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(3)">
+                    Read Article
+                </button>
+            </div>
+
+            <!-- Postpartum Articles -->
+            <div class="category-header" data-category="postpartum">
+                <i class="fas fa-heart me-2"></i>Postpartum Recovery
+            </div>
+            
+            <div class="article-card" data-category="postpartum">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#F0FFF4; color:#48BB78;">Postpartum</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">The First 6 Weeks After Birth</div>
+                <div class="article-desc">
+                    What to expect physically and emotionally during the initial recovery period.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>7 min read</span>
+                    <span>Updated: Dec 2023</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(4)">
+                    Read Article
+                </button>
+            </div>
+
+            <div class="article-card" data-category="postpartum">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#F0FFF4; color:#48BB78;">Postpartum</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">Postpartum Nutrition Guide</div>
+                <div class="article-desc">
+                    Essential nutrients for healing and breastfeeding.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>5 min read</span>
+                    <span>Updated: Jan 2024</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(5)">
+                    Read Article
+                </button>
+            </div>
+
+            <!-- Baby Care Articles -->
+            <div class="category-header" data-category="baby-care">
+                <i class="fas fa-child me-2"></i>Baby Care
+            </div>
+            
+            <div class="article-card" data-category="baby-care">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#FFFAF0; color:#ED8936;">Baby Care</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">Newborn Sleep Patterns</div>
+                <div class="article-desc">
+                    Understanding and establishing healthy sleep habits from day one.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>6 min read</span>
+                    <span>Updated: Jan 2024</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(6)">
+                    Read Article
+                </button>
+            </div>
+
+            <div class="article-card" data-category="baby-care">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#FFFAF0; color:#ED8936;">Baby Care</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">Breastfeeding Basics</div>
+                <div class="article-desc">
+                    A comprehensive guide to successful breastfeeding.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>8 min read</span>
+                    <span>Updated: Dec 2023</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(7)">
+                    Read Article
+                </button>
+            </div>
+
+            <!-- Mental Health Articles -->
+            <div class="category-header" data-category="mental-health">
+                <i class="fas fa-brain me-2"></i>Mental Health
+            </div>
+            
+            <div class="article-card" data-category="mental-health">
+                <div class="article-header">
+                    <span class="article-badge" style="background:#FAF5FF; color:#9F7AEA;">Mental Health</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(this)">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+                <div class="article-title">Understanding Baby Blues vs. Postpartum Depression</div>
+                <div class="article-desc">
+                    Learn to recognize the signs and when to seek help.
+                </div>
+                <div class="article-meta">
+                    <span><i class="fas fa-clock me-1"></i>7 min read</span>
+                    <span>Updated: Jan 2024</span>
+                </div>
+                <button class="read-btn mt-3" onclick="openArticle(8)">
+                    Read Article
+                </button>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results" style="display:none;">
+            <i class="fas fa-search fa-2x mb-3"></i>
+            <h4>No articles found</h4>
+            <p>Try different keywords or categories</p>
+        </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div class="modal fade" id="articleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="articleModalTitle">Article Title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="articleModalContent">
+                    <!-- Article content will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn" style="background:#FF6B95; color:white;" onclick="window.print()">
+                        <i class="fas fa-print me-1"></i>Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav style="position:fixed; bottom:0; left:0; width:100%; background:white; display:flex; justify-content:space-around; padding:12px 10px; border-top:1px solid #E2E8F0; z-index:99;">
+        <a href="/dashboard" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-home" style="font-size:1.2rem;"></i>
+            <span>Home</span>
+        </a>
+        <a href="/vaccine-tracker" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-syringe" style="font-size:1.2rem;"></i>
+            <span>Vaccine</span>
+        </a>
+        <a href="/mom-articles" style="text-decoration:none; color:#FF6B95; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-book-open" style="font-size:1.2rem;"></i>
+            <span>Articles</span>
+        </a>
+        <a href="/profile" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-user" style="font-size:1.2rem;"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Article data
+        const articles = {
+            1: {
+                title: "First Trimester: What to Expect",
+                content: `
+                    <h4>Week 1-4: The Beginning</h4>
+                    <p>During these early weeks, you might not even know you're pregnant yet. The fertilized egg implants in your uterus, and your body starts producing pregnancy hormones.</p>
+                    
+                    <h4>Common Symptoms:</h4>
+                    <ul>
+                        <li>Missed period</li>
+                        <li>Fatigue</li>
+                        <li>Tender breasts</li>
+                        <li>Nausea (morning sickness)</li>
+                        <li>Frequent urination</li>
+                    </ul>
+                    
+                    <h4>Important Steps:</h4>
+                    <ol>
+                        <li>Schedule your first prenatal appointment</li>
+                        <li>Start taking prenatal vitamins with folic acid</li>
+                        <li>Avoid alcohol, smoking, and certain foods</li>
+                        <li>Discuss any medications with your doctor</li>
+                    </ol>
+                `
+            },
+            2: {
+                title: "Safe Exercises During Pregnancy",
+                content: `
+                    <h4>First Trimester (Weeks 1-12)</h4>
+                    <ul>
+                        <li>Walking: 30 minutes daily</li>
+                        <li>Prenatal yoga: Gentle stretching</li>
+                        <li>Swimming: Low impact, full body</li>
+                    </ul>
+                    
+                    <h4>Second Trimester (Weeks 13-26)</h4>
+                    <ul>
+                        <li>Stationary cycling</li>
+                        <li>Low-impact aerobics</li>
+                        <li>Pelvic floor exercises</li>
+                    </ul>
+                    
+                    <h4>Third Trimester (Weeks 27-40)</h4>
+                    <ul>
+                        <li>Gentle walking</li>
+                        <li>Birth ball exercises</li>
+                        <li>Deep breathing and relaxation</li>
+                    </ul>
+                `
+            },
+            3: {
+                title: "Preparing Your Birth Plan",
+                content: `
+                    <h4>Key Elements of a Birth Plan:</h4>
+                    <ul>
+                        <li>Preferred birth location (hospital, birth center, home)</li>
+                        <li>Pain management preferences</li>
+                        <li>Labor positions you'd like to try</li>
+                        <li>Who you want in the room</li>
+                        <li>Newborn care preferences</li>
+                    </ul>
+                    
+                    <h4>Tips for Creating Your Plan:</h4>
+                    <ol>
+                        <li>Discuss options with your healthcare provider</li>
+                        <li>Be flexible - birth can be unpredictable</li>
+                        <li>Share your plan with your birth partner</li>
+                        <li>Keep it simple (1-2 pages maximum)</li>
+                    </ol>
+                `
+            }
+        };
+
+        // Filter articles
+        function filterArticles() {
+            const searchTerm = document.querySelector('.search-input').value.toLowerCase();
+            const categoryFilter = document.querySelector('.category-filter').value;
+            const articles = document.querySelectorAll('.article-card');
+            const headers = document.querySelectorAll('.category-header');
+            let visibleCount = 0;
+            
+            // Hide all articles first
+            articles.forEach(article => {
+                article.style.display = 'none';
+            });
+            
+            // Hide all headers
+            headers.forEach(header => {
+                header.style.display = 'none';
+            });
+            
+            // Show matching articles
+            articles.forEach(article => {
+                const title = article.querySelector('.article-title').textContent.toLowerCase();
+                const desc = article.querySelector('.article-desc').textContent.toLowerCase();
+                const category = article.getAttribute('data-category');
+                
+                let matchesSearch = searchTerm === '' || title.includes(searchTerm) || desc.includes(searchTerm);
+                let matchesCategory = categoryFilter === '' || category === categoryFilter;
+                
+                if (matchesSearch && matchesCategory) {
+                    article.style.display = 'block';
+                    visibleCount++;
+                    
+                    // Show the category header
+                    const categoryHeader = document.querySelector(`.category-header[data-category="${category}"]`);
+                    if (categoryHeader) {
+                        categoryHeader.style.display = 'block';
+                    }
+                }
+            });
+            
+            // Show/hide no results message
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+
+        // Toggle bookmark
+        function toggleBookmark(button) {
+            const icon = button.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.className = 'fas fa-bookmark';
+                button.classList.add('active');
+                alert('Article bookmarked!');
+            } else {
+                icon.className = 'far fa-bookmark';
+                button.classList.remove('active');
+                alert('Bookmark removed');
+            }
+        }
+
+        // Open article modal
+        function openArticle(id) {
+            if (articles[id]) {
+                document.getElementById('articleModalTitle').textContent = articles[id].title;
+                document.getElementById('articleModalContent').innerHTML = articles[id].content;
+                
+                const modal = new bootstrap.Modal(document.getElementById('articleModal'));
+                modal.show();
+            } else {
+                alert('Article content coming soon!');
+            }
+        }
+    </script>
+</body>
+</html>

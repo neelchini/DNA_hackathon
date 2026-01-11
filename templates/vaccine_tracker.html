@@ -1,0 +1,423 @@
+<!-- templates/vaccine_tracker.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccine Tracker - m💡m</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Quicksand', sans-serif;
+            color: #2D3748;
+            padding-top: 20px;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 20px;
+        }
+        
+        .header-section {
+            margin-bottom: 25px;
+        }
+        
+        .page-title {
+            color: #FF6B95;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .page-subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+        
+        .progress-card {
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+        }
+        
+        .progress-item {
+            text-align: center;
+            padding: 10px 5px;
+        }
+        
+        .progress-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .progress-label {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+        
+        .timeline-card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
+        }
+        
+        .timeline-header {
+            background: #E0F3FA;
+            color: #00B4D8;
+            padding: 12px 15px;
+            font-weight: 600;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .vaccine-item {
+            padding: 15px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .vaccine-item:last-child {
+            border-bottom: none;
+        }
+        
+        .vaccine-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .vaccine-content {
+            flex: 1;
+        }
+        
+        .vaccine-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2D3748;
+        }
+        
+        .vaccine-timing {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+        
+        .vaccine-desc {
+            font-size: 0.9rem;
+            color: #4A5568;
+            margin-bottom: 10px;
+        }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .notes-card {
+            background: #FFF5F5;
+            border: 1px solid #FEB2B2;
+            border-radius: 16px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .notes-title {
+            color: #E53E3E;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .btn-mark {
+            background: #FF6B95;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-mark:hover {
+            background: #E55A81;
+        }
+        
+        .completed {
+            background-color: #F0FFF4;
+        }
+        
+        .pending {
+            background-color: #FFF5F5;
+        }
+        
+        .upcoming {
+            background-color: #FFFAF0;
+        }
+        
+        .icon-completed {
+            background: #48BB78;
+            color: white;
+        }
+        
+        .icon-pending {
+            background: #ED8936;
+            color: white;
+        }
+        
+        .icon-upcoming {
+            background: #4299E1;
+            color: white;
+        }
+        
+        .icon-not-started {
+            background: #A0AEC0;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header-section">
+            <h2 class="page-title">
+                <i class="fas fa-syringe" style="color:#FF6B95;"></i> Vaccine Tracker
+            </h2>
+            <p class="page-subtitle">Track your vaccination schedule during pregnancy and postpartum</p>
+            
+            <!-- Progress Summary -->
+            <div class="progress-card">
+                <div class="row">
+                    <div class="col-3 progress-item">
+                        <div class="progress-number" style="color:#48BB78;">2/6</div>
+                        <div class="progress-label">Completed</div>
+                    </div>
+                    <div class="col-3 progress-item">
+                        <div class="progress-number" style="color:#ED8936;">1</div>
+                        <div class="progress-label">Pending</div>
+                    </div>
+                    <div class="col-3 progress-item">
+                        <div class="progress-number" style="color:#4299E1;">3</div>
+                        <div class="progress-label">Upcoming</div>
+                    </div>
+                    <div class="col-3 progress-item">
+                        <div class="progress-number" style="color:#718096;">14</div>
+                        <div class="progress-label">Days to next</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vaccine Schedule -->
+        <div class="timeline-card">
+            <div class="timeline-header">
+                <i class="fas fa-calendar-alt me-2"></i> Vaccination Schedule
+                <small style="font-size:0.85rem; opacity:0.8; margin-left:5px;">Based on your pregnancy timeline</small>
+            </div>
+            
+            <!-- Trimester 1 -->
+            <div class="trimester-section">
+                <div class="timeline-header" style="background:#4FC3F7; color:white;">
+                    1st Trimester (Week 1-12)
+                </div>
+                
+                <div class="vaccine-item completed">
+                    <div class="vaccine-icon icon-completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="vaccine-content">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <div class="vaccine-name">Influenza (Flu) Vaccine</div>
+                                <div class="vaccine-timing">Recommended: Any time during pregnancy</div>
+                            </div>
+                            <span class="badge" style="background:#48BB78; color:white;">Completed</span>
+                        </div>
+                        <div class="vaccine-desc">
+                            <strong>Why it's important:</strong> Protects you and your baby from flu complications. Pregnant women are at higher risk of severe flu.
+                            <br><strong>Note:</strong> Get the shot, not the nasal spray. Safe during any trimester.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vaccine-item upcoming">
+                    <div class="vaccine-icon icon-upcoming">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="vaccine-content">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <div class="vaccine-name">Tdap Vaccine</div>
+                                <div class="vaccine-timing">Recommended: 27-36 weeks (every pregnancy)</div>
+                            </div>
+                            <span class="badge" style="background:#4299E1; color:white;">Upcoming</span>
+                        </div>
+                        <div class="vaccine-desc">
+                            <strong>Why it's important:</strong> Protects your newborn from whooping cough (pertussis) which can be life-threatening for babies.
+                            <br><strong>Note:</strong> Your body creates antibodies that pass to baby before birth.
+                        </div>
+                        <button class="btn-mark" onclick="markAsDone(this)">
+                            <i class="fas fa-check me-1"></i>Mark as Done
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trimester 2 -->
+            <div class="trimester-section">
+                <div class="timeline-header" style="background:#4FC3F7; color:white;">
+                    2nd Trimester (Week 13-26)
+                </div>
+                
+                <div class="vaccine-item pending">
+                    <div class="vaccine-icon icon-pending">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="vaccine-content">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <div class="vaccine-name">COVID-19 Vaccine/Booster</div>
+                                <div class="vaccine-timing">Recommended: When eligible</div>
+                            </div>
+                            <span class="badge" style="background:#ED8936; color:white;">Pending</span>
+                        </div>
+                        <div class="vaccine-desc">
+                            <strong>Why it's important:</strong> Pregnant women with COVID-19 have higher risk of severe illness and preterm birth.
+                            <br><strong>Note:</strong> Can be taken with other vaccines. Talk to your doctor about timing.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trimester 3 -->
+            <div class="trimester-section">
+                <div class="timeline-header" style="background:#4FC3F7; color:white;">
+                    3rd Trimester (Week 27-40)
+                </div>
+                
+                <div class="vaccine-item">
+                    <div class="vaccine-icon icon-not-started">
+                        <i class="far fa-circle"></i>
+                    </div>
+                    <div class="vaccine-content">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <div class="vaccine-name">RSV Vaccine</div>
+                                <div class="vaccine-timing">Recommended: 32-36 weeks (seasonal)</div>
+                            </div>
+                            <span class="badge" style="background:#A0AEC0; color:white;">Not Started</span>
+                        </div>
+                        <div class="vaccine-desc">
+                            <strong>Why it's important:</strong> Protects your newborn from Respiratory Syncytial Virus, a common cause of hospitalization in infants.
+                            <br><strong>Note:</strong> Given September-January in most regions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Postpartum -->
+            <div class="trimester-section">
+                <div class="timeline-header" style="background:#48BB78; color:white;">
+                    After Delivery
+                </div>
+                
+                <div class="vaccine-item">
+                    <div class="vaccine-icon icon-not-started">
+                        <i class="far fa-circle"></i>
+                    </div>
+                    <div class="vaccine-content">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <div class="vaccine-name">MMR Vaccine</div>
+                                <div class="vaccine-timing">Recommended: After delivery if not immune</div>
+                            </div>
+                            <span class="badge" style="background:#A0AEC0; color:white;">Postpartum</span>
+                        </div>
+                        <div class="vaccine-desc">
+                            <strong>Why it's important:</strong> Measles, mumps, rubella protection. Rubella during pregnancy can cause birth defects.
+                            <br><strong>Note:</strong> Should not be given during pregnancy. Safe while breastfeeding.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Notes -->
+        <div class="notes-card">
+            <div class="notes-title">
+                <i class="fas fa-exclamation-triangle me-2"></i>Important Notes
+            </div>
+            <ul style="margin-bottom:0; color:#4A5568; font-size:0.9rem;">
+                <li>Always consult with your healthcare provider before getting any vaccine</li>
+                <li>Report any side effects to your doctor immediately</li>
+                <li>Keep a record of all vaccinations for your baby's pediatrician</li>
+                <li>Some vaccines can be given at the same time</li>
+                <li>Vaccines are generally safe during breastfeeding</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav style="position:fixed; bottom:0; left:0; width:100%; background:white; display:flex; justify-content:space-around; padding:12px 10px; border-top:1px solid #E2E8F0; z-index:99;">
+        <a href="/dashboard" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-home" style="font-size:1.2rem;"></i>
+            <span>Home</span>
+        </a>
+        <a href="/vaccine-tracker" style="text-decoration:none; color:#FF6B95; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-syringe" style="font-size:1.2rem;"></i>
+            <span>Vaccine</span>
+        </a>
+        <a href="/mom-articles" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-book-open" style="font-size:1.2rem;"></i>
+            <span>Articles</span>
+        </a>
+        <a href="/profile" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
+            <i class="fas fa-user" style="font-size:1.2rem;"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        function markAsDone(button) {
+            const vaccineItem = button.closest('.vaccine-item');
+            const badge = vaccineItem.querySelector('.badge');
+            const icon = vaccineItem.querySelector('.vaccine-icon');
+            
+            // Update status
+            badge.textContent = 'Completed';
+            badge.style.background = '#48BB78';
+            
+            // Update icon
+            icon.className = 'vaccine-icon icon-completed';
+            icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+            
+            // Update button
+            button.innerHTML = '<i class="fas fa-check me-1"></i>Done!';
+            button.style.background = '#A0AEC0';
+            button.disabled = true;
+            
+            // Update background
+            vaccineItem.classList.remove('upcoming', 'pending');
+            vaccineItem.classList.add('completed');
+            
+            // Show notification
+            alert('Vaccine marked as completed!');
+        }
+    </script>
+</body>
+</html>

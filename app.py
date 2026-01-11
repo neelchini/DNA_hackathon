@@ -101,7 +101,25 @@ def sos_emergency():
 def health_records():
     return render_template('health_records.html')
 
+# Add these routes after your existing routes
 
+@app.route('/vaccine-tracker')
+@login_required
+def vaccine_tracker():
+    # Mock data for vaccine progress
+    vaccine_data = {
+        'completed_vaccines': 2,
+        'pending_vaccines': 1,
+        'upcoming_vaccines': 3,
+        'total_vaccines': 6,
+        'next_vaccine_days': 14
+    }
+    return render_template('vaccine_tracker.html', **vaccine_data)
+
+@app.route('/mom-articles')
+@login_required
+def mom_articles():
+    return render_template('mom_articles.html')
 
 # CHW Dashboard
 @app.route('/chw-dashboard')
