@@ -3,7 +3,7 @@
 {% block content %}
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<div class="dashboard-container">
+<!-- <div class="dashboard-container">
     <header class="app-header">
         <div class="header-left">
             <button class="btn-back" onclick="goBack()">
@@ -39,7 +39,7 @@
                 </div>
             </div>
         </div>
-    </header>
+    </header> -->
 
     <main class="app-main">
         <!-- Welcome Section -->
@@ -542,28 +542,7 @@
         <div class="bottom-spacing"></div>
     </main>
 
-    <nav class="bottom-navigation">
-        <a href="{{ url_for('dashboard') }}" class="nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="{{ url_for('health_records') }}" class="nav-item">
-            <i class="fa-solid fa-file-medical"></i>
-            <span>Records</span>
-        </a>
-        <a href="{{ url_for('nutrition_scanner') }}" class="nav-item">
-            <i class="fa-solid fa-camera"></i>
-            <span>Scan</span>
-        </a>
-        <a href="{{ url_for('child_development') }}" class="nav-item">
-            <i class="fa-solid fa-baby"></i>
-            <span>Baby</span>
-        </a>
-        <a href="{{ url_for('family_planning') }}" class="nav-item active">
-            <i class="fa-solid fa-venus-mars"></i>
-            <span>Plan</span>
-        </a>
-    </nav>
+    
 </div>
 
 <!-- Educational Content Modal -->

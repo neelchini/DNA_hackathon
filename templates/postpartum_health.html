@@ -1,27 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Mom Articles - MOM Care{% endblock %}
+
+{% block content %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Postpartum Health | m❤️m</title>
+    <title>Postpartum Health | M❤️M Care</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* ===== CORE VARIABLES ===== */
         :root {
             --primary: #FF6B95;
             --primary-dark: #E55A81;
             --primary-light: #FFE4EC;
-            --secondary: #6C63FF;
-            --accent-blue: #4FC3F7;
-            --accent-green: #4CAF50;
-            --accent-purple: #9C27B0;
+            --secondary: #4ECDC4;
+            --teal: #6BE6DD;
+            --accent: #FFD166;
+            --success: #06D6A0;
+            --danger: #EF476F;
+            --warning: #FF9E6D;
+            --purple: #9C27B0;
             --bg-primary: #F8FAFC;
             --bg-card: #FFFFFF;
             --text-primary: #2D3748;
             --text-secondary: #718096;
             --border-light: #E2E8F0;
-            --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+            --gradient-primary: linear-gradient(135deg, #FF6B95, #FF8BA7);
+            --gradient-secondary: linear-gradient(135deg, #4ECDC4, #6BE6DD);
+            --gradient-accent: linear-gradient(135deg, #FFD166, #FFE08A);
+            --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * { 
@@ -31,50 +44,148 @@
         }
         
         body { 
-            background-color: var(--bg-primary); 
-            font-family: 'Quicksand', sans-serif; 
+            font-family: 'Nunito', sans-serif; 
             color: var(--text-primary); 
-            font-size: 16px; 
-            line-height: 1.5;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
-        
-        .dashboard-container { 
-            max-width: 100%; 
-            min-height: 100vh; 
-            padding-bottom: 80px; 
+
+        /* ===== FLOATING BACKGROUND ELEMENTS ===== */
+        .floating-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .float-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+            animation: float 25s infinite ease-in-out;
+            filter: blur(40px);
+        }
+
+        .float-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            right: 5%;
+            background: var(--gradient-primary);
+            animation-delay: 0s;
+        }
+
+        .float-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 20%;
+            left: 5%;
+            background: var(--gradient-secondary);
+            animation-delay: 5s;
+        }
+
+        .float-3 {
+            width: 150px;
+            height: 150px;
+            top: 70%;
+            right: 15%;
+            background: var(--gradient-accent);
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) translateX(0) rotate(0deg); 
+            }
+            33% { 
+                transform: translateY(-30px) translateX(20px) rotate(120deg); 
+            }
+            66% { 
+                transform: translateY(30px) translateX(-20px) rotate(240deg); 
+            }
+        }
+
+        /* ===== LANGUAGE TOGGLE ===== */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255, 107, 149, 0.2);
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Nunito', sans-serif;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 149, 0.3);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(255, 107, 149, 0.1);
+            color: var(--primary);
+            transform: scale(1.05);
         }
 
         /* ===== HEADER ===== */
         .app-header {
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 15px 20px; 
-            background: var(--bg-card); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(255, 107, 149, 0.1);
         }
         
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
         }
         
         .logo-img {
-            height: 50px;
+            height: 55px;
             width: auto;
-            border-radius: 10px;
-            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
         }
         
         .logo-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-tagline {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
         }
         
         .header-right {
@@ -84,89 +195,78 @@
         }
         
         .btn-icon, .profile-avatar { 
-            width: 40px; 
-            height: 40px; 
+            width: 45px; 
+            height: 45px; 
             border-radius: 12px; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
             cursor: pointer; 
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            transition: var(--transition);
         }
         
         .btn-icon { 
             background: white; 
-            border: 1px solid var(--border-light); 
+            border: 1px solid rgba(255, 107, 149, 0.2); 
             color: var(--text-secondary); 
         }
         
+        .btn-icon:hover {
+            background: rgba(255, 107, 149, 0.1);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
         .profile-avatar { 
-            background: linear-gradient(135deg, var(--accent-blue), var(--secondary)); 
+            background: var(--gradient-primary); 
             color: white; 
         }
-
-        /* Dropdown */
-        .profile-dropdown { 
-            position: relative; 
-        }
         
-        .dropdown-menu { 
-            display: none; 
-            position: absolute; 
-            top: 45px; 
-            right: 0; 
-            background: white; 
-            width: 180px; 
-            border-radius: 12px; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
-            padding: 8px; 
-            border: 1px solid #eee; 
-            z-index: 101;
-        }
-        
-        .profile-dropdown:hover .dropdown-menu { 
-            display: block; 
-        }
-        
-        .dropdown-item { 
-            display: flex; 
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px; 
-            color: var(--text-primary); 
-            text-decoration: none; 
-            border-radius: 8px; 
-            font-size: 0.9rem; 
-        }
-        
-        .dropdown-item:hover { 
-            background: var(--bg-primary); 
-        }
-        
-        .dropdown-divider { 
-            border-top: 1px solid #eee; 
-            margin: 6px 0; 
-        }
-        
-        .text-danger { 
-            color: #e53e3e !important; 
+        .profile-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 149, 0.3);
         }
 
         /* ===== MAIN CONTENT ===== */
         .app-main { 
-            padding: 20px; 
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         /* Welcome Section */
         .welcome-section {
-            margin-bottom: 25px;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 149, 0.1) 0%,
+                rgba(78, 205, 196, 0.1) 100%);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
-        
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
         .welcome-content { 
             display: flex; 
             justify-content: space-between; 
-            align-items: flex-start;
-            margin-bottom: 20px; 
+            align-items: center;
+            position: relative;
+            z-index: 2;
         }
         
         .user-greeting {
@@ -174,104 +274,117 @@
         }
         
         .greeting-text { 
-            font-size: 1.6rem; 
+            font-size: 2.2rem; 
             font-weight: 700; 
-            margin-bottom: 8px; 
+            margin-bottom: 0.8rem; 
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
         }
         
         .postpartum-info {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 15px;
             align-items: center;
         }
         
         .week-badge { 
-            background: var(--primary-light); 
-            color: var(--primary); 
-            padding: 8px 15px; 
-            border-radius: 20px; 
-            font-weight: 600; 
-            font-size: 0.9rem; 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 6px; 
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid var(--primary);
         }
         
         .baby-info { 
-            font-size: 0.9rem; 
+            font-size: 1rem; 
             color: var(--text-secondary);
+            padding: 0.8rem 1.2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
         }
 
         .sos-button { 
-            background: #FFF5F5; 
-            border: 1px solid #FEB2B2; 
-            color: #E53E3E; 
-            padding: 12px 15px; 
-            border-radius: 16px; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            font-size: 0.8rem; 
-            font-weight: 700; 
+            background: linear-gradient(135deg, #FF4757, #FF6B6B);
+            color: white;
+            padding: 1.2rem 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: var(--transition);
+            border: none;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
         }
         
         .sos-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.2);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
         }
         
         .sos-pulse { 
-            font-size: 1.2rem; 
-            margin-bottom: 4px; 
-            animation: pulse 2s infinite; 
+            font-size: 1.5rem; 
+            margin-bottom: 5px;
+            animation: pulse 2s infinite ease-in-out; 
         }
         
         @keyframes pulse { 
-            0% { 
-                transform: scale(1); 
-                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); 
-            } 
-            70% { 
-                transform: scale(1.1); 
-                box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); 
-            } 
-            100% { 
-                transform: scale(1); 
-                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); 
-            } 
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
         }
 
         /* Progress Section */
         .progress-section {
-            margin-bottom: 25px;
+            margin-bottom: 2.5rem;
         }
         
         .progress-card {
             background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
         }
         
         .progress-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 1.5rem;
         }
         
         .progress-title {
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
         }
         
         .progress-stats {
             display: flex;
-            gap: 15px;
+            gap: 20px;
         }
         
         .stat-item {
@@ -279,13 +392,13 @@
         }
         
         .stat-value {
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.8rem;
+            font-weight: 800;
             color: var(--primary);
         }
         
         .stat-label {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--text-secondary);
         }
         
@@ -294,180 +407,145 @@
             border-radius: 10px;
             height: 12px;
             overflow: hidden;
-            margin: 15px 0;
+            margin: 1.5rem 0;
+            position: relative;
         }
         
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            background: var(--gradient-primary);
             border-radius: 10px;
-            width: 65%;
-            transition: width 0.5s ease;
+            width: 0;
+            transition: width 1.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
         }
         
         .milestone-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 15px;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            margin-top: 2rem;
         }
         
         .milestone {
             text-align: center;
-            padding: 10px;
-            border-radius: 10px;
-            background: var(--bg-primary);
-            transition: all 0.3s ease;
+            padding: 1.2rem 0.5rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .milestone:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-soft);
         }
         
         .milestone.active {
             background: var(--primary-light);
             color: var(--primary);
             font-weight: 600;
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(255, 107, 149, 0.2);
         }
         
         .milestone.completed {
-            background: var(--accent-green);
+            background: var(--success);
             color: white;
         }
         
         .milestone-icon {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
         }
 
-        /* Recovery Tracking */
+        /* Health Tracking */
         .tracking-section {
-            margin-bottom: 25px;
+            margin-bottom: 2.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
         }
         
         .tracking-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
         }
         
         .tracking-card {
             background: white;
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tracking-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
         }
         
         .tracking-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
         }
         
         .tracking-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
+            gap: 15px;
+            margin-bottom: 1.2rem;
         }
         
         .tracking-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-        }
-        
-        .tracking-title {
-            font-size: 1rem;
-            font-weight: 600;
-        }
-        
-        .tracking-value {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin: 5px 0;
-        }
-        
-        .tracking-subtitle {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-        
-        .tracking-trend {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.8rem;
-            margin-top: 5px;
-        }
-        
-        .trend-up {
-            color: var(--accent-green);
-        }
-        
-        .trend-down {
-            color: #E53E3E;
-        }
-
-        /* Daily Wellness */
-        .wellness-section {
-            margin-bottom: 25px;
-        }
-        
-        .wellness-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-        
-        .wellness-item {
-            background: white;
-            border-radius: 12px;
-            padding: 15px 10px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        
-        .wellness-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        
-        .wellness-item.completed {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-        
-        .wellness-icon {
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-        }
-        
-        .wellness-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        /* Exercises */
-        .exercises-section {
-            margin-bottom: 25px;
-        }
-        
-        .exercise-card {
-            background: white;
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 15px;
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-        
-        .exercise-icon {
             width: 50px;
             height: 50px;
             border-radius: 12px;
@@ -476,7 +554,148 @@
             justify-content: center;
             color: white;
             font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tracking-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .tracking-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+        
+        .tracking-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .tracking-trend {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            background: rgba(6, 214, 160, 0.1);
+            display: inline-flex;
+        }
+        
+        .trend-up {
+            color: var(--success);
+        }
+        
+        .trend-down {
+            background: rgba(239, 71, 111, 0.1);
+            color: var(--danger);
+        }
+
+        /* Daily Wellness */
+        .wellness-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .wellness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .wellness-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wellness-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .wellness-item.completed {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .wellness-item.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+        
+        .wellness-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .wellness-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Exercises */
+        .exercises-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .exercise-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
             flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
         
         .exercise-content {
@@ -484,35 +703,38 @@
         }
         
         .exercise-title {
-            font-size: 1rem;
+            font-size: 1.2rem;
             font-weight: 600;
-            margin-bottom: 5px;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
         }
         
         .exercise-description {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--text-secondary);
-            margin-bottom: 8px;
+            margin-bottom: 1rem;
         }
         
         .exercise-progress {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
         }
         
         .exercise-bar {
             flex: 1;
-            height: 6px;
+            height: 8px;
             background: #E2E8F0;
-            border-radius: 3px;
+            border-radius: 4px;
             overflow: hidden;
         }
         
         .exercise-progress-fill {
             height: 100%;
-            background: var(--accent-green);
-            border-radius: 3px;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1s ease;
         }
         
         .exercise-actions {
@@ -521,577 +743,845 @@
         }
         
         .btn-exercise {
-            padding: 8px 12px;
-            border-radius: 8px;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
             border: none;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         
         .btn-start {
-            background: var(--primary);
+            background: var(--gradient-primary);
             color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 149, 0.3);
         }
         
         .btn-start:hover {
-            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 149, 0.4);
         }
         
         .btn-info {
-            background: var(--bg-primary);
+            background: white;
             color: var(--text-primary);
+            border: 2px solid rgba(255, 107, 149, 0.2);
         }
         
         .btn-info:hover {
-            background: var(--border-light);
+            background: rgba(255, 107, 149, 0.1);
+            transform: translateY(-2px);
         }
 
         /* Resources */
         .resources-section {
-            margin-bottom: 25px;
+            margin-bottom: 5rem;
         }
         
         .resources-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
         
         .resource-card {
             background: white;
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
         }
         
         .resource-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
         }
         
         .resource-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
+            gap: 15px;
+            margin-bottom: 1.2rem;
         }
         
         .resource-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
         
         .resource-title {
-            font-size: 1rem;
+            font-size: 1.2rem;
             font-weight: 600;
+            color: var(--text-primary);
         }
         
         .resource-description {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--text-secondary);
-            margin-bottom: 15px;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
         }
         
         .btn-resource {
             width: 100%;
-            padding: 10px;
-            border-radius: 10px;
+            padding: 1rem;
+            border-radius: 15px;
             border: none;
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            background: rgba(255, 107, 149, 0.1);
+            color: var(--primary);
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
         
         .btn-resource:hover {
-            background: var(--border-light);
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 149, 0.3);
         }
 
-        /* Bottom Nav */
+        /* Bottom Navigation */
         .bottom-navigation { 
             position: fixed; 
             bottom: 0; 
             left: 0; 
             width: 100%; 
-            background: white; 
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(15px);
             display: flex; 
             justify-content: space-around; 
-            padding: 12px 10px; 
-            border-top: 1px solid #eee; 
+            padding: 1rem 0.5rem; 
+            border-top: 1px solid rgba(255, 107, 149, 0.1);
             z-index: 99; 
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
         }
         
         .nav-item { 
             text-decoration: none; 
-            color: #A0AEC0; 
-            font-size: 0.75rem; 
+            color: var(--text-secondary); 
+            font-size: 0.8rem; 
             display: flex; 
             flex-direction: column; 
             align-items: center; 
             gap: 5px; 
-            transition: all 0.3s ease;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+        }
+        
+        .nav-item:hover { 
+            color: var(--primary); 
+            background: rgba(255, 107, 149, 0.1);
         }
         
         .nav-item.active { 
-            color: var(--primary); 
+            color: white; 
+            background: var(--gradient-primary);
+            box-shadow: 0 4px 15px rgba(255, 107, 149, 0.3);
         }
         
         .nav-item i { 
             font-size: 1.3rem; 
         }
 
-        /* Colors */
-        .pink { background: #FF9A9E; } 
-        .green { background: #A8E6CF; } 
-        .blue { background: #89C2D9; }
-        .purple { background: #CDB4DB; } 
-        .teal { background: #48CAE4; } 
-        .orange { background: #FFB4A2; }
-        .indigo { background: #9FA8DA; }
-        .amber { background: #FFD54F; color: #333; }
-        .cyan { background: #4DD0E1; }
-        .lime { background: #DCE775; color: #333; }
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .app-main {
+                padding: 1rem;
+            }
+            
+            .welcome-section {
+                padding: 1.5rem;
+            }
+            
+            .welcome-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .greeting-text {
+                font-size: 1.8rem;
+            }
+            
+            .postpartum-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .milestone-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .wellness-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .exercise-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .exercise-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
-        .bottom-spacing {
-            height: 20px;
+        @media (max-width: 480px) {
+            .tracking-grid,
+            .wellness-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .milestone-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .app-header {
+                padding: 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
+
 <body>
-    <div class="dashboard-container">
-        <header class="app-header">
-            <div class="logo-container">
-                <img src="../image/logo.png" class="logo-img" >
-            </div>
-            
-            <div class="header-right">
-                <button id="lang-toggle" class="btn-icon" onclick="toggleLanguage()" title="Toggle Language">
-                    <i class="fa-solid fa-globe"></i>
-                </button>
-                <div class="profile-dropdown">
-                    <div class="profile-avatar">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <div class="dropdown-menu">
-                        <a href="/profile" class="dropdown-item">
-                            <i class="fa-solid fa-user-circle"></i>
-                            My Profile
-                        </a>
-                        <a href="/health-records" class="dropdown-item">
-                            <i class="fa-solid fa-file-medical"></i>
-                            Health Records
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="/logout" class="dropdown-item text-danger">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            Logout
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <main class="app-main">
-            <section class="welcome-section">
-                <div class="welcome-content">
-                    <div class="user-greeting">
-                        <h1 class="greeting-text">Postpartum Recovery, Sultana! <span class="wave">💖</span></h1>
-                        <div class="postpartum-info">
-                            <div class="week-badge">
-                                <i class="fa-solid fa-baby"></i>
-                                <span>3 Weeks Postpartum</span>
-                            </div>
-                            <div class="baby-info">Baby Aisha is growing well! 👶</div>
-                        </div>
-                    </div>
-                    
-                    <button class="sos-button" onclick="navTo('sos-emergency')">
-                        <div class="sos-pulse">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <span>SOS</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- Recovery Progress -->
-            <section class="progress-section">
-                <div class="progress-card">
-                    <div class="progress-header">
-                        <h2 class="progress-title">Your Recovery Journey</h2>
-                        <div class="progress-stats">
-                            <div class="stat-item">
-                                <div class="stat-value">65%</div>
-                                <div class="stat-label">Complete</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" id="recoveryProgress"></div>
-                    </div>
-                    <div class="milestone-grid">
-                        <div class="milestone completed">
-                            <div class="milestone-icon">👶</div>
-                            <div>Birth</div>
-                        </div>
-                        <div class="milestone completed">
-                            <div class="milestone-icon">🏠</div>
-                            <div>Home</div>
-                        </div>
-                        <div class="milestone active">
-                            <div class="milestone-icon">💪</div>
-                            <div>Strength</div>
-                        </div>
-                        <div class="milestone">
-                            <div class="milestone-icon">🧘</div>
-                            <div>Balance</div>
-                        </div>
-                        <div class="milestone">
-                            <div class="milestone-icon">❤️</div>
-                            <div>Wellness</div>
-                        </div>
-                        <div class="milestone">
-                            <div class="milestone-icon">🎯</div>
-                            <div>Goals</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Health Tracking -->
-            <section class="tracking-section">
-                <h2 class="section-title">Health Tracking</h2>
-                <div class="tracking-grid">
-                    <div class="tracking-card">
-                        <div class="tracking-header">
-                            <div class="tracking-icon pink">
-                                <i class="fa-solid fa-weight-scale"></i>
-                            </div>
-                            <div class="tracking-title">Weight</div>
-                        </div>
-                        <div class="tracking-value">68.5 kg</div>
-                        <div class="tracking-subtitle">Pre-pregnancy: 62 kg</div>
-                        <div class="tracking-trend trend-down">
-                            <i class="fa-solid fa-arrow-down"></i>
-                            <span>1.2 kg lost this week</span>
-                        </div>
-                    </div>
-                    
-                    <div class="tracking-card">
-                        <div class="tracking-header">
-                            <div class="tracking-icon blue">
-                                <i class="fa-solid fa-heart-pulse"></i>
-                            </div>
-                            <div class="tracking-title">Blood Pressure</div>
-                        </div>
-                        <div class="tracking-value">118/76</div>
-                        <div class="tracking-subtitle">Normal range</div>
-                        <div class="tracking-trend trend-up">
-                            <i class="fa-solid fa-arrow-up"></i>
-                            <span>Stable</span>
-                        </div>
-                    </div>
-                    
-                    <div class="tracking-card">
-                        <div class="tracking-header">
-                            <div class="tracking-icon green">
-                                <i class="fa-solid fa-moon"></i>
-                            </div>
-                            <div class="tracking-title">Sleep</div>
-                        </div>
-                        <div class="tracking-value">5.2 hrs</div>
-                        <div class="tracking-subtitle">Average per night</div>
-                        <div class="tracking-trend trend-down">
-                            <i class="fa-solid fa-arrow-down"></i>
-                            <span>Need more rest</span>
-                        </div>
-                    </div>
-                    
-                    <div class="tracking-card">
-                        <div class="tracking-header">
-                            <div class="tracking-icon purple">
-                                <i class="fa-solid fa-face-smile"></i>
-                            </div>
-                            <div class="tracking-title">Mood</div>
-                        </div>
-                        <div class="tracking-value">Good</div>
-                        <div class="tracking-subtitle">Feeling positive today</div>
-                        <div class="tracking-trend trend-up">
-                            <i class="fa-solid fa-arrow-up"></i>
-                            <span>Improved from yesterday</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Daily Wellness -->
-            <section class="wellness-section">
-                <h2 class="section-title">Daily Wellness Checklist</h2>
-                <div class="wellness-grid">
-                    <div class="wellness-item completed">
-                        <div class="wellness-icon">💧</div>
-                        <div class="wellness-label">Hydration</div>
-                    </div>
-                    <div class="wellness-item completed">
-                        <div class="wellness-icon">💊</div>
-                        <div class="wellness-label">Vitamins</div>
-                    </div>
-                    <div class="wellness-item">
-                        <div class="wellness-icon">🚶</div>
-                        <div class="wellness-label">Walk</div>
-                    </div>
-                    <div class="wellness-item">
-                        <div class="wellness-icon">🧘</div>
-                        <div class="wellness-label">Breathing</div>
-                    </div>
-                    <div class="wellness-item completed">
-                        <div class="wellness-icon">🍎</div>
-                        <div class="wellness-label">Nutrition</div>
-                    </div>
-                    <div class="wellness-item">
-                        <div class="wellness-icon">📝</div>
-                        <div class="wellness-label">Journal</div>
-                    </div>
-                    <div class="wellness-item completed">
-                        <div class="wellness-icon">👶</div>
-                        <div class="wellness-label">Baby Bonding</div>
-                    </div>
-                    <div class="wellness-item">
-                        <div class="wellness-icon">🛌</div>
-                        <div class="wellness-label">Rest</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Recovery Exercises -->
-            <section class="exercises-section">
-                <h2 class="section-title">Recovery Exercises</h2>
-                
-                <div class="exercise-card">
-                    <div class="exercise-icon cyan">
-                        <i class="fa-solid fa-person-walking"></i>
-                    </div>
-                    <div class="exercise-content">
-                        <div class="exercise-title">Pelvic Floor Exercises</div>
-                        <div class="exercise-description">Gentle contractions to strengthen pelvic muscles</div>
-                        <div class="exercise-progress">
-                            <div class="exercise-bar">
-                                <div class="exercise-progress-fill" style="width: 70%;"></div>
-                            </div>
-                            <div>7/10 days</div>
-                        </div>
-                    </div>
-                    <div class="exercise-actions">
-                        <button class="btn-exercise btn-start">Start</button>
-                        <button class="btn-exercise btn-info">Info</button>
-                    </div>
-                </div>
-                
-                <div class="exercise-card">
-                    <div class="exercise-icon amber">
-                        <i class="fa-solid fa-child-reaching"></i>
-                    </div>
-                    <div class="exercise-content">
-                        <div class="exercise-title">Deep Breathing</div>
-                        <div class="exercise-description">Relaxation technique for stress reduction</div>
-                        <div class="exercise-progress">
-                            <div class="exercise-bar">
-                                <div class="exercise-progress-fill" style="width: 40%;"></div>
-                            </div>
-                            <div>4/10 days</div>
-                        </div>
-                    </div>
-                    <div class="exercise-actions">
-                        <button class="btn-exercise btn-start">Start</button>
-                        <button class="btn-exercise btn-info">Info</button>
-                    </div>
-                </div>
-                
-                <div class="exercise-card">
-                    <div class="exercise-icon lime">
-                        <i class="fa-solid fa-hands-holding-child"></i>
-                    </div>
-                    <div class="exercise-content">
-                        <div class="exercise-title">Posture Correction</div>
-                        <div class="exercise-description">Align your spine after pregnancy changes</div>
-                        <div class="exercise-progress">
-                            <div class="exercise-bar">
-                                <div class="exercise-progress-fill" style="width: 20%;"></div>
-                            </div>
-                            <div>2/10 days</div>
-                        </div>
-                    </div>
-                    <div class="exercise-actions">
-                        <button class="btn-exercise btn-start">Start</button>
-                        <button class="btn-exercise btn-info">Info</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Resources -->
-            <section class="resources-section">
-                <h2 class="section-title">Helpful Resources</h2>
-                <div class="resources-grid">
-                    <div class="resource-card">
-                        <div class="resource-header">
-                            <div class="resource-icon indigo">
-                                <i class="fa-solid fa-notes-medical"></i>
-                            </div>
-                            <div class="resource-title">Postpartum Symptoms</div>
-                        </div>
-                        <div class="resource-description">Learn what's normal and when to seek help</div>
-                        <button class="btn-resource">View Guide</button>
-                    </div>
-                    
-                    <div class="resource-card">
-                        <div class="resource-header">
-                            <div class="resource-icon teal">
-                                <i class="fa-solid fa-utensils"></i>
-                            </div>
-                            <div class="resource-title">Nutrition Guide</div>
-                        </div>
-                        <div class="resource-description">Healing foods for postpartum recovery</div>
-                        <button class="btn-resource">Explore Recipes</button>
-                    </div>
-                    
-                    <div class="resource-card">
-                        <div class="resource-header">
-                            <div class="resource-icon orange">
-                                <i class="fa-solid fa-people-group"></i>
-                            </div>
-                            <div class="resource-title">Support Groups</div>
-                        </div>
-                        <div class="resource-description">Connect with other new moms</div>
-                        <button class="btn-resource">Find Groups</button>
-                    </div>
-                    
-                    <div class="resource-card">
-                        <div class="resource-header">
-                            <div class="resource-icon pink">
-                                <i class="fa-solid fa-brain"></i>
-                            </div>
-                            <div class="resource-title">Mental Wellness</div>
-                        </div>
-                        <div class="resource-description">Coping with baby blues and beyond</div>
-                        <button class="btn-resource">Get Support</button>
-                    </div>
-                </div>
-            </section>
-
-            <div class="bottom-spacing"></div>
-        </main>
-
-        <nav class="bottom-navigation">
-            <a href="/dashboard" class="nav-item">
-                <i class="fa-solid fa-house"></i>
-                <span>Home</span>
-            </a>
-            <a href="/health-records" class="nav-item">
-                <i class="fa-solid fa-file-medical"></i>
-                <span>Records</span>
-            </a>
-            <a href="/tele-midwife" class="nav-item">
-                <i class="fa-solid fa-comment-medical"></i>
-                <span>Chat</span>
-            </a>
-            <a href="/postpartum-health" class="nav-item active">
-                <i class="fa-solid fa-person-breastfeeding"></i>
-                <span>Recovery</span>
-            </a>
-            <a href="/profile" class="nav-item">
-                <i class="fa-solid fa-user"></i>
-                <span>Profile</span>
-            </a>
-        </nav>
+    <!-- Floating Background Elements -->
+    <div class="floating-bg">
+        <div class="float-element float-1"></div>
+        <div class="float-element float-2"></div>
+        <div class="float-element float-3"></div>
     </div>
 
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="bn">বাংলা</button>
+    </div>
+
+    <!-- Header -->
+    <!-- <header class="app-header">
+        <div class="logo-container">
+            <img src="../image/logo.png" class="logo-img" alt="M❤️M Care">
+            <div>
+                <div class="logo-text">MOM Care</div>
+                <div class="logo-tagline">For Healthy Mothers & Babies</div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button id="lang-toggle" class="btn-icon" title="Toggle Language">
+                <i class="fa-solid fa-language"></i>
+            </button>
+            <div class="profile-dropdown">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="dropdown-menu">
+                    <a href="/profile" class="dropdown-item">
+                        <i class="fa-solid fa-user-circle"></i>
+                        My Profile
+                    </a>
+                    <a href="/health-records" class="dropdown-item">
+                        <i class="fa-solid fa-file-medical"></i>
+                        Health Records
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="/logout" class="dropdown-item text-danger">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header> -->
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Hero Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <div class="user-greeting">
+                    <h1 class="greeting-text">Postpartum Recovery Journey 💖</h1>
+                    <div class="postpartum-info">
+                        <div class="week-badge">
+                            <i class="fa-solid fa-baby"></i>
+                            <span>3 Weeks Postpartum</span>
+                        </div>
+                        <div class="baby-info">Baby Aisha is growing beautifully! 👶</div>
+                    </div>
+                </div>
+                
+                <button class="sos-button" onclick="navTo('sos-emergency')">
+                    <div class="sos-pulse">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <span>SOS EMERGENCY</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Recovery Progress -->
+        <section class="progress-section">
+            <div class="progress-card">
+                <div class="progress-header">
+                    <h2 class="progress-title">Your Recovery Journey</h2>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">65%</div>
+                            <div class="stat-label">Complete</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="recoveryProgress"></div>
+                </div>
+                <div class="milestone-grid">
+                    <div class="milestone completed">
+                        <div class="milestone-icon">👶</div>
+                        <div>Birth</div>
+                    </div>
+                    <div class="milestone completed">
+                        <div class="milestone-icon">🏠</div>
+                        <div>Home</div>
+                    </div>
+                    <div class="milestone active">
+                        <div class="milestone-icon">💪</div>
+                        <div>Strength</div>
+                    </div>
+                    <div class="milestone">
+                        <div class="milestone-icon">🧘</div>
+                        <div>Balance</div>
+                    </div>
+                    <div class="milestone">
+                        <div class="milestone-icon">❤️</div>
+                        <div>Wellness</div>
+                    </div>
+                    <div class="milestone">
+                        <div class="milestone-icon">🎯</div>
+                        <div>Goals</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Tracking -->
+        <section class="tracking-section">
+            <h2 class="section-title">Health Tracking</h2>
+            <div class="tracking-grid">
+                <div class="tracking-card">
+                    <div class="tracking-header">
+                        <div class="tracking-icon" style="background: var(--primary);">
+                            <i class="fa-solid fa-weight-scale"></i>
+                        </div>
+                        <div class="tracking-title">Weight</div>
+                    </div>
+                    <div class="tracking-value">68.5 kg</div>
+                    <div class="tracking-subtitle">Pre-pregnancy: 62 kg</div>
+                    <div class="tracking-trend trend-down">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>1.2 kg lost this week</span>
+                    </div>
+                </div>
+                
+                <div class="tracking-card">
+                    <div class="tracking-header">
+                        <div class="tracking-icon" style="background: var(--secondary);">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div class="tracking-title">Blood Pressure</div>
+                    </div>
+                    <div class="tracking-value">118/76</div>
+                    <div class="tracking-subtitle">Normal range</div>
+                    <div class="tracking-trend trend-up">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>Stable</span>
+                    </div>
+                </div>
+                
+                <div class="tracking-card">
+                    <div class="tracking-header">
+                        <div class="tracking-icon" style="background: var(--success);">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+                        <div class="tracking-title">Sleep</div>
+                    </div>
+                    <div class="tracking-value">5.2 hrs</div>
+                    <div class="tracking-subtitle">Average per night</div>
+                    <div class="tracking-trend trend-down">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>Need more rest</span>
+                    </div>
+                </div>
+                
+                <div class="tracking-card">
+                    <div class="tracking-header">
+                        <div class="tracking-icon" style="background: var(--accent);">
+                            <i class="fa-solid fa-face-smile"></i>
+                        </div>
+                        <div class="tracking-title">Mood</div>
+                    </div>
+                    <div class="tracking-value">Good</div>
+                    <div class="tracking-subtitle">Feeling positive today</div>
+                    <div class="tracking-trend trend-up">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>Improved from yesterday</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Wellness -->
+        <section class="wellness-section">
+            <h2 class="section-title">Daily Wellness Checklist</h2>
+            <div class="wellness-grid">
+                <div class="wellness-item completed" data-task="hydration">
+                    <div class="wellness-icon">💧</div>
+                    <div class="wellness-label">Hydration</div>
+                </div>
+                <div class="wellness-item completed" data-task="vitamins">
+                    <div class="wellness-icon">💊</div>
+                    <div class="wellness-label">Vitamins</div>
+                </div>
+                <div class="wellness-item" data-task="walk">
+                    <div class="wellness-icon">🚶</div>
+                    <div class="wellness-label">Walk</div>
+                </div>
+                <div class="wellness-item" data-task="breathing">
+                    <div class="wellness-icon">🧘</div>
+                    <div class="wellness-label">Breathing</div>
+                </div>
+                <div class="wellness-item completed" data-task="nutrition">
+                    <div class="wellness-icon">🍎</div>
+                    <div class="wellness-label">Nutrition</div>
+                </div>
+                <div class="wellness-item" data-task="journal">
+                    <div class="wellness-icon">📝</div>
+                    <div class="wellness-label">Journal</div>
+                </div>
+                <div class="wellness-item completed" data-task="bonding">
+                    <div class="wellness-icon">👶</div>
+                    <div class="wellness-label">Baby Bonding</div>
+                </div>
+                <div class="wellness-item" data-task="rest">
+                    <div class="wellness-icon">🛌</div>
+                    <div class="wellness-label">Rest</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recovery Exercises -->
+        <section class="exercises-section">
+            <h2 class="section-title">Recovery Exercises</h2>
+            
+            <div class="exercise-card">
+                <div class="exercise-icon" style="background: var(--secondary);">
+                    <i class="fa-solid fa-person-walking"></i>
+                </div>
+                <div class="exercise-content">
+                    <div class="exercise-title">Pelvic Floor Exercises</div>
+                    <div class="exercise-description">Gentle contractions to strengthen pelvic muscles</div>
+                    <div class="exercise-progress">
+                        <div class="exercise-bar">
+                            <div class="exercise-progress-fill" data-width="70"></div>
+                        </div>
+                        <div>7/10 days</div>
+                    </div>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn-exercise btn-start">
+                        <i class="fa-solid fa-play"></i>
+                        Start
+                    </button>
+                    <button class="btn-exercise btn-info">
+                        <i class="fa-solid fa-info"></i>
+                        Info
+                    </button>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <div class="exercise-icon" style="background: var(--accent);">
+                    <i class="fa-solid fa-child-reaching"></i>
+                </div>
+                <div class="exercise-content">
+                    <div class="exercise-title">Deep Breathing</div>
+                    <div class="exercise-description">Relaxation technique for stress reduction</div>
+                    <div class="exercise-progress">
+                        <div class="exercise-bar">
+                            <div class="exercise-progress-fill" data-width="40"></div>
+                        </div>
+                        <div>4/10 days</div>
+                    </div>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn-exercise btn-start">
+                        <i class="fa-solid fa-play"></i>
+                        Start
+                    </button>
+                    <button class="btn-exercise btn-info">
+                        <i class="fa-solid fa-info"></i>
+                        Info
+                    </button>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <div class="exercise-icon" style="background: var(--success);">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                </div>
+                <div class="exercise-content">
+                    <div class="exercise-title">Posture Correction</div>
+                    <div class="exercise-description">Align your spine after pregnancy changes</div>
+                    <div class="exercise-progress">
+                        <div class="exercise-bar">
+                            <div class="exercise-progress-fill" data-width="20"></div>
+                        </div>
+                        <div>2/10 days</div>
+                    </div>
+                </div>
+                <div class="exercise-actions">
+                    <button class="btn-exercise btn-start">
+                        <i class="fa-solid fa-play"></i>
+                        Start
+                    </button>
+                    <button class="btn-exercise btn-info">
+                        <i class="fa-solid fa-info"></i>
+                        Info
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section class="resources-section">
+            <h2 class="section-title">Helpful Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="background: var(--primary);">
+                            <i class="fa-solid fa-notes-medical"></i>
+                        </div>
+                        <div class="resource-title">Postpartum Symptoms</div>
+                    </div>
+                    <div class="resource-description">Learn what's normal and when to seek help</div>
+                    <button class="btn-resource">
+                        <i class="fa-solid fa-book-open"></i>
+                        View Guide
+                    </button>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="background: var(--secondary);">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <div class="resource-title">Nutrition Guide</div>
+                    </div>
+                    <div class="resource-description">Healing foods for postpartum recovery</div>
+                    <button class="btn-resource">
+                        <i class="fa-solid fa-utensils"></i>
+                        Explore Recipes
+                    </button>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="background: var(--accent);">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <div class="resource-title">Support Groups</div>
+                    </div>
+                    <div class="resource-description">Connect with other new moms</div>
+                    <button class="btn-resource">
+                        <i class="fa-solid fa-comments"></i>
+                        Find Groups
+                    </button>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="background: var(--success);">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="resource-title">Mental Wellness</div>
+                    </div>
+                    <div class="resource-description">Coping with baby blues and beyond</div>
+                    <button class="btn-resource">
+                        <i class="fa-solid fa-heart"></i>
+                        Get Support
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <!-- <nav class="bottom-navigation">
+        <a href="/dashboard" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="/health-records" class="nav-item">
+            <i class="fa-solid fa-file-medical"></i>
+            <span>Records</span>
+        </a>
+        <a href="/tele-midwife" class="nav-item">
+            <i class="fa-solid fa-comment-medical"></i>
+            <span>Chat</span>
+        </a>
+        <a href="/postpartum-health" class="nav-item active">
+            <i class="fa-solid fa-person-breastfeeding"></i>
+            <span>Recovery</span>
+        </a>
+        <a href="/profile" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav> -->
+{% endblock %}
+
+{% block extra_css %}
     <script>
-        // Navigation function
-        function navTo(endpoint) {
-            window.location.href = '/' + endpoint;
-        }
-
-        // Language toggle
-        function toggleLanguage() {
-            const btn = document.getElementById('lang-toggle');
-            const isEN = btn.innerHTML.includes('globe'); // Simplified check
-            // In a real app, this would toggle a state variable
-            alert("Language toggle would switch between English and Bengali");
-        }
-
-        // Initialize progress bar animation
+        // Initialize animations and interactions
         document.addEventListener('DOMContentLoaded', function() {
-            // Animate progress bar
+            // Animate progress bars
             setTimeout(() => {
                 document.getElementById('recoveryProgress').style.width = '65%';
+                
+                // Animate exercise progress bars
+                document.querySelectorAll('.exercise-progress-fill').forEach(fill => {
+                    const width = fill.getAttribute('data-width');
+                    fill.style.width = width + '%';
+                });
             }, 500);
-            
-            // Add click effects to wellness items
+
+            // Language toggle
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.dataset.lang;
+                    
+                    // Update active button
+                    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show language change message
+                    const messages = {
+                        en: 'Language changed to English',
+                        bn: 'ভাষা বাংলায় পরিবর্তিত হয়েছে'
+                    };
+                    showNotification(messages[lang], 'info');
+                });
+            });
+
+            // Wellness checklist interactions
             const wellnessItems = document.querySelectorAll('.wellness-item');
             wellnessItems.forEach(item => {
                 item.addEventListener('click', function() {
-                    if (this.classList.contains('completed')) {
+                    const task = this.dataset.task;
+                    const wasCompleted = this.classList.contains('completed');
+                    
+                    // Toggle completion
+                    if (wasCompleted) {
                         this.classList.remove('completed');
+                        showNotification(`Marked "${task}" as incomplete`, 'info');
                     } else {
                         this.classList.add('completed');
-                        // Show celebration for completing tasks
-                        if (document.querySelectorAll('.wellness-item.completed').length === 8) {
+                        showNotification(`Great! Completed "${task}"`, 'success');
+                        
+                        // Check if all tasks are completed
+                        const completedCount = document.querySelectorAll('.wellness-item.completed').length;
+                        if (completedCount === wellnessItems.length) {
                             setTimeout(() => {
-                                alert('🎉 Amazing! You completed all your daily wellness tasks!');
+                                showNotification('🎉 Amazing! All wellness tasks completed! You\'re doing great!', 'success');
                             }, 300);
                         }
                     }
                 });
             });
-            
+
             // Exercise buttons functionality
-            const exerciseButtons = document.querySelectorAll('.btn-start');
-            exerciseButtons.forEach(button => {
+            document.querySelectorAll('.btn-start').forEach(button => {
                 button.addEventListener('click', function() {
                     const exerciseCard = this.closest('.exercise-card');
                     const progressFill = exerciseCard.querySelector('.exercise-progress-fill');
                     const progressText = exerciseCard.querySelector('.exercise-progress div:last-child');
+                    const exerciseTitle = exerciseCard.querySelector('.exercise-title').textContent;
                     
-                    // Simulate progress increase
-                    const currentWidth = parseInt(progressFill.style.width);
+                    // Get current progress
+                    let currentWidth = parseInt(progressFill.style.width);
+                    if (isNaN(currentWidth)) {
+                        currentWidth = parseInt(progressFill.getAttribute('data-width'));
+                    }
+                    
+                    // Increase progress (max 100%)
                     const newWidth = Math.min(currentWidth + 10, 100);
                     progressFill.style.width = newWidth + '%';
+                    progressFill.setAttribute('data-width', newWidth);
                     
                     // Update progress text
                     const currentDays = parseInt(progressText.textContent.split('/')[0]);
-                    progressText.textContent = (currentDays + 1) + '/10 days';
+                    const newDays = Math.min(currentDays + 1, 10);
+                    progressText.textContent = `${newDays}/10 days`;
                     
-                    // Change button text temporarily
-                    const originalText = this.textContent;
-                    this.textContent = 'Completed!';
-                    this.style.background = '#4CAF50';
+                    // Show feedback
+                    if (newDays === 10) {
+                        showNotification(`🎯 Congratulations! You completed ${exerciseTitle}!`, 'success');
+                    } else {
+                        showNotification(`Great job! Keep up with ${exerciseTitle}`, 'info');
+                    }
+                    
+                    // Button animation
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fa-solid fa-check"></i> Completed!';
+                    this.style.background = 'var(--success)';
                     
                     setTimeout(() => {
-                        this.textContent = originalText;
+                        this.innerHTML = originalHTML;
                         this.style.background = '';
-                    }, 1500);
+                    }, 2000);
                 });
             });
-            
+
             // Resource buttons
-            const resourceButtons = document.querySelectorAll('.btn-resource');
-            resourceButtons.forEach(button => {
+            document.querySelectorAll('.btn-resource').forEach(button => {
                 button.addEventListener('click', function() {
                     const resourceTitle = this.closest('.resource-card').querySelector('.resource-title').textContent;
-                    alert(`Opening ${resourceTitle} resource...`);
+                    showNotification(`Opening "${resourceTitle}" resource...`, 'info');
+                    
+                    // Simulate opening resource
+                    setTimeout(() => {
+                        showNotification(`${resourceTitle} resource loaded successfully!`, 'success');
+                    }, 1000);
                 });
             });
+
+            // SOS button
+            document.querySelector('.sos-button').addEventListener('click', function() {
+                showNotification('🚨 Emergency SOS activated! Help is on the way!', 'danger');
+                
+                // Simulate emergency call
+                setTimeout(() => {
+                    showNotification('📞 Connected to emergency services. Stay calm, help is coming!', 'info');
+                }, 1500);
+            });
         });
+
+        // Navigation function
+        function navTo(endpoint) {
+            showNotification(`Navigating to ${endpoint}...`, 'info');
+            // In real app: window.location.href = '/' + endpoint;
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                border-left: 4px solid;
+                max-width: 350px;
+            `;
+            
+            // Set border color based on type
+            const colors = {
+                success: '#06D6A0',
+                info: '#4FC3F7',
+                danger: '#EF476F',
+                warning: '#FFD166'
+            };
+            notification.style.borderLeftColor = colors[type] || colors.info;
+            
+            // Add icon based on type
+            const icons = {
+                success: 'fa-check-circle',
+                info: 'fa-info-circle',
+                danger: 'fa-exclamation-triangle',
+                warning: 'fa-exclamation-circle'
+            };
+            
+            notification.innerHTML = `
+                <i class="fas ${icons[type] || icons.info}" style="color: ${colors[type] || colors.info};"></i>
+                <span>${message}</span>
+            `;
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Remove after 4 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => {
+                    notification.remove();
+                    style.remove();
+                }, 300);
+            }, 4000);
+        }
     </script>
 </body>
 </html>
+{% endblock %}

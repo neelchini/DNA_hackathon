@@ -1,423 +1,895 @@
 <!-- templates/vaccine_tracker.html -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaccine Tracker - m💡m</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #F8FAFC;
-            font-family: 'Quicksand', sans-serif;
-            color: #2D3748;
-            padding-top: 20px;
-            padding-bottom: 80px;
-        }
+{% extends "base.html" %}
+
+{% block title %}Vaccine Tracker - MOM Care{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="section-title">
+                <i class="fas fa-syringe hero-icon"></i>
+                <span data-en="Vaccine Tracker" data-bn="টিকা ট্র্যাকার">Vaccine Tracker</span>
+            </h1>
+            <p class="section-subtitle" data-en="Track your vaccination schedule during pregnancy and postpartum" 
+               data-bn="গর্ভাবস্থা এবং প্রসবোত্তর সময়ে আপনার টিকা নির্ধারণ ট্র্যাক করুন">
+                Track your vaccination schedule during pregnancy and postpartum
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Progress Summary -->
+<section class="progress-summary">
+    <div class="summary-grid">
+        <div class="summary-card" style="border-left: 5px solid #06D6A0;">
+            <div class="summary-number">2/6</div>
+            <div class="summary-label" data-en="Completed" data-bn="সম্পন্ন">Completed</div>
+        </div>
         
-        .container {
-            max-width: 100%;
-            padding: 0 20px;
-        }
+        <div class="summary-card" style="border-left: 5px solid #FFD166;">
+            <div class="summary-number">1</div>
+            <div class="summary-label" data-en="Pending" data-bn="বাকি">Pending</div>
+        </div>
         
-        .header-section {
-            margin-bottom: 25px;
-        }
+        <div class="summary-card" style="border-left: 5px solid #4ECDC4;">
+            <div class="summary-number">3</div>
+            <div class="summary-label" data-en="Upcoming" data-bn="আসন্ন">Upcoming</div>
+        </div>
         
-        .page-title {
-            color: #FF6B95;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
+        <div class="summary-card" style="border-left: 5px solid #FF6B8B;">
+            <div class="summary-number">14</div>
+            <div class="summary-label" data-en="Days to next" data-bn="পরবর্তী পর্যন্ত দিন">Days to next</div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Navigation -->
+<section class="timeline-nav">
+    <div class="timeline-scroller">
+        <button class="timeline-btn active" data-trimester="all">
+            <span data-en="All" data-bn="সব">All</span>
+        </button>
+        <button class="timeline-btn" data-trimester="1">
+            <i class="fas fa-1"></i>
+            <span data-en="1st Trimester" data-bn="প্রথম তিন মাস">1st Trimester</span>
+        </button>
+        <button class="timeline-btn" data-trimester="2">
+            <i class="fas fa-2"></i>
+            <span data-en="2nd Trimester" data-bn="দ্বিতীয় তিন মাস">2nd Trimester</span>
+        </button>
+        <button class="timeline-btn" data-trimester="3">
+            <i class="fas fa-3"></i>
+            <span data-en="3rd Trimester" data-bন="তৃতীয় তিন মাস">3rd Trimester</span>
+        </button>
+        <button class="timeline-btn" data-trimester="postpartum">
+            <i class="fas fa-baby"></i>
+            <span data-en="Postpartum" data-bn="প্রসবোত্তর">Postpartum</span>
+        </button>
+    </div>
+</section>
+
+<!-- Vaccine Schedule -->
+<section class="vaccine-schedule">
+    <div class="timeline-card">
+        <div class="timeline-header">
+            <i class="fas fa-calendar-alt"></i>
+            <span data-en="Vaccination Schedule" data-bn="টিকা নির্ধারণ">Vaccination Schedule</span>
+            <small data-en="Based on your pregnancy timeline" data-bn="আপনার গর্ভাবস্থার সময়রেখার ভিত্তিতে">
+                Based on your pregnancy timeline
+            </small>
+        </div>
         
-        .page-subtitle {
-            color: #718096;
-            font-size: 0.95rem;
-        }
+        <!-- 1st Trimester -->
+        <div class="trimester-section" data-trimester="1">
+            <div class="trimester-header">
+                <div class="trimester-badge">1</div>
+                <h3 data-en="1st Trimester (Week 1-12)" data-bn="প্রথম তিন মাস (সপ্তাহ ১-১২)">1st Trimester (Week 1-12)</h3>
+            </div>
+            
+            <div class="vaccine-card completed">
+                <div class="vaccine-status">
+                    <div class="status-badge completed">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Completed" data-bn="সম্পন্ন">Completed</span>
+                    </div>
+                    <div class="vaccine-date" data-en="Taken: Dec 15, 2023" data-bন="নেওয়া হয়েছে: ১৫ ডিসেম্বর, ২০২৩">
+                        Taken: Dec 15, 2023
+                    </div>
+                </div>
+                
+                <div class="vaccine-content">
+                    <div class="vaccine-header">
+                        <div class="vaccine-icon" style="background: #06D6A0;">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <div class="vaccine-info">
+                            <h4>Influenza (Flu) Vaccine</h4>
+                            <p class="vaccine-timing" data-en="Recommended: Any time during pregnancy" 
+                               data-bn="সুপারিশ: গর্ভাবস্থায় যেকোনো সময়">
+                                Recommended: Any time during pregnancy
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="vaccine-details">
+                        <div class="detail-item">
+                            <i class="fas fa-info-circle" style="color: #4ECDC4;"></i>
+                            <span data-en="Protects you and your baby from flu complications" 
+                                  data-bন="আপনাকে এবং আপনার শিশুকে ফ্লুর জটিলতা থেকে রক্ষা করে">
+                                Protects you and your baby from flu complications
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-exclamation-triangle" style="color: #FFD166;"></i>
+                            <span data-en="Pregnant women are at higher risk of severe flu" 
+                                  data-bn="গর্ভবতী মহিলাদের গুরুতর ফ্লুর ঝুঁকি বেশি">
+                                Pregnant women are at higher risk of severe flu
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vaccine-card upcoming">
+                <div class="vaccine-status">
+                    <div class="status-badge upcoming">
+                        <i class="fas fa-clock"></i>
+                        <span data-en="Upcoming" data-bn="আসন্ন">Upcoming</span>
+                    </div>
+                    <div class="vaccine-date" data-en="Scheduled: Week 27-36" data-bন="নির্ধারিত: সপ্তাহ ২৭-৩৬">
+                        Scheduled: Week 27-36
+                    </div>
+                </div>
+                
+                <div class="vaccine-content">
+                    <div class="vaccine-header">
+                        <div class="vaccine-icon" style="background: #4ECDC4;">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <div class="vaccine-info">
+                            <h4>Tdap Vaccine</h4>
+                            <p class="vaccine-timing" data-en="Recommended: 27-36 weeks (every pregnancy)" 
+                               data-bn="সুপারিশ: ২৭-৩৬ সপ্তাহ (প্রতি গর্ভাবস্থায়)">
+                                Recommended: 27-36 weeks (every pregnancy)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="vaccine-details">
+                        <div class="detail-item">
+                            <i class="fas fa-info-circle" style="color: #4ECDC4;"></i>
+                            <span data-en="Protects your newborn from whooping cough" 
+                                  data-bn="আপনার নবজাতককে হুপিং কাশি থেকে রক্ষা করে">
+                                Protects your newborn from whooping cough
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-baby" style="color: #FF6B8B;"></i>
+                            <span data-en="Antibodies pass to baby before birth" 
+                                  data-bn="প্রসবের আগেই শিশুর কাছে অ্যান্টিবডি পৌঁছে যায়">
+                                Antibodies pass to baby before birth
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="setReminder('tdap')">
+                        <i class="fas fa-bell"></i>
+                        <span data-en="Set Reminder" data-bn="রিমাইন্ডার সেট করুন">Set Reminder</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2nd Trimester -->
+        <div class="trimester-section" data-trimester="2">
+            <div class="trimester-header">
+                <div class="trimester-badge">2</div>
+                <h3 data-en="2nd Trimester (Week 13-26)" data-bন="দ্বিতীয় তিন মাস (সপ্তাহ ১৩-২৬)">2nd Trimester (Week 13-26)</h3>
+            </div>
+            
+            <div class="vaccine-card pending">
+                <div class="vaccine-status">
+                    <div class="status-badge pending">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span data-en="Pending" data-bn="বাকি">Pending</span>
+                    </div>
+                    <div class="vaccine-date" data-en="Due: This trimester" data-bন="নির্ধারিত: এই তিন মাসে">
+                        Due: This trimester
+                    </div>
+                </div>
+                
+                <div class="vaccine-content">
+                    <div class="vaccine-header">
+                        <div class="vaccine-icon" style="background: #FFD166;">
+                            <i class="fas fa-virus"></i>
+                        </div>
+                        <div class="vaccine-info">
+                            <h4>COVID-19 Vaccine/Booster</h4>
+                            <p class="vaccine-timing" data-en="Recommended: When eligible" 
+                               data-bn="সুপারিশ: যখন উপযুক্ত">
+                                Recommended: When eligible
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="vaccine-details">
+                        <div class="detail-item">
+                            <i class="fas fa-info-circle" style="color: #FFD166;"></i>
+                            <span data-en="Reduces risk of severe illness and preterm birth" 
+                                  data-bn="গুরুতর অসুস্থতা এবং অকাল প্রসবের ঝুঁকি হ্রাস করে">
+                                Reduces risk of severe illness and preterm birth
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-stethoscope" style="color: #06D6A0;"></i>
+                            <span data-en="Can be taken with other vaccines" 
+                                  data-bn="অন্যান্য টিকার সাথে নেওয়া যেতে পারে">
+                                Can be taken with other vaccines
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="consultDoctor('covid')">
+                        <i class="fas fa-user-md"></i>
+                        <span data-en="Consult Doctor" data-bন="ডাক্তারের সাথে পরামর্শ করুন">Consult Doctor</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3rd Trimester -->
+        <div class="trimester-section" data-trimester="3">
+            <div class="trimester-header">
+                <div class="trimester-badge">3</div>
+                <h3 data-en="3rd Trimester (Week 27-40)" data-bন="তৃতীয় তিন মাস (সপ্তাহ ২৭-৪০)">3rd Trimester (Week 27-40)</h3>
+            </div>
+            
+            <div class="vaccine-card">
+                <div class="vaccine-status">
+                    <div class="status-badge not-started">
+                        <i class="far fa-circle"></i>
+                        <span data-en="Not Started" data-bন="শুরু হয়নি">Not Started</span>
+                    </div>
+                    <div class="vaccine-date" data-en="Scheduled: Week 32-36" data-bন="নির্ধারিত: সপ্তাহ ৩২-৩৬">
+                        Scheduled: Week 32-36
+                    </div>
+                </div>
+                
+                <div class="vaccine-content">
+                    <div class="vaccine-header">
+                        <div class="vaccine-icon" style="background: #FF6B8B;">
+                            <i class="fas fa-lungs"></i>
+                        </div>
+                        <div class="vaccine-info">
+                            <h4>RSV Vaccine</h4>
+                            <p class="vaccine-timing" data-en="Recommended: 32-36 weeks (seasonal)" 
+                               data-bn="সুপারিশ: ৩২-৩৬ সপ্তাহ (মৌসুমী)">
+                                Recommended: 32-36 weeks (seasonal)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="vaccine-details">
+                        <div class="detail-item">
+                            <i class="fas fa-info-circle" style="color: #FF6B8B;"></i>
+                            <span data-en="Protects newborn from Respiratory Syncytial Virus" 
+                                  data-bন="নবজাতককে রেসপিরেটরি সিনসিশিয়াল ভাইরাস থেকে রক্ষা করে">
+                                Protects newborn from Respiratory Syncytial Virus
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-calendar" style="color: #4ECDC4;"></i>
+                            <span data-en="Given September-January in most regions" 
+                                  data-bn="বেশিরভাগ অঞ্চলে সেপ্টেম্বর-জানুয়ারিতে দেওয়া হয়">
+                                Given September-January in most regions
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Postpartum -->
+        <div class="trimester-section" data-trimester="postpartum">
+            <div class="trimester-header">
+                <div class="trimester-badge">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h3 data-en="After Delivery" data-bন="প্রসবের পরে">After Delivery</h3>
+            </div>
+            
+            <div class="vaccine-card">
+                <div class="vaccine-status">
+                    <div class="status-badge postpartum">
+                        <i class="fas fa-baby-carriage"></i>
+                        <span data-en="Postpartum" data-bন="প্রসবোত্তর">Postpartum</span>
+                    </div>
+                    <div class="vaccine-date" data-en="After delivery if not immune" 
+                          data-bন="প্রসবের পরে যদি রোগ প্রতিরোধ ক্ষমতা না থাকে">
+                        After delivery if not immune
+                    </div>
+                </div>
+                
+                <div class="vaccine-content">
+                    <div class="vaccine-header">
+                        <div class="vaccine-icon" style="background: #CDB4DB;">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <div class="vaccine-info">
+                            <h4>MMR Vaccine</h4>
+                            <p class="vaccine-timing" data-en="Recommended: After delivery if not immune" 
+                               data-bন="সুপারিশ: প্রসবের পরে যদি রোগ প্রতিরোধ ক্ষমতা না থাকে">
+                                Recommended: After delivery if not immune
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="vaccine-details">
+                        <div class="detail-item">
+                            <i class="fas fa-info-circle" style="color: #CDB4DB;"></i>
+                            <span data-en="Measles, mumps, rubella protection" 
+                                  data-bন="হাম, মাম্পস, রুবেলা সুরক্ষা">
+                                Measles, mumps, rubella protection
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-child" style="color: #FF6B8B;"></i>
+                            <span data-en="Rubella during pregnancy can cause birth defects" 
+                                  data-bন="গর্ভাবস্থায় রুবেলা জন্মগত ত্রুটি ঘটাতে পারে">
+                                Rubella during pregnancy can cause birth defects
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-heart" style="color: #06D6A0;"></i>
+                            <span data-en="Safe while breastfeeding" data-bন="স্তন্যপান করানোর সময় নিরাপদ">
+                                Safe while breastfeeding
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Important Notes -->
+<section class="notes-section">
+    <div class="notes-card">
+        <div class="notes-header">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3 data-en="Important Notes" data-bন="গুরুত্বপূর্ণ নোট">Important Notes</h3>
+        </div>
         
-        .progress-card {
-            background: white;
-            border-radius: 16px;
-            padding: 15px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            border: 1px solid #E2E8F0;
-        }
-        
-        .progress-item {
-            text-align: center;
-            padding: 10px 5px;
-        }
-        
-        .progress-number {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-        
-        .progress-label {
-            font-size: 0.85rem;
-            color: #718096;
-        }
-        
-        .timeline-card {
-            background: white;
-            border-radius: 16px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            border: 1px solid #E2E8F0;
-            overflow: hidden;
+        <div class="notes-content">
+            <div class="note-item">
+                <i class="fas fa-stethoscope"></i>
+                <span data-en="Always consult with your healthcare provider before getting any vaccine" 
+                      data-bn="যেকোনো টিকা নেওয়ার আগে সর্বদা আপনার স্বাস্থ্যসেবা প্রদানকারীর সাথে পরামর্শ করুন">
+                    Always consult with your healthcare provider before getting any vaccine
+                </span>
+            </div>
+            <div class="note-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span data-en="Report any side effects to your doctor immediately" 
+                      data-bন="যেকোনো পার্শ্বপ্রতিক্রিয়া অবিলম্বে আপনার ডাক্তারকে জানান">
+                    Report any side effects to your doctor immediately
+                </span>
+            </div>
+            <div class="note-item">
+                <i class="fas fa-book-medical"></i>
+                <span data-en="Keep a record of all vaccinations for your baby's pediatrician" 
+                      data-bন="আপনার শিশুর শিশু বিশেষজ্ঞের জন্য সমস্ত টিকার রেকর্ড রাখুন">
+                    Keep a record of all vaccinations for your baby's pediatrician
+                </span>
+            </div>
+            <div class="note-item">
+                <i class="fas fa-syringe"></i>
+                <span data-en="Some vaccines can be given at the same time" 
+                      data-bন="কিছু টিকা একই সময়ে দেওয়া যেতে পারে">
+                    Some vaccines can be given at the same time
+                </span>
+            </div>
+            <div class="note-item">
+                <i class="fas fa-heart"></i>
+                <span data-en="Vaccines are generally safe during breastfeeding" 
+                      data-bন="স্তন্যপান করানোর সময় টিকা সাধারণত নিরাপদ">
+                    Vaccines are generally safe during breastfeeding
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reminder Setup -->
+<section class="reminder-section">
+    <button class="btn btn-large" onclick="setupVaccineReminders()">
+        <i class="fas fa-bell"></i>
+        <span data-en="Setup Vaccine Reminders" data-bন="টিকা রিমাইন্ডার সেটআপ করুন">Setup Vaccine Reminders</span>
+    </button>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Vaccine Tracker Specific Styles */
+    .hero-icon {
+        color: var(--primary-color);
+        font-size: 2.5rem;
+        margin-right: 15px;
+    }
+    
+    /* Progress Summary */
+    .progress-summary {
+        margin: 2rem 0;
+    }
+    
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+    
+    .summary-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        box-shadow: var(--shadow-soft);
+        transition: all 0.3s ease;
+    }
+    
+    .summary-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-floating);
+    }
+    
+    .summary-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .summary-label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+    
+    /* Timeline Navigation */
+    .timeline-nav {
+        margin: 2rem 0;
+    }
+    
+    .timeline-scroller {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding: 10px 0;
+        scrollbar-width: thin;
+    }
+    
+    .timeline-btn {
+        padding: 10px 20px;
+        border: 2px solid var(--border-light);
+        background: white;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 500;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .timeline-btn.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+    
+    .timeline-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-soft);
+    }
+    
+    /* Timeline Card */
+    .timeline-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        margin: 2rem 0;
+    }
+    
+    .timeline-header {
+        background: linear-gradient(135deg, #4ECDC4, #06D6A0);
+        color: white;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .timeline-header i {
+        font-size: 1.5rem;
+    }
+    
+    .timeline-header small {
+        opacity: 0.9;
+        margin-left: auto;
+        font-size: 0.9rem;
+    }
+    
+    /* Trimester Sections */
+    .trimester-section {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+    
+    .trimester-section:last-child {
+        border-bottom: none;
+    }
+    
+    .trimester-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .trimester-badge {
+        width: 40px;
+        height: 40px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    
+    /* Vaccine Cards */
+    .vaccine-card {
+        background: white;
+        border: 2px solid var(--border-light);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .vaccine-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-soft);
+    }
+    
+    .vaccine-card.completed {
+        border-color: #06D6A0;
+        background: rgba(6, 214, 160, 0.05);
+    }
+    
+    .vaccine-card.pending {
+        border-color: #FFD166;
+        background: rgba(255, 209, 102, 0.05);
+    }
+    
+    .vaccine-card.upcoming {
+        border-color: #4ECDC4;
+        background: rgba(78, 205, 196, 0.05);
+    }
+    
+    .vaccine-status {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+    
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .status-badge.completed {
+        background: #06D6A0;
+        color: white;
+    }
+    
+    .status-badge.pending {
+        background: #FFD166;
+        color: #333;
+    }
+    
+    .status-badge.upcoming {
+        background: #4ECDC4;
+        color: white;
+    }
+    
+    .status-badge.not-started {
+        background: #A0AEC0;
+        color: white;
+    }
+    
+    .status-badge.postpartum {
+        background: #CDB4DB;
+        color: white;
+    }
+    
+    .vaccine-date {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+    
+    .vaccine-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 1rem;
+    }
+    
+    .vaccine-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+    
+    .vaccine-info h4 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .vaccine-timing {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+    
+    .vaccine-details {
+        margin: 1rem 0;
+    }
+    
+    .detail-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+    
+    .detail-item i {
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+    
+    /* Notes Section */
+    .notes-section {
+        margin: 2rem 0;
+    }
+    
+    .notes-card {
+        background: linear-gradient(135deg, #FFF5F5, #FFE4EC);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 2px solid #FF6B8B;
+    }
+    
+    .notes-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 1.5rem;
+        color: var(--danger-color);
+    }
+    
+    .notes-header i {
+        font-size: 1.8rem;
+    }
+    
+    .notes-header h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+    
+    .notes-content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .note-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+    }
+    
+    .note-item i {
+        color: var(--primary-color);
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+    
+    /* Reminder Section */
+    .reminder-section {
+        text-align: center;
+        margin: 3rem 0;
+    }
+    
+    .btn-large {
+        padding: 1.2rem 3rem;
+        font-size: 1.2rem;
+        border-radius: 15px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, 1fr);
         }
         
         .timeline-header {
-            background: #E0F3FA;
-            color: #00B4D8;
-            padding: 12px 15px;
-            font-weight: 600;
-            border-bottom: 1px solid #E2E8F0;
-        }
-        
-        .vaccine-item {
-            padding: 15px;
-            border-bottom: 1px solid #E2E8F0;
-            display: flex;
+            flex-direction: column;
             align-items: flex-start;
+            gap: 10px;
         }
         
-        .vaccine-item:last-child {
-            border-bottom: none;
+        .timeline-header small {
+            margin-left: 0;
         }
         
-        .vaccine-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            flex-shrink: 0;
-        }
-        
-        .vaccine-content {
-            flex: 1;
-        }
-        
-        .vaccine-name {
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #2D3748;
-        }
-        
-        .vaccine-timing {
-            font-size: 0.85rem;
-            color: #718096;
-            margin-bottom: 8px;
-        }
-        
-        .vaccine-desc {
-            font-size: 0.9rem;
-            color: #4A5568;
-            margin-bottom: 10px;
-        }
-        
-        .badge {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
+        .vaccine-status {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
         }
         
         .notes-card {
-            background: #FFF5F5;
-            border: 1px solid #FEB2B2;
-            border-radius: 16px;
-            padding: 15px;
-            margin-top: 20px;
+            padding: 1.5rem;
         }
         
-        .notes-title {
-            color: #E53E3E;
-            font-weight: 600;
-            margin-bottom: 10px;
+        .trimester-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .summary-grid {
+            grid-template-columns: 1fr;
         }
         
-        .btn-mark {
-            background: #FF6B95;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
+        .timeline-btn {
+            padding: 8px 15px;
+            font-size: 0.9rem;
         }
         
-        .btn-mark:hover {
-            background: #E55A81;
+        .vaccine-header {
+            flex-direction: column;
+            align-items: flex-start;
         }
-        
-        .completed {
-            background-color: #F0FFF4;
-        }
-        
-        .pending {
-            background-color: #FFF5F5;
-        }
-        
-        .upcoming {
-            background-color: #FFFAF0;
-        }
-        
-        .icon-completed {
-            background: #48BB78;
-            color: white;
-        }
-        
-        .icon-pending {
-            background: #ED8936;
-            color: white;
-        }
-        
-        .icon-upcoming {
-            background: #4299E1;
-            color: white;
-        }
-        
-        .icon-not-started {
-            background: #A0AEC0;
-            color: white;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header-section">
-            <h2 class="page-title">
-                <i class="fas fa-syringe" style="color:#FF6B95;"></i> Vaccine Tracker
-            </h2>
-            <p class="page-subtitle">Track your vaccination schedule during pregnancy and postpartum</p>
-            
-            <!-- Progress Summary -->
-            <div class="progress-card">
-                <div class="row">
-                    <div class="col-3 progress-item">
-                        <div class="progress-number" style="color:#48BB78;">2/6</div>
-                        <div class="progress-label">Completed</div>
-                    </div>
-                    <div class="col-3 progress-item">
-                        <div class="progress-number" style="color:#ED8936;">1</div>
-                        <div class="progress-label">Pending</div>
-                    </div>
-                    <div class="col-3 progress-item">
-                        <div class="progress-number" style="color:#4299E1;">3</div>
-                        <div class="progress-label">Upcoming</div>
-                    </div>
-                    <div class="col-3 progress-item">
-                        <div class="progress-number" style="color:#718096;">14</div>
-                        <div class="progress-label">Days to next</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    }
+</style>
+{% endblock %}
 
-        <!-- Vaccine Schedule -->
-        <div class="timeline-card">
-            <div class="timeline-header">
-                <i class="fas fa-calendar-alt me-2"></i> Vaccination Schedule
-                <small style="font-size:0.85rem; opacity:0.8; margin-left:5px;">Based on your pregnancy timeline</small>
-            </div>
-            
-            <!-- Trimester 1 -->
-            <div class="trimester-section">
-                <div class="timeline-header" style="background:#4FC3F7; color:white;">
-                    1st Trimester (Week 1-12)
-                </div>
+{% block extra_js %}
+<script>
+    // Timeline filtering
+    document.addEventListener('DOMContentLoaded', function() {
+        const timelineBtns = document.querySelectorAll('.timeline-btn');
+        const trimesterSections = document.querySelectorAll('.trimester-section');
+        
+        timelineBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                timelineBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
                 
-                <div class="vaccine-item completed">
-                    <div class="vaccine-icon icon-completed">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                    <div class="vaccine-content">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                            <div>
-                                <div class="vaccine-name">Influenza (Flu) Vaccine</div>
-                                <div class="vaccine-timing">Recommended: Any time during pregnancy</div>
-                            </div>
-                            <span class="badge" style="background:#48BB78; color:white;">Completed</span>
-                        </div>
-                        <div class="vaccine-desc">
-                            <strong>Why it's important:</strong> Protects you and your baby from flu complications. Pregnant women are at higher risk of severe flu.
-                            <br><strong>Note:</strong> Get the shot, not the nasal spray. Safe during any trimester.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="vaccine-item upcoming">
-                    <div class="vaccine-icon icon-upcoming">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <div class="vaccine-content">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                            <div>
-                                <div class="vaccine-name">Tdap Vaccine</div>
-                                <div class="vaccine-timing">Recommended: 27-36 weeks (every pregnancy)</div>
-                            </div>
-                            <span class="badge" style="background:#4299E1; color:white;">Upcoming</span>
-                        </div>
-                        <div class="vaccine-desc">
-                            <strong>Why it's important:</strong> Protects your newborn from whooping cough (pertussis) which can be life-threatening for babies.
-                            <br><strong>Note:</strong> Your body creates antibodies that pass to baby before birth.
-                        </div>
-                        <button class="btn-mark" onclick="markAsDone(this)">
-                            <i class="fas fa-check me-1"></i>Mark as Done
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Trimester 2 -->
-            <div class="trimester-section">
-                <div class="timeline-header" style="background:#4FC3F7; color:white;">
-                    2nd Trimester (Week 13-26)
-                </div>
+                // Get trimester filter
+                const trimester = this.dataset.trimester;
                 
-                <div class="vaccine-item pending">
-                    <div class="vaccine-icon icon-pending">
-                        <i class="fas fa-exclamation-circle"></i>
-                    </div>
-                    <div class="vaccine-content">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                            <div>
-                                <div class="vaccine-name">COVID-19 Vaccine/Booster</div>
-                                <div class="vaccine-timing">Recommended: When eligible</div>
-                            </div>
-                            <span class="badge" style="background:#ED8936; color:white;">Pending</span>
-                        </div>
-                        <div class="vaccine-desc">
-                            <strong>Why it's important:</strong> Pregnant women with COVID-19 have higher risk of severe illness and preterm birth.
-                            <br><strong>Note:</strong> Can be taken with other vaccines. Talk to your doctor about timing.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Trimester 3 -->
-            <div class="trimester-section">
-                <div class="timeline-header" style="background:#4FC3F7; color:white;">
-                    3rd Trimester (Week 27-40)
-                </div>
-                
-                <div class="vaccine-item">
-                    <div class="vaccine-icon icon-not-started">
-                        <i class="far fa-circle"></i>
-                    </div>
-                    <div class="vaccine-content">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                            <div>
-                                <div class="vaccine-name">RSV Vaccine</div>
-                                <div class="vaccine-timing">Recommended: 32-36 weeks (seasonal)</div>
-                            </div>
-                            <span class="badge" style="background:#A0AEC0; color:white;">Not Started</span>
-                        </div>
-                        <div class="vaccine-desc">
-                            <strong>Why it's important:</strong> Protects your newborn from Respiratory Syncytial Virus, a common cause of hospitalization in infants.
-                            <br><strong>Note:</strong> Given September-January in most regions.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Postpartum -->
-            <div class="trimester-section">
-                <div class="timeline-header" style="background:#48BB78; color:white;">
-                    After Delivery
-                </div>
-                
-                <div class="vaccine-item">
-                    <div class="vaccine-icon icon-not-started">
-                        <i class="far fa-circle"></i>
-                    </div>
-                    <div class="vaccine-content">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                            <div>
-                                <div class="vaccine-name">MMR Vaccine</div>
-                                <div class="vaccine-timing">Recommended: After delivery if not immune</div>
-                            </div>
-                            <span class="badge" style="background:#A0AEC0; color:white;">Postpartum</span>
-                        </div>
-                        <div class="vaccine-desc">
-                            <strong>Why it's important:</strong> Measles, mumps, rubella protection. Rubella during pregnancy can cause birth defects.
-                            <br><strong>Note:</strong> Should not be given during pregnancy. Safe while breastfeeding.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Important Notes -->
-        <div class="notes-card">
-            <div class="notes-title">
-                <i class="fas fa-exclamation-triangle me-2"></i>Important Notes
-            </div>
-            <ul style="margin-bottom:0; color:#4A5568; font-size:0.9rem;">
-                <li>Always consult with your healthcare provider before getting any vaccine</li>
-                <li>Report any side effects to your doctor immediately</li>
-                <li>Keep a record of all vaccinations for your baby's pediatrician</li>
-                <li>Some vaccines can be given at the same time</li>
-                <li>Vaccines are generally safe during breastfeeding</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Bottom Navigation -->
-    <nav style="position:fixed; bottom:0; left:0; width:100%; background:white; display:flex; justify-content:space-around; padding:12px 10px; border-top:1px solid #E2E8F0; z-index:99;">
-        <a href="/dashboard" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
-            <i class="fas fa-home" style="font-size:1.2rem;"></i>
-            <span>Home</span>
-        </a>
-        <a href="/vaccine-tracker" style="text-decoration:none; color:#FF6B95; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
-            <i class="fas fa-syringe" style="font-size:1.2rem;"></i>
-            <span>Vaccine</span>
-        </a>
-        <a href="/mom-articles" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
-            <i class="fas fa-book-open" style="font-size:1.2rem;"></i>
-            <span>Articles</span>
-        </a>
-        <a href="/profile" style="text-decoration:none; color:#718096; display:flex; flex-direction:column; align-items:center; font-size:0.75rem;">
-            <i class="fas fa-user" style="font-size:1.2rem;"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
-
-    <script>
-        function markAsDone(button) {
-            const vaccineItem = button.closest('.vaccine-item');
-            const badge = vaccineItem.querySelector('.badge');
-            const icon = vaccineItem.querySelector('.vaccine-icon');
-            
-            // Update status
-            badge.textContent = 'Completed';
-            badge.style.background = '#48BB78';
-            
-            // Update icon
-            icon.className = 'vaccine-icon icon-completed';
-            icon.innerHTML = '<i class="fas fa-check-circle"></i>';
-            
-            // Update button
-            button.innerHTML = '<i class="fas fa-check me-1"></i>Done!';
-            button.style.background = '#A0AEC0';
-            button.disabled = true;
-            
-            // Update background
-            vaccineItem.classList.remove('upcoming', 'pending');
-            vaccineItem.classList.add('completed');
-            
-            // Show notification
-            alert('Vaccine marked as completed!');
+                // Show/hide sections
+                trimesterSections.forEach(section => {
+                    if (trimester === 'all' || section.dataset.trimester === trimester) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+    
+    // Reminder functions
+    function setReminder(vaccineType) {
+        showToast('Reminder set for ' + vaccineType + ' vaccine', 'success');
+        
+        // In a real app, this would set up push notifications
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('Vaccine Reminder', {
+                body: 'Don\'t forget your ' + vaccineType + ' vaccine appointment!',
+                icon: '/static/image/logo.png'
+            });
         }
-    </script>
-</body>
-</html>
+    }
+    
+    function consultDoctor(vaccineType) {
+        showToast('Opening doctor consultation for ' + vaccineType, 'info');
+        // In a real app, this would open chat with doctor
+    }
+    
+    function setupVaccineReminders() {
+        if ('Notification' in window) {
+            if (Notification.permission === 'granted') {
+                showToast('Reminders are already enabled!', 'success');
+            } else if (Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        showToast('Vaccine reminders enabled!', 'success');
+                    }
+                });
+            }
+        }
+    }
+    
+    // Mark vaccine as taken
+    function markVaccineTaken(vaccineCard) {
+        const card = vaccineCard.closest('.vaccine-card');
+        const statusBadge = card.querySelector('.status-badge');
+        const vaccineDate = card.querySelector('.vaccine-date');
+        
+        // Update status
+        statusBadge.className = 'status-badge completed';
+        statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> <span data-en="Completed" data-bn="সম্পন্ন">Completed</span>';
+        
+        // Update date
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('en-US', { 
+            month: 'short', 
+            day: 'numeric', 
+            year: 'numeric' 
+        });
+        vaccineDate.textContent = 'Taken: ' + dateStr;
+        vaccineDate.setAttribute('data-en', 'Taken: ' + dateStr);
+        vaccineDate.setAttribute('data-bn', 'নেওয়া হয়েছে: ' + dateStr);
+        
+        // Update card style
+        card.classList.remove('pending', 'upcoming');
+        card.classList.add('completed');
+        
+        showToast('Vaccine marked as completed!', 'success');
+        
+        // Update progress summary
+        updateProgressSummary();
+    }
+    
+    function updateProgressSummary() {
+        // In a real app, this would update from server data
+        const completedCards = document.querySelectorAll('.vaccine-card.completed').length;
+        const totalCards = document.querySelectorAll('.vaccine-card').length;
+        
+        const completedElement = document.querySelector('.summary-card:nth-child(1) .summary-number');
+        if (completedElement) {
+            completedElement.textContent = `${completedCards}/${totalCards}`;
+        }
+    }
+</script>
+{% endblock %}

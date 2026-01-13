@@ -1,15 +1,549 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>m❤️m | Maternal Health</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>{% block title %}Maternal Health Assistant{% endblock %}</title>
+    
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    {% block extra_css %}{% endblock %}
 </head>
+
 <body>
-    {% block content %}{% endblock %}
+    <!-- Background Elements -->
+    <div class="background-layer"></div>
+    <div class="floating-elements">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle" style="width:150px; height:150px; top:70%; right:15%; animation-delay:10s;"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='image/logo.png') }}" alt="Maternal Health Logo">
+                <div>
+                    <div class="logo-text" data-en="M♡M" data-bn="M♡M">MOM Care</div>
+                    <div class="logo-tagline" data-en="Caring for you and your little one" data-bn="আপনি এবং আপনার ছোট্ট সন্তানের যত্ন">caring for you and your little one</div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('dashboard') }}" class="nav-link"><i class="nav-icon fas fa-home"></i> <span data-en="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</span></a></li>
+                <li><a href="{{ url_for('health_records') }}" class="nav-link"><i class="nav-icon fas fa-heartbeat"></i> <span data-en="Health Records" data-bn="স্বাস্থ্য রেকর্ড">Health Records</span></a></li>
+                <li><a href="{{ url_for('fetal_monitoring') }}" class="nav-link"><i class="nav-icon fas fa-baby"></i> <span data-en="Fetal Monitor" data-bn="ভ্রূণ পর্যবেক্ষণ">Fetal Monitor</span></a></li>
+                <li><a href="{{ url_for('nutrition_scanner') }}" class="nav-link"><i class="nav-icon fas fa-apple-alt"></i> <span data-en="Nutrition" data-bn="পুষ্টি">Nutrition</span></a></li>
+                <li><a href="{{ url_for('tele_midwife') }}" class="nav-link"><i class="nav-icon fas fa-video"></i> <span data-en="Tele-Midwife" data-bn="টেলি-দাই">Tele-Midwife</span></a></li>
+                 </ul>
+            
+            <!-- User Menu (Profile, Language, Logout) -->
+            <div class="user-menu">
+                <!-- Profile Button -->
+                <div class="profile-dropdown" style="color: #FF6B95;">
+                    <button class="profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span class="profile-name" data-en="Profile" data-bn="প্রোফাইল">Profile</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <!-- Language Toggle INSIDE Dropdown -->
+                        <div class="language-toggle-dropdown">
+                            <div class="lang-label" data-en="Language" data-bn="ভাষা">Language</div>
+                            <div class="lang-buttons">
+                                <button class="lang-btn active" data-lang="en">
+                                    <span class="flag">🇺🇸</span> English
+                                </button>
+                                <button class="lang-btn" data-lang="bn">
+                                    <span class="flag">🇧🇩</span> বাংলা
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <a href="{{ url_for('profile') }}" class="dropdown-item">
+                            <i class="fas fa-user-edit"></i>
+                            <span data-en="Edit Profile" data-bn="প্রোফাইল">Profile</span>
+                        </a>
+                     
+                      
+                        <div class="dropdown-divider"></div>
+                        
+                        <!-- Logout Button -->
+                        <a href="{{ url_for('auth') }}" class="dropdown-item logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-en="Logout" data-bn="লগআউট">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-container">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Voice Assistant Button (Fixed) -->
+    <button class="voice-btn" title="Voice Assistance">
+        <i class="fas fa-assistive-listening-systems"></i>
+    </button>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p data-en="© 2024 MOM Care - For Healthy Mothers & Babies" data-bn="© ২০২৪ মম কেয়ার - স্বাস্থ্যকর মা ও শিশুর জন্য">© 2024 MOM Care - For Healthy Mothers & Babies</p>
+            <div class="accessibility-buttons">
+                <button class="btn btn-secondary" data-accessibility="large-text" title="Large Text">
+                    <i class="fas fa-text-height"></i>
+                </button>
+                <button class="btn btn-secondary" data-accessibility="high-contrast" title="High Contrast">
+                    <i class="fas fa-adjust"></i>
+                </button>
+                <button class="btn btn-secondary" data-accessibility="icon-mode" title="Icon Mode">
+                    <i class="fas fa-icons"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <!-- Inline CSS for new elements -->
+    <style>
+        /* User Menu Styles */
+        .user-menu {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-dropdown {
+            position: relative;
+        }
+        
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(81, 40, 40, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            color: rgb(148, 122, 122);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .profile-btn:hover {
+            background: rgba(212, 14, 14, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .profile-btn i:first-child {
+            font-size: 1.2rem;
+        }
+        
+        .profile-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: white;
+            min-width: 250px;
+            min-height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            overflow: hidden;
+            animation: dropdownSlide 0.3s ease;
+        }
+        
+        @keyframes dropdownSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        /* Language Toggle Inside Dropdown */
+        .language-toggle-dropdown {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .lang-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .lang-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .lang-buttons .lang-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .lang-buttons .lang-btn.active {
+            background: linear-gradient(135deg, #FF6B95, #6C63FF);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .lang-buttons .lang-btn:hover:not(.active) {
+            background: #f8f9fa;
+        }
+        
+        .flag {
+            font-size: 1rem;
+        }
+        
+        /* Dropdown Items */
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            border-left: 3px solid #FF6B95;
+            padding-left: 18px;
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            color: #666;
+        }
+        
+        .dropdown-item:hover i {
+            color: #FF6B95;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #eee;
+            margin: 8px 0;
+        }
+        
+        .logout-btn {
+            color: #e53e3e;
+        }
+        
+        .logout-btn i {
+            color: #e53e3e;
+        }
+        
+        .logout-btn:hover {
+            background: #fff5f5;
+            color: #c53030;
+        }
+        
+        /* Voice Assistant Button (Fixed Position) */
+        .voice-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FF6B95, #6C63FF);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 107, 149, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .voice-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 107, 149, 0.6);
+        }
+        
+        /* Force LTR direction for Bangla text */
+        [data-bn] {
+            unicode-bidi: plaintext;
+        }
+        
+        /* Ensure text alignment is consistent */
+        .logo-text, .logo-tagline, .nav-link span, .profile-name, 
+        .lang-label, .dropdown-item span, .footer-content p {
+            text-align: left !important;
+            direction: ltr !important;
+        }
+        
+        /* Force alignment for specific elements */
+        .logo div {
+            text-align: left;
+        }
+        
+        .nav-menu li {
+            text-align: left;
+        }
+        
+        .lang-buttons {
+            justify-content: flex-start;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-name {
+                display: none;
+            }
+            
+            .profile-btn {
+                padding: 8px 12px;
+            }
+            
+            .dropdown-content {
+                position: fixed;
+                top: auto;
+                bottom: 80px;
+                right: 20px;
+                left: 20px;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .voice-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .dropdown-content {
+                min-width: 200px;
+                right: 10px;
+            }
+            
+            .lang-buttons .lang-btn span:not(.flag) {
+                display: none;
+            }
+            
+            .lang-buttons .lang-btn {
+                padding: 8px;
+                justify-content: center;
+            }
+        }
+    </style>
+    
+    <!-- JavaScript for Language Toggle -->
+    <script>
+        // Language Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all language buttons
+            const langButtons = document.querySelectorAll('.lang-btn');
+            let currentLang = 'en';
+            
+            // Load saved language preference
+            const savedLang = localStorage.getItem('mom-care-lang');
+            if (savedLang && (savedLang === 'en' || savedLang === 'bn')) {
+                currentLang = savedLang;
+                setLanguage(currentLang);
+            }
+            
+            // Add click event to all language buttons
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    if (lang !== currentLang) {
+                        currentLang = lang;
+                        setLanguage(currentLang);
+                        
+                        // Save preference
+                        localStorage.setItem('mom-care-lang', lang);
+                    }
+                });
+            });
+            
+            // Set language function
+            function setLanguage(lang) {
+                // Update active button
+                langButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-lang') === lang) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Update all elements with data-en and data-bn attributes
+                document.querySelectorAll('[data-en], [data-bn]').forEach(element => {
+                    if (element.hasAttribute('data-' + lang)) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            element.placeholder = element.getAttribute('data-' + lang);
+                        } else {
+                            // Force LTR direction for all text elements
+                            element.style.textAlign = 'left';
+                            element.style.direction = 'ltr';
+                            element.textContent = element.getAttribute('data-' + lang);
+                        }
+                    }
+                });
+                
+                // IMPORTANT: Keep direction as LTR for both languages
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = lang;
+                
+                // Show language change feedback
+                showLanguageFeedback(lang);
+            }
+            
+            // Show feedback when language changes
+            function showLanguageFeedback(lang) {
+                const message = lang === 'en' 
+                    ? 'Language changed to English' 
+                    : 'ভাষা বাংলাতে পরিবর্তিত হয়েছে';
+                
+                // Create feedback element
+                const feedback = document.createElement('div');
+                feedback.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #FF6B95, #6C63FF);
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 10000;
+                    animation: slideIn 0.3s ease, fadeOut 0.3s ease 1.7s;
+                    font-weight: 500;
+                    text-align: left;
+                    direction: ltr;
+                `;
+                feedback.textContent = message;
+                document.body.appendChild(feedback);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    feedback.remove();
+                }, 2000);
+                
+                // Add keyframes for animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+                setTimeout(() => style.remove(), 2000);
+            }
+            
+            // Dropdown functionality
+            const profileBtn = document.querySelector('.profile-btn');
+            const dropdown = document.querySelector('.dropdown-content');
+            
+            // Toggle dropdown on button click (for mobile)
+            profileBtn.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                    e.stopPropagation();
+                }
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!profileBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.style.display = 'none';
+                }
+            });
+            
+            // Voice Assistant Button
+            const voiceBtn = document.querySelector('.voice-btn');
+            voiceBtn.addEventListener('click', function() {
+                const lang = currentLang;
+                const message = lang === 'en' 
+                    ? "Voice assistance activated. How can I help you?" 
+                    : "ভয়েস সহায়তা সক্রিয় হয়েছে। আমি আপনাকে কীভাবে সাহায্য করতে পারি?";
+                
+                // Show voice prompt
+                alert(message);
+                
+                // In a real app, this would activate voice recognition
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    const recognition = new SpeechRecognition();
+                    
+                    recognition.lang = lang === 'en' ? 'en-US' : 'bn-BD';
+                    recognition.start();
+                    
+                    recognition.onresult = function(event) {
+                        const transcript = event.results[0][0].transcript;
+                        alert(lang === 'en' 
+                            ? `You said: ${transcript}` 
+                            : `আপনি বলেছেন: ${transcript}`);
+                    };
+                }
+            });
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

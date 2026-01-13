@@ -3,51 +3,25 @@
 {% block content %}
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<div class="dashboard-container">
-    <header class="app-header">
-        <div class="header-left">
-            <button class="btn-back" onclick="window.history.back()">
-                <i class="fa-solid fa-arrow-left"></i>
-            </button>
-            <div class="logo">
-                <img src="../image/logo.png" alt="m❤️m Logo" class="logo-img" onerror="this.style.display='none'">
-            </div>
-        </div>
-        
-        <div class="header-right">
-            <button id="lang-toggle" class="btn-icon" onclick="toggleLanguage()" title="Toggle Language">
-                <i class="fa-solid fa-globe"></i>
-            </button>
-            <div class="profile-dropdown">
-                <div class="profile-avatar">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-                <div class="dropdown-menu">
-                    <a href="/profile" class="dropdown-item">
-                        <i class="fa-solid fa-user-circle"></i>
-                        My Profile
-                    </a>
-                    <a href="/health-records" class="dropdown-item">
-                        <i class="fa-solid fa-file-medical"></i>
-                        Health Records
-                    </a>
-                    <div class="dropdown-divider"></div>
-                    <a href="/logout" class="dropdown-item text-danger">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        Logout
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main class="app-main">
-        <section class="welcome-section">
-            <div class="welcome-content">
-                <div class="user-greeting">
+<main class="container">
+    <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">  
                     <h1 class="greeting-text">Nutrition Scanner <span class="wave">🥗</span></h1>
                     <p class="section-subtitle">Track your nutrition for a healthy pregnancy</p>
                 </div>
+                 
+                <div class="week-badge">
+                    <div class="week-number">24</div>
+                    <div class="week-label" data-en="Weeks Pregnant" data-bn="গর্ভাবস্থার সপ্তাহ">Weeks Pregnant</div>
+                </div>
+            </div>
+        </section>
+</main>
+    <main class="app-main">
+        <section class="welcome-section">
+            <div class="welcome-content">
+              
             </div>
         </section>
 
@@ -392,28 +366,7 @@
         <div class="bottom-spacing"></div>
     </main>
 
-    <nav class="bottom-navigation">
-        <a href="/dashboard" class="nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="/health-records" class="nav-item">
-            <i class="fa-solid fa-file-medical"></i>
-            <span>Records</span>
-        </a>
-        <a href="/nutrition-scanner" class="nav-item active">
-            <i class="fa-solid fa-camera"></i>
-            <span>Scan</span>
-        </a>
-        <a href="/child-development" class="nav-item">
-            <i class="fa-solid fa-baby"></i>
-            <span>Baby</span>
-        </a>
-        <a href="/profile" class="nav-item">
-            <i class="fa-solid fa-user"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
+    
 </div>
 
 <script>

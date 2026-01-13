@@ -1,1148 +1,1784 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maternal Health Dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* ===== CORE VARIABLES ===== */
-        :root {
-            --primary: #FF6B95;
-            --primary-dark: #E55A81;
-            --primary-light: #FFE4EC;
-            --secondary: #6C63FF;
-            --accent-blue: #4FC3F7;
-            --bg-primary: #F8FAFC;
-            --bg-card: #FFFFFF;
-            --text-primary: #2D3748;
-            --text-secondary: #718096;
-            --border-light: #E2E8F0;
-            --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
-        }
+<!-- templates/chw_dashboard.html -->
+{% extends "base.html" %}
 
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-        }
-        
-        body { 
-            background-color: var(--bg-primary); 
-            font-family: 'Quicksand', sans-serif; 
-            color: var(--text-primary); 
-            font-size: 16px; 
-            line-height: 1.5;
-        }
-        
-        .dashboard-container { 
-            max-width: 100%; 
-            min-height: 100vh; 
-            padding-bottom: 80px; 
-        }
+{% block title %}Dashboard - MOM Care{% endblock %}
 
-        /* ===== HEADER ===== */
-        .app-header {
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 15px 20px; 
-            background: var(--bg-card); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
-        }
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="greeting-text">
+                <span data-en="Hello, Sultana!" data-bn="স্বাগতম, সুলতানা!">Hello, Sultana!</span> 
+                <span class="wave">👋</span>
+            </h1>
+            <div class="pregnancy-info">
+                <div class="week-badge">
+                    <i class="fas fa-baby"></i>
+                    <span data-en="Week 24" data-bn="সপ্তাহ ২৪">Week 24</span>
+                </div>
+                <div class="due-date">
+                    <i class="fas fa-calendar-heart"></i>
+                    <span data-en="Due March 15, 2024" data-bn="প্রসবের তারিখ ১৫ মার্চ, ২০২৪">Due March 15, 2024</span>
+                </div>
+            </div>
+        </div>
         
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo-img {
-            height: 50px;
-            width: auto;
-            border-radius: 10px;
-            display: block;
-        }
-        
-        .logo-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .btn-icon, .profile-avatar { 
-            width: 40px; 
-            height: 40px; 
-            border-radius: 12px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            cursor: pointer; 
-            font-size: 1.1rem;
-        }
-        
-        .btn-icon { 
-            background: white; 
-            border: 1px solid var(--border-light); 
-            color: var(--text-secondary); 
-        }
-        
-        .profile-avatar { 
-            background: linear-gradient(135deg, var(--accent-blue), var(--secondary)); 
-            color: white; 
-        }
+        <button class="sos-button" onclick="navTo('sos-emergency')" data-voice="Emergency SOS button">
+            <div class="sos-pulse">
+                <i class="fas fa-phone-alt"></i>
+            </div>
+            <span data-en="SOS" data-bn="জরুরী">SOS</span>
+        </button>
+    </div>
+    
+    <div class="quote-card">
+        <i class="fas fa-quote-left quote-icon"></i>
+        <p class="quote-text" data-en="A mother's love is the fuel that enables a normal human being to do the impossible." 
+           data-bn="একজন মায়ের ভালোবাসা হল সেই জ্বালানি যা একজন সাধারণ মানুষকে অসম্ভব কাজ করতে সক্ষম করে।">
+            "A mother's love is the fuel that enables a normal human being to do the impossible."
+        </p>
+        <div class="quote-author">- Marion C. Garretty</div>
+    </div>
+</section>
 
-        /* Dropdown */
-        .profile-dropdown { 
-            position: relative; 
-        }
-        
-        .dropdown-menu { 
-            display: none; 
-            position: absolute; 
-            top: 45px; 
-            right: 0; 
-            background: white; 
-            width: 180px; 
-            border-radius: 12px; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
-            padding: 8px; 
-            border: 1px solid #eee; 
-            z-index: 101;
-        }
-        
-        .profile-dropdown:hover .dropdown-menu { 
-            display: block; 
-        }
-        
-        .dropdown-item { 
-            display: flex; 
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px; 
-            color: var(--text-primary); 
-            text-decoration: none; 
-            border-radius: 8px; 
-            font-size: 0.9rem; 
-        }
-        
-        .dropdown-item:hover { 
-            background: var(--bg-primary); 
-        }
-        
-        .dropdown-divider { 
-            border-top: 1px solid #eee; 
-            margin: 6px 0; 
-        }
-        
-        .text-danger { 
-            color: #e53e3e !important; 
-        }
+<!-- Quick Actions -->
+<section class="quick-actions">
+    <h2 class="section-title" data-en="Quick Actions" data-bn="দ্রুত কাজগুলি">Quick Actions</h2>
+    <div class="actions-grid">
+        <button class="action-card" onclick="showVitalsPopup()" data-modal="vitalsModal">
+             <div class="action-icon" style="background: linear-gradient(135deg, #5ba182, #527567);">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="action-content">
+                <h3 data-en="Update Vitals" data-bn="স্বাস্থ্য তথ্য আপডেট করুন">Update Vitals</h3>
+                <p data-en="Log weight, BP & labs" data-bn="ওজন, ব্লাড প্রেসার ও ল্যাব তথ্য">Log weight, BP & labs</p>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
 
-        /* ===== MAIN CONTENT ===== */
-        .app-main { 
-            padding: 20px; 
-        }
+        <button class="action-card" onclick="showDoctorsPopup()" data-modal="doctorsModal">
+            <div class="action-icon" style="background: linear-gradient(135deg, #3a7d93, #8fd9eb);">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div class="action-content">
+                <h3 data-en="Find Doctors" data-bn="ডাক্তার খুঁজুন">Find Doctors</h3>
+                <p data-en="Nearby specialists" data-bn="কাছের বিশেষজ্ঞরা">Nearby specialists</p>
+            </div>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
 
-        /* Welcome Section */
-        .welcome-section {
-            margin-bottom: 25px;
-        }
-        
-        .welcome-content { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: flex-start;
-            margin-bottom: 20px; 
-        }
-        
-        .user-greeting {
-            flex: 1;
-        }
-        
-        .greeting-text { 
-            font-size: 1.6rem; 
-            font-weight: 700; 
-            margin-bottom: 8px; 
-        }
-        
-        .pregnancy-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
-        
-        .week-badge { 
-            background: var(--primary-light); 
-            color: var(--primary); 
-            padding: 8px 15px; 
-            border-radius: 20px; 
-            font-weight: 600; 
-            font-size: 0.9rem; 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 6px; 
-        }
-        
-        .due-date { 
-            font-size: 0.9rem; 
-            color: var(--text-secondary);
-        }
+  
+    
+    <button class="action-card" onclick="showAppointmentsPopup()" data-modal="appointmentsModal">
+        <div class="action-icon" style="background: linear-gradient(135deg, #9C27B0, #E040FB);">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="action-content">
+            <h3 data-en="Appointments" data-bn="অ্যাপয়েন্টমেন্ট">Appointments</h3>
+            <p data-en="Check schedule" data-bn="সিডিউল দেখুন">Check schedule</p>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+    </button>
 
-        .sos-button { 
-            background: #FFF5F5; 
-            border: 1px solid #FEB2B2; 
-            color: #E53E3E; 
-            padding: 12px 15px; 
-            border-radius: 16px; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            font-size: 0.8rem; 
-            font-weight: 700; 
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .sos-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.2);
-        }
-        
-        .sos-pulse { 
-            font-size: 1.2rem; 
-            margin-bottom: 4px; 
-            animation: pulse 2s infinite; 
-        }
-        
-        @keyframes pulse { 
-            0% { 
-                transform: scale(1); 
-                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); 
-            } 
-            70% { 
-                transform: scale(1.1); 
-                box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); 
-            } 
-            100% { 
-                transform: scale(1); 
-                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); 
-            } 
-        }
+    <button class="action-card" onclick="showMedicationPopup()" data-modal="medicationModal">
+        <div class="action-icon" style="background: linear-gradient(135deg, #FF9800, #FFB74D);">
+            <i class="fas fa-pills"></i>
+        </div>
+        <div class="action-content">
+            <h3 data-en="Medication" data-bn="ওষুধ">Medication</h3>
+            <p data-en="Reminders & tracker" data-bn="রিমাইন্ডার ও ট্র্যাকার">Reminders & tracker</p>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+    </button>
+</div>
 
-        /* Quote */
-        .inspiration-card { 
-            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); 
-            color: white; 
-            padding: 20px; 
-            border-radius: 16px; 
-            position: relative; 
-            overflow: hidden;
-        }
-        
-        .inspiration-text { 
-            font-family: 'Dancing Script', cursive; 
-            font-size: 1.4rem; 
-            line-height: 1.4; 
-            margin: 8px 0; 
-        }
-        
-        .quote-author { 
-            font-size: 1rem; 
-            text-align: right; 
-            opacity: 0.9; 
-            margin-top: 8px; 
-        }
+    </div>
+</section>
 
-        /* Quick Actions */
-        .quick-actions-section { 
-            margin-bottom: 30px; 
-        }
-        
-        .section-title { 
-            font-size: 1.5rem; 
-            font-weight: 700; 
-            margin-bottom: 15px; 
-            color: var(--text-primary); 
-        }
-        
-        .section-subtitle {
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-            margin-bottom: 15px;
-        }
-        
-        .actions-grid { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr;
-            gap: 15px; 
-        }
-        
-        .action-card { 
-            background: white; 
-            border: 1px solid var(--border-light); 
-            padding: 18px; 
-            border-radius: 16px; 
-            display: flex; 
-            align-items: center; 
-            gap: 15px; 
-            cursor: pointer; 
-            width: 100%; 
-            text-align: left;
-            transition: all 0.3s ease;
-        }
-        
-        .action-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-        }
-        
-        .action-icon { 
-            width: 60px; 
-            height: 60px; 
-            border-radius: 14px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            color: white; 
-            font-size: 1.5rem; 
-            flex-shrink: 0; 
-        }
-        
-        .primary { 
-            background: var(--primary); 
-        }
-        
-        .secondary { 
-            background: var(--secondary); 
-        }
-        
-        .action-info h3 { 
-            font-size: 1.5rem; 
-            font-weight: 600; 
-        }
-        
-        .action-info p { 
-            font-size: 1rem; 
-            color: var(--text-secondary); 
-            margin-top: 4px; 
-        }
+<!-- My Journey Section -->
+<section class="journey-section">
+    <h2 class="section-title" data-en="My Journey" data-bn="আমার গর্ভধারণ">My Journey</h2>
+    <p class="section-subtitle" data-en="Everything you need for your pregnancy" data-bn="আপনার গর্ভধারণের জন্য প্রয়োজনীয় সবকিছু">Everything you need for your pregnancy</p>
+    
+    <div class="journey-grid">
+        <a href="{{ url_for('fetal_monitoring') }}" class="journey-card" data-voice="Baby monitor">
+            <div class="journey-icon" style="background: #FF9A9E;">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Baby Monitor" data-bn="বেবি মনিটর">Baby Monitor</h3>
+                <p data-en="Check baby's health" data-bn="শিশুর স্বাস্থ্য পরীক্ষা করুন">Check baby's health</p>
+            </div>
+        </a>
 
-        /* Features Grid */
-        .features-section {
-            margin-bottom: 30px;
-        }
+        <a href="{{ url_for('nutrition_scanner') }}" class="journey-card" data-voice="Nutrition scanner">
+            <div class="journey-icon" style="background: #A8E6CF;">
+                <i class="fas fa-carrot"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Nutrition" data-bn="পুষ্টি">Nutrition</h3>
+                <p data-en="Food scanner" data-bn="খাদ্য স্ক্যানার">Food scanner</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('child_development') }}" class="journey-card" data-voice="Child development">
+            <div class="journey-icon" style="background: #89C2D9;">
+                <i class="fas fa-baby"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Development" data-bn="বিকাশ">Development</h3>
+                <p data-en="Track growth" data-bn="বৃদ্ধি ট্র্যাক করুন">Track growth</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('tele_midwife') }}" class="journey-card" data-voice="Tele midwife">
+            <div class="journey-icon" style="background: #CDB4DB;">
+                <i class="fas fa-user-nurse"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Ask Midwife" data-bn="দাইয়ের সাথে কথা বলুন">Ask Midwife</h3>
+                <p data-en="Chat with experts" data-bn="বিশেষজ্ঞদের সাথে চ্যাট করুন">Chat with experts</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('health_records') }}" class="journey-card" data-voice="Health records">
+            <div class="journey-icon" style="background: #48CAE4;">
+                <i class="fas fa-file-medical"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Health Records" data-bn="স্বাস্থ্য রেকর্ড">Health Records</h3>
+                <p data-en="Medical history" data-bn="চিকিৎসা ইতিহাস">Medical history</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('family_planning') }}" class="journey-card" data-voice="Family planning">
+            <div class="journey-icon" style="background: #FFB4A2;">
+                <i class="fas fa-hands-holding-child"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Planning" data-bn="পরিকল্পনা">Planning</h3>
+                <p data-en="Future care" data-bn="ভবিষ্যতের যত্ন">Future care</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('vaccine_tracker') }}" class="journey-card" data-voice="Vaccine tracker">
+            <div class="journey-icon" style="background: #FFD166;">
+                <i class="fas fa-syringe"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Vaccine Tracker" data-bn="টিকা ট্র্যাকার">Vaccine Tracker</h3>
+                <p data-en="Schedule & reminders" data-bn="সিডিউল ও রিমাইন্ডার">Schedule & reminders</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('mom_articles') }}" class="journey-card" data-voice="Mom articles">
+            <div class="journey-icon" style="background: #06D6A0;">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Mom Articles" data-bn="মায়েদের জন্য লেখা">Mom Articles</h3>
+                <p data-en="Resources & guides" data-bn="রিসোর্স ও গাইড">Resources & guides</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('postpartum_health') }}" class="journey-card" data-voice="Postpartum health">
+            <div class="journey-icon" style="background: #9FA8DA;">
+                <i class="fas fa-person-breastfeeding"></i>
+            </div>
+            <div class="journey-content">
+                <h3 data-en="Postpartum" data-bn="প্রসবোত্তর">Postpartum</h3>
+                <p data-en="Recovery & care" data-bn="সুস্থতা ও যত্ন">Recovery & care</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Baby Memories -->
+<section class="memories-section">
+    <h2 class="section-title" data-en="Baby Memories" data-bn="শিশুর স্মৃতি">Baby Memories</h2>
+    <p class="section-subtitle" data-en="Capture your special moments" data-bn="আপনার বিশেষ মুহূর্তগুলি ধরে রাখুন">Capture your special moments</p>
+    
+    <div class="memories-scroller">
+        <div class="memory-card" onclick="uploadMemory('ultrasound')">
+            <div class="memory-placeholder">
+                <i class="fas fa-plus-circle"></i>
+                <span data-en="Add Ultrasound" data-bn="আল্ট্রাসাউন্ড যোগ করুন">Add Ultrasound</span>
+            </div>
+            <div class="memory-caption" data-en="First Look" data-bn="প্রথম দেখা">First Look</div>
+        </div>
+
+        <div class="memory-card" onclick="uploadMemory('bump')">
+            <div class="memory-placeholder">
+                <i class="fas fa-plus-circle"></i>
+                <span data-en="Add Bump Photo" data-bn="পেটের ছবি যোগ করুন">Add Bump Photo</span>
+            </div>
+            <div class="memory-caption" data-en="Growing Journey" data-bn="বৃদ্ধির যাত্রা">Growing Journey</div>
+        </div>
+
+        <div class="memory-card" onclick="uploadMemory('shower')">
+            <div class="memory-placeholder">
+                <i class="fas fa-plus-circle"></i>
+                <span data-en="Add Celebration" data-bn="উদযাপন যোগ করুন">Add Celebration</span>
+            </div>
+            <div class="memory-caption" data-en="Baby Shower" data-bn="বেবি শাওয়ার">Baby Shower</div>
+        </div>
+
+        <div class="memory-card" onclick="uploadMemory('names')">
+            <div class="memory-placeholder">
+                <i class="fas fa-plus-circle"></i>
+                <span data-en="Name Ideas" data-bn="নামের আইডিয়া">Name Ideas</span>
+            </div>
+            <div class="memory-caption" data-en="Baby Names" data-bn="শিশুর নাম">Baby Names</div>
+        </div>
+    </div>
+</section>
+
+<!-- Weekly Tips Slideshow -->
+<section class="tips-section">
+    <h2 class="section-title" data-en="Weekly Tips" data-bn="সাপ্তাহিক পরামর্শ">Weekly Tips</h2>
+    
+    <div class="slideshow-container">
+        <div class="slide active" style="background: linear-gradient(135deg, #FF9A9E, #6b453a);">
+            <div class="slide-content">
+                <h3 data-en="Week 24" data-bn="সপ্তাহ ২৪">Week 24</h3>
+                <p data-en="Your baby is growing rapidly. Make sure to eat foods rich in iron and calcium." 
+                   data-bn="আপনার শিশু দ্রুত বাড়ছে। আয়রন ও ক্যালসিয়াম সমৃদ্ধ খাবার খেতে ভুলবেন না।">
+                    Your baby is growing rapidly. Make sure to eat foods rich in iron and calcium.
+                </p>
+            </div>
+        </div>
         
-        .section-header {
-            margin-bottom: 15px;
-        }
+        <div class="slide" style="background: linear-gradient(135deg, #A8E6CF, #265e6e);">
+            <div class="slide-content">
+                <h3 data-en="Stay Active" data-bn="সক্রিয় থাকুন">Stay Active</h3>
+                <p data-en="Gentle walks and prenatal yoga can help with circulation and reduce swelling." 
+                   data-bn="হালকা হাঁটা ও প্রি-ন্যাটাল ইয়োগা রক্ত চলাচল বাড়ায় এবং ফোলাভাব কমাতে সাহায্য করে।">
+                    Gentle walks and prenatal yoga can help with circulation and reduce swelling.
+                </p>
+            </div>
+        </div>
         
-        .features-grid { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 15px; 
-        }
-        
-        .feature-card { 
-            background: white; 
-            border: 1px solid var(--border-light); 
-            padding: 18px 15px; 
-            border-radius: 16px; 
-            text-align: center; 
-            cursor: pointer; 
-            transition: all 0.3s ease;
-            display: flex;
+        <div class="slide" style="background: linear-gradient(135deg, #CDB4DB, #6b384d);">
+            <div class="slide-content">
+                <h3 data-en="Stay Hydrated" data-bn="হাইড্রেটেড থাকুন">Stay Hydrated</h3>
+                <p data-en="Drink at least 8-10 glasses of water daily to support amniotic fluid levels." 
+                   data-bn="অ্যামনিওটিক ফ্লুইডের মাত্রা ঠিক রাখতে দিনে অন্তত ৮-১০ গ্লাস পানি পান করুন।">
+                    Drink at least 8-10 glasses of water daily to support amniotic fluid levels.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== DASHBOARD SPECIFIC STYLES ===== */
+    
+    /* Hero Section */
+    .hero-section {
+        margin-bottom: 2rem;
+    }
+    
+    .hero-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+    
+    .greeting-text {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .wave {
+        font-size: 1.8rem;
+        display: inline-block;
+        animation: wave 2s infinite;
+    }
+    
+    @keyframes wave {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(10deg); }
+        75% { transform: rotate(-10deg); }
+    }
+    
+    .pregnancy-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .week-badge {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 15px rgba(255, 107, 139, 0.3);
+    }
+    
+    .due-date {
+        color: var(--text-secondary);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .sos-button {
+        background: linear-gradient(135deg, #EF476F, #FF6B8B);
+        border: none;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 100px;
+        box-shadow: 0 4px 20px rgba(239, 71, 111, 0.3);
+    }
+    
+    .sos-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(239, 71, 111, 0.4);
+    }
+    
+    .sos-pulse {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    /* Quote Card */
+    .quote-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .quote-icon {
+        font-size: 2rem;
+        opacity: 0.3;
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+    }
+    
+    .quote-text {
+        font-size: 1.3rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+        font-style: italic;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .quote-author {
+        text-align: right;
+        font-weight: 500;
+        opacity: 0.9;
+    }
+    
+    /* Quick Actions */
+    .quick-actions {
+        margin: 2rem 0;
+    }
+    
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .action-card {
+        background: white;
+        border: none;
+        padding: 1.5rem;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: left;
+        width: 100%;
+        box-shadow: var(--shadow-soft);
+    }
+    
+    .action-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-floating);
+    }
+    
+    .action-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    }
+    
+    .action-content {
+        flex: 1;
+    }
+    
+    .action-content h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        color: var(--dark-color);
+    }
+    
+    .action-content p {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+    
+    .arrow {
+        color: var(--primary-color);
+        font-size: 1.2rem;
+    }
+    
+    /* Journey Section */
+    .journey-section {
+        margin: 3rem 0;
+    }
+    
+    .journey-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .journey-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .journey-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-floating);
+    }
+    
+    .journey-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .journey-content h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+    }
+    
+    .journey-content p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+    
+    /* Memories Section */
+    .memories-section {
+        margin: 3rem 0;
+    }
+    
+    .memories-scroller {
+        display: flex;
+        overflow-x: auto;
+        gap: 1.5rem;
+        padding: 1rem 0;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary-color) #f1f1f1;
+    }
+    
+    .memories-scroller::-webkit-scrollbar {
+        height: 8px;
+    }
+    
+    .memories-scroller::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+    
+    .memories-scroller::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 10px;
+    }
+    
+    .memory-card {
+        min-width: 150px;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        box-shadow: var(--shadow-soft);
+        flex-shrink: 0;
+    }
+    
+    .memory-card:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: var(--shadow-floating);
+    }
+    
+    .memory-placeholder {
+        width: 100px;
+        height: 100px;
+        border: 3px dashed var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        margin: 0 auto 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .memory-card:hover .memory-placeholder {
+        border-color: var(--secondary-color);
+        background: rgba(78, 205, 196, 0.1);
+        transform: rotate(5deg);
+    }
+    
+    .memory-placeholder i {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .memory-caption {
+        font-weight: 600;
+        color: var(--dark-color);
+    }
+    
+    /* Tips Section */
+    .tips-section {
+        margin: 3rem 0;
+    }
+    
+    .slideshow-container {
+        height: 250px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 1.5rem;
+        box-shadow: var(--shadow-medium);
+    }
+    
+    .slide {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    .slide-content {
+        max-width: 600px;
+        color: rgb(81, 72, 72);
+    }
+    
+    .slide-content h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .slide-content p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        opacity: 0.9;
+    }
+    
+    /* Section Styling */
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-content {
             flex-direction: column;
-            align-items: center;
-            text-decoration: none;
-            color: inherit;
+            gap: 1.5rem;
         }
         
-        .feature-card:hover { 
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        .actions-grid {
+            grid-template-columns: 1fr;
         }
         
-        .feature-icon-container { 
-            width: 70px; 
-            height: 70px; 
-            border-radius: 14px; 
-            margin-bottom: 12px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 1.3rem; 
-            color: white; 
+        .journey-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
         }
         
-        .feature-content h3 { 
-            font-size: 2rem; 
-            font-weight: 600; 
-            margin-bottom: 4px; 
+        .greeting-text {
+            font-size: 1.8rem;
         }
         
-        .feature-content p { 
-            font-size: 1rem; 
-            color: var(--text-secondary); 
+        .slide-content h3 {
+            font-size: 1.5rem;
         }
+        
+        .slide-content p {
+            font-size: 1rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .journey-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .memory-card {
+            min-width: 130px;
+            padding: 1rem;
+        }
+        
+        .memory-placeholder {
+            width: 80px;
+            height: 80px;
+        }
+    }
+</style>
+{% endblock %}
 
-        /* Colors */
-        .pink { background: #FF9A9E; } 
-        .green { background: #A8E6CF; } 
-        .blue { background: #89C2D9; }
-        .purple { background: #CDB4DB; } 
-        .teal { background: #48CAE4; } 
-        .orange { background: #FFB4A2; }
-        .indigo { background: #9FA8DA; }
-
-        /* Memories */
-        .memories-section {
-            margin-bottom: 60px;
-        }
+{% block extra_js %}
+<script>
+    // Dashboard-specific JavaScript
+    
+    function navTo(endpoint) {
+        window.location.href = '/' + endpoint;
+    }
+    
+    function uploadMemory(type) {
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
         
-        .memories-scroller { 
-            display: flex; 
-            overflow-x: auto; 
-            gap: 30px; 
-            padding-bottom: 10px; 
-            scrollbar-width: none; 
-        }
+        fileInput.onchange = function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Show upload success message
+                showToast('Memory uploaded successfully!', 'success');
+                
+                
+            }
+        };
         
-        .memories-scroller::-webkit-scrollbar {
-            display: none;
-        }
+        fileInput.click();
+    }
+    
+    function showToast(message, type = 'info') {
+        // Create toast element
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        `;
         
-        .memory-card { 
-            min-width: 140px; 
-            background: rgb(255, 255, 255); 
-            padding: 90px; 
-            border-radius: 90px; 
-            border: 1px solid var(--border-light); 
-            cursor: pointer; 
-            transition: all 0.3s ease;
-        }
+        document.body.appendChild(toast);
         
-        .memory-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-        }
-        
-        .memory-placeholder { 
-            background: #cacdd0; 
-            height: 100px; 
-            border: 2px dashed #CBD5E0; 
-            border-radius: 12px; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center; 
-            color: #000408; 
-            margin-bottom: 10px; 
-        }
-        
-        .memory-caption { 
-            font-size:1rem; 
-            text-align: center; 
-            font-weight: 600; 
-            color: var(--text-secondary); 
-        }
-
-        /* Bottom Nav */
-        .bottom-navigation { 
-            position: fixed; 
-            bottom: 0; 
-            left: 0; 
-            width: 100%; 
-            background: rgb(241, 207, 207); 
-            display: flex; 
-            justify-content: space-around; 
-            padding: 12px 10px; 
-            border-top: 1px solid #eee; 
-            z-index: 99; 
-        }
-        
-        .nav-item { 
-            text-decoration: none; 
-            color: #d50043; 
-            font-size: 0.75rem; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            gap: 5px; 
-            transition: all 0.3s ease;
-        }
-        
-        .nav-item.active { 
-            color: var(--primary); 
-        }
-        
-        .nav-item i { 
-            font-size: 1.3rem; 
-        }
-
-        /* ===== POPUPS ===== */
-        .popup-overlay { 
-            display: none; 
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            background: rgba(0,0,0,0.5); 
-            z-index: 1000; 
-            align-items: center; 
-            justify-content: center; 
-            padding: 20px; 
-        }
-        
-        .popup-content { 
-            background: white; 
-            width: 100%; 
-            max-width: 450px; 
-            border-radius: 20px; 
-            overflow: hidden; 
-            animation: popIn 0.3s ease; 
-            max-height: 85vh;
-            overflow-y: auto;
-        }
-        
-        @keyframes popIn { 
-            from { 
-                transform: scale(0.9); 
-                opacity: 0; 
-            } 
-            to { 
-                transform: scale(1); 
-                opacity: 1; 
-            } 
-        }
-
-        .popup-header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 18px 20px; 
-            border-bottom: 1px solid #eee; 
-            background: #fff; 
-            position: sticky;
-            top: 0;
-        }
-        
-        .popup-header h3 { 
-            font-size: 1.2rem; 
-            font-weight: 700; 
-            color: var(--text-primary); 
-        }
-        
-        .popup-close { 
-            background: none; 
-            border: none; 
-            font-size: 1.5rem; 
-            color: #aaa; 
-            cursor: pointer; 
-        }
-        
-        .popup-body { 
-            padding: 20px; 
-        }
-
-        /* Form Styles */
-        .form-section-label { 
-            font-size: 0.85rem; 
-            font-weight: 700; 
-            color: var(--text-secondary); 
-            text-transform: uppercase; 
-            letter-spacing: 0.5px; 
-            margin: 18px 0 10px 0; 
-        }
-        
-        .form-section-label:first-child { 
-            margin-top: 0; 
-        }
-
-        .form-grid { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 15px; 
-        }
-        
-        .input-group label { 
-            display: block; 
-            font-size: 0.85rem; 
-            font-weight: 600; 
-            margin-bottom: 8px; 
-            color: var(--text-primary); 
-        }
-        
-        .input-group input, .input-group textarea { 
-            width: 100%; 
-            padding: 12px; 
-            border: 1px solid var(--border-light); 
-            border-radius: 12px; 
-            font-family: 'Quicksand', sans-serif; 
-            font-size: 0.95rem; 
-            transition: 0.2s; 
-        }
-        
-        .input-group input:focus, .input-group textarea:focus { 
-            border-color: var(--primary); 
-            outline: none; 
-            box-shadow: 0 0 0 2px rgba(255, 107, 149, 0.2);
-        }
-
-        .btn-save { 
-            width: 100%; 
-            background: var(--primary); 
-            color: white; 
-            border: none; 
-            padding: 14px; 
-            border-radius: 12px; 
-            font-weight: 700; 
-            font-size: 1rem; 
-            margin-top: 20px; 
-            cursor: pointer; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 8px; 
-            transition: all 0.3s ease;
-        }
-        
-        .btn-save:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        /* Doctor Card */
-        .doctors-list { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 12px; 
-        }
-        
-        .doctor-card { 
-            display: flex; 
-            align-items: center; 
-            gap: 15px; 
-            padding: 15px; 
-            border: 1px solid #eee; 
-            border-radius: 14px; 
-            transition: all 0.3s ease;
-        }
-        
-        .doctor-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
-        }
-        
-        .doctor-avatar { 
-            width: 45px; 
-            height: 45px; 
-            background: #E0F3FA; 
-            color: #00B4D8; 
-            border-radius: 12px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 1.2rem; 
-        }
-        
-        .doctor-info { 
-            flex: 1;
-        }
-        
-        .doctor-info h4 { 
-            font-size: 1rem; 
-            font-weight: 600; 
-        }
-        
-        .doctor-info p { 
-            font-size: 0.85rem; 
-            color: #718096; 
-            margin-top: 2px;
-        }
-        
-        .doctor-distance { 
-            font-size: 0.8rem; 
-            color: #aaa; 
-            margin-top: 4px; 
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .btn-call { 
-            margin-left: auto; 
-            width: 40px; 
-            height: 40px; 
-            border-radius: 50%; 
-            background: #48CAE4; 
-            color: white; 
-            border: none; 
-            cursor: pointer; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            transition: all 0.3s ease;
-        }
-        
-        .btn-call:hover {
-            background: #00B4D8;
-            transform: scale(1.05);
-        }
-        
-        .bottom-spacing {
-            height: 20px;
-        }
-    </style>
-</head>
-<body>
-    <div class="dashboard-container">
-        <header class="app-header">
-            <div class="logo-container">
-                <img src="../image/logo.png" alt="m❤️m Logo" class="logo-img" onerror="this.onerror=null; this.style.display='none'; document.querySelector('.logo-text').style.display='block';">
-                <div class="logo-text" style="display: none;">m❤️m</div>
-            </div>
+        // Remove toast after 3 seconds
+        setTimeout(() => {
+            toast.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+    
+    // Initialize slideshow
+    document.addEventListener('DOMContentLoaded', function() {
+        const slides = document.querySelectorAll('.slide');
+        if (slides.length > 0) {
+            let currentSlide = 0;
             
-            <div class="header-right">
-                <button id="lang-toggle" class="btn-icon" onclick="toggleLanguage()" title="Toggle Language">
-                    <i class="fa-solid fa-globe"></i>
-                </button>
-                <div class="profile-dropdown">
-                    <div class="profile-avatar">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <div class="dropdown-menu">
-                        <a href="/profile" class="dropdown-item">
-                            <i class="fa-solid fa-user-circle"></i>
-                            My Profile
-                        </a>
-                        <a href="/health-records" class="dropdown-item">
-                            <i class="fa-solid fa-file-medical"></i>
-                            Health Records
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="/logout" class="dropdown-item text-danger">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            Logout
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <main class="app-main">
-            <section class="welcome-section">
-                <div class="welcome-content">
-                    <div class="user-greeting">
-                        <h1 class="greeting-text">Hello, Sultana! <span class="wave">👋</span></h1>
-                        <div class="pregnancy-info">
-                            <div class="week-badge">
-                                <i class="fa-solid fa-baby"></i>
-                                <span>Week 24</span>
-                            </div>
-                            <div class="due-date">Due March 15, 2024</div>
-                        </div>
-                    </div>
-                    
-                    <button class="sos-button" onclick="navTo('sos-emergency')">
-                        <div class="sos-pulse">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <span>SOS</span>
-                    </button>
-                </div>
-
-                <div class="inspiration-card">
-                    <div class="quote-content">
-                        <i class="fa-solid fa-quote-left quote-icon"></i>
-                        <p class="inspiration-text">"A mother's love is the fuel that enables a normal human being to do the impossible."</p>
-                        <div class="quote-author">- Marion C. Garretty</div>
-                    </div>
-                    <div class="inspiration-decoration">✨</div>
-                </div>
-            </section>
-
-            <section class="quick-actions-section">
-                <h2 class="section-title">Quick Actions</h2>
-                <div class="actions-grid">
-                    <button class="action-card" onclick="showVitalsPopup()">
-                        <div class="action-icon primary">
-                            <i class="fa-solid fa-heart-pulse"></i>
-                        </div>
-                        <div class="action-info">
-                            <h3>Update Vitals</h3>
-                            <p>Log weight, BP & labs</p>
-                        </div>
-                        <i class="fa-solid fa-chevron-right action-arrow"></i>
-                    </button>
-
-                    <button class="action-card" onclick="showDoctorsPopup()">
-                        <div class="action-icon secondary">
-                            <i class="fa-solid fa-user-doctor"></i>
-                        </div>
-                        <div class="action-info">
-                            <h3>Find Doctors</h3>
-                            <p>Nearby specialists</p>
-                        </div>
-                        <i class="fa-solid fa-chevron-right action-arrow"></i>
-                    </button>
-                </div>
-            </section>
-
-            <section class="features-section">
-                <div class="section-header">
-                    <h2 class="section-title">My Journey</h2>
-                    <p class="section-subtitle">Everything you need for your pregnancy</p>
-                </div>
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                slides[index].classList.add('active');
                 
-                <div class="features-grid">
-                    <a href="/fetal-monitoring" class="feature-card">
-                        <div class="feature-icon-container pink">
-                            <i class="fa-solid fa-heartbeat"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h3>Baby Monitor</h3>
-                            <p>Check baby's health</p>
-                        </div>
-                    </a>
-                    
-                    <a href="/nutrition_scanner" class="feature-card">
-                        <div class="feature-icon-container green">
-                            <i class="fa-solid fa-carrot"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h3>Nutrition</h3>
-                            <p>Food scanner</p>
-                        </div>
-                    </a>
-                    
-                    <a href="/child-development" class="feature-card">
-                        <div class="feature-icon-container blue">
-                            <i class="fa-solid fa-baby"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h3>Development</h3>
-                            <p>Track growth</p>
-                        </div>
-                    </a>
-                    
-                    <a href="/tele-midwife" class="feature-card">
-                        <div class="feature-icon-container purple">
-                            <i class="fa-solid fa-user-nurse"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h3>Ask Midwife</h3>
-                            <p>Chat with experts</p>
-                        </div>
-                    </a>
-
-                    <a href="/health-records" class="feature-card">
-                        <div class="feature-icon-container teal">
-                            <i class="fa-solid fa-file-medical"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h3>Health Records</h3>
-                            <p>Medical history</p>
-                        </div>
-                    </a>
-
-                    <a href="/family-planning" class="feature-card">
-                        <div class="feature-icon-container orange">
-                            <i class="fa-solid fa-hands-holding-child"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h3>Planning</h3>
-                            <p>Future care</p>
-                        </div>
-                    </a>
-                    <!-- In the features-grid section, add these two cards after the existing ones -->
-<a href="/vaccine-tracker" class="feature-card">
-    <div class="feature-icon-container" style="background: #FFD166;">
-        <i class="fa-solid fa-syringe"></i>
-    </div>
-    <div class="feature-content">
-        <h3>Vaccine Tracker</h3>
-        <p>Schedule & reminders</p>
-    </div>
-</a>
-
-<a href="/mom-articles" class="feature-card">
-    <div class="feature-icon-container" style="background: #06D6A0;">
-        <i class="fa-solid fa-book-open"></i>
-    </div>
-    <div class="feature-content">
-        <h3>Mom Articles</h3>
-        <p>Resources & guides</p>
-    </div>
-</a>
-                    <!-- New Postpartum Health Card -->
-                    <a href="/postpartum-health" class="feature-card">
-                        <div class="feature-icon-container indigo">
-                            <i class="fa-solid fa-person-breastfeeding"></i>
-                        </div>
-                        <div class="feature-content">
-                            <h3>Postpartum</h3>
-                            <p>Recovery & care</p>
-                        </div>
-                    </a>
-                </div>
-            </section>
-
-            <section class="memories-section">
-                <div class="section-header">
-                    <h2 class="section-title">Baby Memories</h2>
-                    <p class="section-subtitle">Capture your special moments</p>
-                </div>
-                
-                <div class="memories-scroller">
-                    <div class="memory-card" onclick="uploadMemory('ultrasound')">
-                        <div class="memory-placeholder">
-                            <i class="fa-solid fa-plus-circle"></i>
-                            <span>Add Ultrasound</span>
-                        </div>
-                        <div class="memory-caption">First Look</div>
-                    </div>
-
-                    <div class="memory-card" onclick="uploadMemory('bump')">
-                        <div class="memory-placeholder">
-                            <i class="fa-solid fa-plus-circle"></i>
-                            <span>Add Bump Photo</span>
-                        </div>
-                        <div class="memory-caption">Growing Journey</div>
-                    </div>
-
-                    <div class="memory-card" onclick="uploadMemory('shower')">
-                        <div class="memory-placeholder">
-                            <i class="fa-solid fa-plus-circle"></i>
-                            <span>Add Celebration</span>
-                        </div>
-                        <div class="memory-caption">Baby Shower</div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="bottom-spacing"></div>
-        </main>
-
-        <nav class="bottom-navigation">
-            <a href="/dashboard" class="nav-item active">
-                <i class="fa-solid fa-house"></i>
-                <span>Home</span>
-            </a>
-            <a href="/health-records" class="nav-item">
-                <i class="fa-solid fa-file-medical"></i>
-                <span>Records</span>
-            </a>
-            <a href="/tele-midwife" class="nav-item">
-                <i class="fa-solid fa-comment-medical"></i>
-                <span>Chat</span>
-            </a>
-            <a href="/child-development" class="nav-item">
-                <i class="fa-solid fa-baby"></i>
-                <span>Baby</span>
-            </a>
-            <a href="/profile" class="nav-item">
-                <i class="fa-solid fa-user"></i>
-                <span>Profile</span>
-            </a>
-        </nav>
-    </div>
-
-    <!-- Vitals Popup -->
-    <div id="vitalsPopup" class="popup-overlay">
-        <div class="popup-content">
-            <div class="popup-header">
-                <h3><i class="fa-solid fa-heart-pulse" style="color:var(--primary)"></i> Update Health Data</h3>
-                <button class="popup-close" onclick="closeVitalsPopup()">&times;</button>
-            </div>
-            <div class="popup-body">
-                
-                <div class="form-section-label">General Vitals</div>
-                <div class="form-grid">
-                    <div class="input-group">
-                        <label>Weight (kg)</label>
-                        <input type="number" id="weight" placeholder="e.g. 65.5" step="0.1">
-                    </div>
-                    <div class="input-group">
-                        <label>BP (mmHg)</label>
-                        <input type="text" id="bloodPressure" placeholder="120/80">
-                    </div>
-                </div>
-
-                <div class="form-section-label">Lab Parameters</div>
-                <div class="form-grid">
-                    <div class="input-group">
-                        <label><i class="fa-solid fa-droplet" style="color:#e53e3e"></i> Hemoglobin</label>
-                        <input type="number" id="hemoglobin" placeholder="g/dL (e.g. 11.5)" step="0.1">
-                    </div>
-                    <div class="input-group">
-                        <label><i class="fa-solid fa-cube" style="color:#DD6B20"></i> Glucose</label>
-                        <input type="number" id="glucose" placeholder="mg/dL (e.g. 95)">
-                    </div>
-                    <div class="input-group">
-                        <label><i class="fa-solid fa-bone" style="color:#718096"></i> Calcium</label>
-                        <input type="number" id="calcium" placeholder="mg/dL (e.g. 9.0)" step="0.1">
-                    </div>
-                    <div class="input-group">
-                        <label><i class="fa-solid fa-baby" style="color:var(--primary)"></i> Fetal Rate</label>
-                        <input type="number" id="fetalHeart" placeholder="bpm (e.g. 140)">
-                    </div>
-                </div>
-
-                <div class="input-group" style="margin-top:10px;">
-                    <label>Daily Symptoms / Notes</label>
-                    <textarea id="symptoms" placeholder="How are you feeling today?" rows="2"></textarea>
-                </div>
-
-                <button class="btn-save" onclick="saveVitals()">
-                    <i class="fa-solid fa-check-circle"></i>
-                    Save Records
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Doctors Popup -->
-    <div id="doctorsPopup" class="popup-overlay">
-        <div class="popup-content">
-            <div class="popup-header">
-                <h3>Nearby Doctors</h3>
-                <button class="popup-close" onclick="closeDoctorsPopup()">&times;</button>
-            </div>
-            <div class="popup-body">
-                <div class="doctors-list">
-                    <div class="doctor-card">
-                        <div class="doctor-avatar">
-                            <i class="fa-solid fa-user-md"></i>
-                        </div>
-                        <div class="doctor-info">
-                            <h4>Dr. A. Rahman</h4>
-                            <p>Gynecologist</p>
-                            <div class="doctor-distance">
-                                <i class="fa-solid fa-location-dot"></i>
-                                1.2 km away
-                            </div>
-                        </div>
-                        <button class="btn-call">
-                            <i class="fa-solid fa-phone"></i>
-                        </button>
-                    </div>
-                    
-                    <div class="doctor-card">
-                        <div class="doctor-avatar">
-                            <i class="fa-solid fa-user-md"></i>
-                        </div>
-                        <div class="doctor-info">
-                            <h4>Dr. S. Ahmed</h4>
-                            <p>Obstetrician</p>
-                            <div class="doctor-distance">
-                                <i class="fa-solid fa-location-dot"></i>
-                                2.1 km away
-                            </div>
-                        </div>
-                        <button class="btn-call">
-                            <i class="fa-solid fa-phone"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Navigation function
-        function navTo(endpoint) {
-            window.location.href = '/' + endpoint;
-        }
-
-        // Language toggle
-        function toggleLanguage() {
-            const btn = document.getElementById('lang-toggle');
-            const isEN = btn.innerHTML.includes('globe'); // Simplified check
-            // In a real app, this would toggle a state variable
-            alert("Language toggle would switch between English and Bengali");
-        }
-
-        // Vitals Popup functions
-        function showVitalsPopup() {
-            document.getElementById('vitalsPopup').style.display = 'flex';
-        }
-
-        function closeVitalsPopup() {
-            document.getElementById('vitalsPopup').style.display = 'none';
-        }
-
-        function saveVitals() {
-            // Collect Data
-            const weight = document.getElementById('weight').value;
-            const bp = document.getElementById('bloodPressure').value;
-            const hg = document.getElementById('hemoglobin').value;
-            const glucose = document.getElementById('glucose').value;
-            
-            // Simple Validation
-            if (!weight && !bp) {
-                alert('Please enter at least Weight or Blood Pressure.');
-                return;
+                // Add animation
+                slides[index].style.animation = 'fadeIn 1s ease';
             }
             
-            // Success State
-            alert(`Health Data Saved!\n\nWeight: ${weight}kg\nBP: ${bp}\nHb: ${hg}\nGlucose: ${glucose}`);
-            closeVitalsPopup();
-        }
-
-        // Doctors Popup functions
-        function showDoctorsPopup() {
-            document.getElementById('doctorsPopup').style.display = 'flex';
-        }
-
-        function closeDoctorsPopup() {
-            document.getElementById('doctorsPopup').style.display = 'none';
-        }
-
-        // Memory upload function
-        function uploadMemory(type) {
-            const types = {
-                'ultrasound': 'ultrasound image',
-                'bump': 'bump photo', 
-                'shower': 'baby shower memory'
-            };
-            alert(`Upload ${types[type]} feature coming soon!`);
-        }
-
-        // Close popups when clicking outside
-        document.addEventListener('click', function(event) {
-            const vitalsPopup = document.getElementById('vitalsPopup');
-            const doctorsPopup = document.getElementById('doctorsPopup');
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
             
-            if (event.target === vitalsPopup) closeVitalsPopup();
-            if (event.target === doctorsPopup) closeDoctorsPopup();
+            // Auto-advance every 5 seconds
+            const slideshowInterval = setInterval(nextSlide, 5000);
+            
+            // Pause on hover
+            const slideshowContainer = document.querySelector('.slideshow-container');
+            slideshowContainer.addEventListener('mouseenter', () => {
+                clearInterval(slideshowInterval);
+            });
+            
+            slideshowContainer.addEventListener('mouseleave', () => {
+                slideshowInterval = setInterval(nextSlide, 5000);
+            });
+        }
+        
+        // Add click effects to all interactive elements
+        const interactiveElements = document.querySelectorAll('.action-card, .journey-card, .memory-card, .sos-button');
+        interactiveElements.forEach(element => {
+            element.addEventListener('click', function() {
+                // Add click animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
         });
-
-        // Add click effects
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.feature-card, .action-card, .memory-card');
-            cards.forEach(card => {
-                card.addEventListener('click', function() {
-                    this.style.transform = 'scale(0.98)';
-                    setTimeout(() => {
-                        this.style.transform = 'scale(1)';
-                    }, 150);
+    });
+   
+    // Function to show appointments popup
+    function showAppointmentsPopup() {
+        document.getElementById('appointmentsModal').style.display = 'flex';
+    }
+    
+    // Function to show medication popup
+    function showMedicationPopup() {
+        document.getElementById('medicationModal').style.display = 'flex';
+    }
+    
+    // Tab switching for medication
+    document.addEventListener('DOMContentLoaded', function() {
+        // Medication tabs
+        const medTabs = document.querySelectorAll('.medication-tabs .tab-btn');
+        medTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                medTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const tabName = this.dataset.tab;
+                const medicationCards = document.querySelectorAll('.medication-card');
+                
+                medicationCards.forEach(card => {
+                    if (tabName === 'all') {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = card.classList.contains(tabName) ? 'flex' : 'none';
+                    }
                 });
             });
         });
-    </script>
-</body>
-</html>
+        
+        // Appointment filters
+        const appointmentFilters = document.querySelectorAll('.appointment-filters .filter-btn');
+        appointmentFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                appointmentFilters.forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filterType = this.dataset.filter;
+                const appointmentCards = document.querySelectorAll('.appointment-card');
+                
+                appointmentCards.forEach(card => {
+                    if (filterType === 'all') {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = card.classList.contains(filterType) ? 'flex' : 'none';
+                    }
+                });
+            });
+        });
+    });
+    
+    // Medication functions
+    function takeMedication(medId) {
+        showToast('Medication marked as taken!', 'success');
+        
+        // Update UI
+        const btn = event.target.closest('.btn-take');
+        if (btn) {
+            btn.innerHTML = '<i class="fas fa-check-double"></i> <span data-en="Taken" data-bn="নেওয়া হয়েছে">Taken</span>';
+            btn.className = 'btn-taken';
+            btn.disabled = true;
+            btn.onclick = null;
+            
+            // Update card status
+            const card = btn.closest('.medication-card');
+            card.setAttribute('data-status', 'taken');
+            
+            // Update summary
+            updateMedicationSummary();
+        }
+    }
+    
+    function snoozeMedication(medId) {
+        showToast('Reminder snoozed for 1 hour', 'info');
+        
+        // In a real app, you would update the backend
+        // For now, just show a notification
+        const card = event.target.closest('.medication-card');
+        const timeElement = card.querySelector('.medication-time span');
+        
+        const now = new Date();
+        const newTime = new Date(now.getTime() + 60 * 60 * 1000);
+        const timeString = newTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        timeElement.textContent = `Next: ${timeString}`;
+    }
+    
+    function updateMedicationSummary() {
+        const takenCount = document.querySelectorAll('.medication-card[data-status="taken"]').length;
+        const totalCount = document.querySelectorAll('.medication-card').length;
+        
+        const takenElement = document.querySelector('.summary-count:nth-child(2)');
+        if (takenElement) {
+            takenElement.textContent = `${takenCount}/${totalCount}`;
+        }
+    }
+    
+    function addMedication() {
+        // In a real app, this would open a form to add new medication
+        showToast('Add medication feature coming soon!', 'info');
+    }
+    
+    function setReminders() {
+        if (Notification.permission === 'granted') {
+            showToast('Reminders set successfully!', 'success');
+        } else if (Notification.permission !== 'denied') {
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    showToast('Reminders enabled!', 'success');
+                }
+            });
+        }
+    }
+    
+    function rescheduleVaccine() {
+        showToast('Reschedule vaccine feature coming soon!', 'info');
+    }
+    
+    // Appointment functions
+    function getDirections() {
+        // In a real app, this would open maps
+        showToast('Directions feature coming soon!', 'info');
+    }
+    
+    function viewReport() {
+        showToast('Viewing medical report...', 'info');
+        // In a real app, this would open a PDF or another page
+    }
+    
+    function bookAppointment() {
+        // In a real app, this would open a booking form
+        showToast('Booking appointment feature coming soon!', 'info');
+    }
+    
+    // Make sure all close buttons work
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add event listeners to close buttons
+        document.querySelectorAll('.modal-overlay .close-modal').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.modal-overlay').style.display = 'none';
+            });
+        });
+        
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+    });
+
+</script>
+<!-- Appointments Popup Modal -->
+<div class="modal-overlay" id="appointmentsModal">
+    <div class="modal-content" style="max-width: 600px;">
+        <button class="close-modal">&times;</button>
+        <h2><i class="fas fa-calendar-check" style="color: #9C27B0;"></i> 
+            <span data-en="Upcoming Appointments" data-bn="আসন্ন অ্যাপয়েন্টমেন্ট">Upcoming Appointments</span>
+        </h2>
+        
+        <div class="appointment-filters">
+            <button class="filter-btn active" data-filter="upcoming">
+                <span data-en="Upcoming" data-bn="আসন্ন">Upcoming</span>
+            </button>
+            <button class="filter-btn" data-filter="past">
+                <span data-en="Past" data-bn="গত">Past</span>
+            </button>
+            <button class="filter-btn" data-filter="all">
+                <span data-en="All" data-bn="সব">All</span>
+            </button>
+        </div>
+        
+        <div class="appointments-list">
+            <div class="appointment-card upcoming">
+                <div class="appointment-date">
+                    <div class="date-day">15</div>
+                    <div class="date-month" data-en="MAR" data-bn="মার্চ">MAR</div>
+                </div>
+                <div class="appointment-info">
+                    <h3 data-en="Routine Checkup" data-bn="নিয়মিত চেকআপ">Routine Checkup</h3>
+                    <p class="doctor-name">
+                        <i class="fas fa-user-md"></i>
+                        <span data-en="Dr. A. Rahman" data-bn="ডা. এ. রহমান">Dr. A. Rahman</span>
+                    </p>
+                    <p class="appointment-time">
+                        <i class="fas fa-clock"></i>
+                        <span>10:30 AM - 11:15 AM</span>
+                    </p>
+                    <p class="appointment-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-en="Dhaka Medical Hospital" data-bn="ঢাকা মেডিকেল হাসপাতাল">Dhaka Medical Hospital</span>
+                    </p>
+                </div>
+                <div class="appointment-actions">
+                    <button class="btn-call" onclick="callDoctor('01712345678')">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button class="btn-directions" onclick="getDirections()">
+                        <i class="fas fa-directions"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="appointment-card upcoming">
+                <div class="appointment-date">
+                    <div class="date-day">22</div>
+                    <div class="date-month" data-en="MAR" data-bn="মার্চ">MAR</div>
+                </div>
+                <div class="appointment-info">
+                    <h3 data-en="Ultrasound Scan" data-bn="আল্ট্রাসাউন্ড স্ক্যান">Ultrasound Scan</h3>
+                    <p class="doctor-name">
+                        <i class="fas fa-user-md"></i>
+                        <span data-en="Dr. S. Ahmed" data-bn="ডা. এস. আহমেদ">Dr. S. Ahmed</span>
+                    </p>
+                    <p class="appointment-time">
+                        <i class="fas fa-clock"></i>
+                        <span>2:00 PM - 2:45 PM</span>
+                    </p>
+                    <p class="appointment-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-en="Apollo Hospital" data-bn="অ্যাপোলো হাসপাতাল">Apollo Hospital</span>
+                    </p>
+                </div>
+                <div class="appointment-actions">
+                    <button class="btn-call" onclick="callDoctor('01787654321')">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button class="btn-directions" onclick="getDirections()">
+                        <i class="fas fa-directions"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="appointment-card past">
+                <div class="appointment-date">
+                    <div class="date-day">08</div>
+                    <div class="date-month" data-en="MAR" data-bn="মার্চ">MAR</div>
+                </div>
+                <div class="appointment-info">
+                    <h3 data-en="Blood Test" data-bn="রক্ত পরীক্ষা">Blood Test</h3>
+                    <p class="doctor-name">
+                        <i class="fas fa-user-md"></i>
+                        <span data-en="Dr. M. Khan" data-bn="ডা. এম. খান">Dr. M. Khan</span>
+                    </p>
+                    <p class="appointment-time">
+                        <i class="fas fa-clock"></i>
+                        <span data-en="Completed" data-bn="সম্পন্ন">Completed</span>
+                    </p>
+                    <p class="appointment-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-en="Lab Aid Hospital" data-bn="ল্যাব এইড হাসপাতাল">Lab Aid Hospital</span>
+                    </p>
+                </div>
+                <div class="appointment-actions">
+                    <button class="btn-view-report" onclick="viewReport()">
+                        <i class="fas fa-file-medical"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" onclick="bookAppointment()">
+            <i class="fas fa-plus-circle"></i>
+            <span data-en="Book New Appointment" data-bn="নতুন অ্যাপয়েন্টমেন্ট বুক করুন">Book New Appointment</span>
+        </button>
+    </div>
+</div>
+
+<!-- Medication Popup Modal -->
+<div class="modal-overlay" id="medicationModal">
+    <div class="modal-content" style="max-width: 700px;">
+        <button class="close-modal">&times;</button>
+        <h2><i class="fas fa-pills" style="color: #FF9800;"></i> 
+            <span data-en="Medication Tracker" data-bn="ওষুধ ট্র্যাকার">Medication Tracker</span>
+        </h2>
+        
+        <div class="medication-summary">
+            <div class="summary-card">
+                <div class="summary-icon" style="background: #E3F2FD;">
+                    <i class="fas fa-capsules" style="color: #2196F3;"></i>
+                </div>
+                <div class="summary-content">
+                    <h3 data-en="Active Medications" data-bn="সক্রিয় ওষুধ">Active Medications</h3>
+                    <p class="summary-count">4</p>
+                </div>
+            </div>
+            
+            <div class="summary-card">
+                <div class="summary-icon" style="background: #E8F5E9;">
+                    <i class="fas fa-bell" style="color: #4CAF50;"></i>
+                </div>
+                <div class="summary-content">
+                    <h3 data-en="Next Dose" data-bn="পরবর্তী ডোজ">Next Dose</h3>
+                    <p class="summary-time">In 2 hours</p>
+                </div>
+            </div>
+            
+            <div class="summary-card">
+                <div class="summary-icon" style="background: #FFF3E0;">
+                    <i class="fas fa-check-circle" style="color: #FF9800;"></i>
+                </div>
+                <div class="summary-content">
+                    <h3 data-en="Today's Taken" data-bn="আজকের নেওয়া">Today's Taken</h3>
+                    <p class="summary-count">2/4</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="medication-tabs">
+            <button class="tab-btn active" data-tab="today">
+                <span data-en="Today" data-bn="আজ">Today</span>
+            </button>
+            <button class="tab-btn" data-tab="upcoming">
+                <span data-en="Upcoming" data-bn="আসন্ন">Upcoming</span>
+            </button>
+            <button class="tab-btn" data-tab="all">
+                <span data-en="All Meds" data-bn="সব ওষুধ">All Meds</span>
+            </button>
+        </div>
+        
+        <div class="medication-list">
+            <div class="medication-card today" data-status="pending">
+                <div class="medication-icon" style="background: #FFEBEE;">
+                    <i class="fas fa-pill" style="color: #F44336;"></i>
+                </div>
+                <div class="medication-info">
+                    <h3>Iron Supplement</h3>
+                    <p class="medication-dose">
+                        <span data-en="1 tablet" data-bn="১টি ট্যাবলেট">1 tablet</span> | 
+                        <span data-en="Twice daily" data-bn="দৈনিক দুইবার">Twice daily</span>
+                    </p>
+                    <p class="medication-time">
+                        <i class="fas fa-clock"></i>
+                        <span>Next: 2:00 PM</span>
+                    </p>
+                </div>
+                <div class="medication-actions">
+                    <button class="btn-take" onclick="takeMedication('iron')">
+                        <i class="fas fa-check"></i>
+                        <span data-en="Take" data-bn="নিন">Take</span>
+                    </button>
+                    <button class="btn-snooze" onclick="snoozeMedication('iron')">
+                        <i class="fas fa-bell-slash"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="medication-card today" data-status="taken">
+                <div class="medication-icon" style="background: #E8F5E9;">
+                    <i class="fas fa-pill" style="color: #4CAF50;"></i>
+                </div>
+                <div class="medication-info">
+                    <h3>Calcium + D3</h3>
+                    <p class="medication-dose">
+                        <span data-en="1 capsule" data-bn="১টি ক্যাপসুল">1 capsule</span> | 
+                        <span data-en="Once daily" data-bn="দৈনিক একবার">Once daily</span>
+                    </p>
+                    <p class="medication-time">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Taken at 8:00 AM" data-bn="সকাল ৮টায় নেওয়া হয়েছে">Taken at 8:00 AM</span>
+                    </p>
+                </div>
+                <div class="medication-actions">
+                    <button class="btn-taken" disabled>
+                        <i class="fas fa-check-double"></i>
+                        <span data-en="Taken" data-bn="নেওয়া হয়েছে">Taken</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="medication-card today" data-status="pending">
+                <div class="medication-icon" style="background: #E3F2FD;">
+                    <i class="fas fa-pill" style="color: #2196F3;"></i>
+                </div>
+                <div class="medication-info">
+                    <h3>Folic Acid</h3>
+                    <p class="medication-dose">
+                        <span data-en="1 tablet" data-bন="১টি ট্যাবলেট">1 tablet</span> | 
+                        <span data-en="Once daily" data-bn="দৈনিক একবার">Once daily</span>
+                    </p>
+                    <p class="medication-time">
+                        <i class="fas fa-clock"></i>
+                        <span>Next: 8:00 PM</span>
+                    </p>
+                </div>
+                <div class="medication-actions">
+                    <button class="btn-take" onclick="takeMedication('folic')">
+                        <i class="fas fa-check"></i>
+                        <span data-en="Take" data-bn="নিন">Take</span>
+                    </button>
+                    <button class="btn-snooze" onclick="snoozeMedication('folic')">
+                        <i class="fas fa-bell-slash"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="medication-card upcoming" data-status="upcoming">
+                <div class="medication-icon" style="background: #FFF3E0;">
+                    <i class="fas fa-syringe" style="color: #FF9800;"></i>
+                </div>
+                <div class="medication-info">
+                    <h3 data-en="Tetanus Vaccine" data-bn="ধনুষ্টঙ্কার টিকা">Tetanus Vaccine</h3>
+                    <p class="medication-dose">
+                        <span data-en="1 injection" data-bn="১টি ইনজেকশন">1 injection</span> | 
+                        <span data-en="Single dose" data-bn="একক ডোজ">Single dose</span>
+                    </p>
+                    <p class="medication-time">
+                        <i class="fas fa-calendar"></i>
+                        <span data-en="Scheduled: March 18" data-bn="সিডিউল: ১৮ মার্চ">Scheduled: March 18</span>
+                    </p>
+                </div>
+                <div class="medication-actions">
+                    <button class="btn-schedule" onclick="rescheduleVaccine()">
+                        <i class="fas fa-calendar-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="medication-actions-footer">
+            <button class="btn btn-secondary" onclick="addMedication()">
+                <i class="fas fa-plus"></i>
+                <span data-en="Add Medication" data-bn="ওষুধ যোগ করুন">Add Medication</span>
+            </button>
+            <button class="btn btn-primary" onclick="setReminders()">
+                <i class="fas fa-bell"></i>
+                <span data-en="Set Reminders" data-bn="রিমাইন্ডার সেট করুন">Set Reminders</span>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Vitals Popup Modal -->
+<div class="modal-overlay" id="vitalsModal">
+    <div class="modal-content">
+        <button class="close-modal">&times;</button>
+        <h2><i class="fas fa-heartbeat" style="color: var(--primary-color);"></i> 
+            <span data-en="Update Health Data" data-bn="স্বাস্থ্য তথ্য আপডেট করুন">Update Health Data</span>
+        </h2>
+        
+        <form id="vitalsForm">
+            <div class="form-group">
+                <label data-en="Weight (kg)" data-bn="ওজন (কেজি)">Weight (kg)</label>
+                <input type="number" step="0.1" placeholder="65.5" required>
+            </div>
+            
+            <div class="form-group">
+                <label data-en="Blood Pressure" data-bn="রক্তচাপ">Blood Pressure</label>
+                <input type="text" placeholder="120/80" required>
+            </div>
+            
+            <div class="form-group">
+                <label data-en="Symptoms / Notes" data-bn="লক্ষণ / নোট">Symptoms / Notes</label>
+                <textarea placeholder="How are you feeling today?" rows="3"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i>
+                <span data-en="Save Records" data-bn="রেকর্ড সেভ করুন">Save Records</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Doctors Popup Modal -->
+<div class="modal-overlay" id="doctorsModal">
+    <div class="modal-content">
+        <button class="close-modal">&times;</button>
+        <h2><i class="fas fa-user-md" style="color: var(--secondary-color);"></i> 
+            <span data-en="Nearby Doctors" data-bn="কাছের ডাক্তার">Nearby Doctors</span>
+        </h2>
+        
+        <div class="doctors-list">
+            <div class="doctor-card">
+                <div class="doctor-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="doctor-info">
+                    <h3 data-en="Dr. A. Rahman" data-bn="ডা. এ. রহমান">Dr. A. Rahman</h3>
+                    <p data-en="Gynecologist" data-bn="স্ত্রীরোগ বিশেষজ্ঞ">Gynecologist</p>
+                    <div class="doctor-distance">
+                        <i class="fas fa-location-dot"></i>
+                        <span data-en="1.2 km away" data-bn="১.২ কিমি দূরে">1.2 km away</span>
+                    </div>
+                </div>
+                <button class="btn-call" onclick="callDoctor('01712345678')">
+                    <i class="fas fa-phone"></i>
+                </button>
+            </div>
+            
+            <div class="doctor-card">
+                <div class="doctor-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="doctor-info">
+                    <h3 data-en="Dr. S. Ahmed" data-bn="ডা. এস. আহমেদ">Dr. S. Ahmed</h3>
+                    <p data-en="Obstetrician" data-bn="প্রসূতি বিশেষজ্ঞ">Obstetrician</p>
+                    <div class="doctor-distance">
+                        <i class="fas fa-location-dot"></i>
+                        <span data-en="2.1 km away" data-bn="২.১ কিমি দূরে">2.1 km away</span>
+                    </div>
+                </div>
+                <button class="btn-call" onclick="callDoctor('01787654321')">
+                    <i class="fas fa-phone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Modal Styles */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--dark-color);
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: var(--primary-color);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.1);
+    }
+    
+    /* Doctors List */
+    .doctors-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .doctor-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem;
+        background: white;
+        border-radius: 15px;
+        border: 2px solid #f1f3f4;
+        transition: all 0.3s ease;
+    }
+    
+    .doctor-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-soft);
+        border-color: var(--primary-color);
+    }
+    
+    .doctor-avatar {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+    
+    .doctor-info {
+        flex: 1;
+    }
+    
+    .doctor-info h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+    }
+    
+    .doctor-info p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .doctor-distance {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+    }
+    
+    .btn-call {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #06D6A0, #4ECDC4);
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-call:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(6, 214, 160, 0.3);
+    }
+    
+    /* Animations */
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+  
+    /* Appointments Modal Styles */
+    .appointment-filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .filter-btn {
+        padding: 8px 16px;
+        border: 2px solid #e1e5e9;
+        background: white;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+    
+    .appointments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 20px;
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+    
+    .appointment-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: white;
+        border-radius: 15px;
+        border: 2px solid #f1f3f4;
+        transition: all 0.3s ease;
+    }
+    
+    .appointment-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-soft);
+    }
+    
+    .appointment-card.past {
+        opacity: 0.7;
+    }
+    
+    .appointment-date {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #9C27B0, #E040FB);
+        color: white;
+        border-radius: 10px;
+    }
+    
+    .date-day {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+    
+    .date-month {
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .appointment-info {
+        flex: 1;
+    }
+    
+    .appointment-info h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--dark-color);
+    }
+    
+    .appointment-info p {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 3px;
+    }
+    
+    .appointment-actions {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .btn-call, .btn-directions, .btn-view-report {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+    }
+    
+    .btn-call {
+        background: linear-gradient(135deg, #06D6A0, #4ECDC4);
+        color: white;
+    }
+    
+    .btn-directions {
+        background: linear-gradient(135deg, #4FC3F7, #29B6F6);
+        color: white;
+    }
+    
+    .btn-view-report {
+        background: linear-gradient(135deg, #FFB74D, #FF9800);
+        color: white;
+    }
+    
+    .btn-call:hover, .btn-directions:hover, .btn-view-report:hover {
+        transform: scale(1.1);
+    }
+    
+    /* Medication Modal Styles */
+    .medication-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .summary-card {
+        background: white;
+        border-radius: 15px;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border: 2px solid #f1f3f4;
+    }
+    
+    .summary-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .summary-content h3 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+    }
+    
+    .summary-count, .summary-time {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--dark-color);
+    }
+    
+    .medication-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .tab-btn {
+        padding: 8px 20px;
+        border: 2px solid #e1e5e9;
+        background: white;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .tab-btn.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+    
+    .medication-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 20px;
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+    
+    .medication-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: white;
+        border-radius: 15px;
+        border: 2px solid #f1f3f4;
+        transition: all 0.3s ease;
+    }
+    
+    .medication-card[data-status="taken"] {
+        opacity: 0.7;
+        border-color: #4CAF50;
+        background: #F1F8E9;
+    }
+    
+    .medication-card[data-status="pending"] {
+        border-color: #FF9800;
+        background: #FFF3E0;
+    }
+    
+    .medication-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+    }
+    
+    .medication-info {
+        flex: 1;
+    }
+    
+    .medication-info h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--dark-color);
+    }
+    
+    .medication-dose {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+    }
+    
+    .medication-time {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    
+    .medication-time i {
+        color: var(--primary-color);
+    }
+    
+    .medication-actions {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .btn-take, .btn-taken, .btn-snooze, .btn-schedule {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-take {
+        background: linear-gradient(135deg, #4CAF50, #8BC34A);
+        color: white;
+    }
+    
+    .btn-taken {
+        background: #E0E0E0;
+        color: #757575;
+        cursor: not-allowed;
+    }
+    
+    .btn-snooze {
+        background: #FFF3E0;
+        color: #FF9800;
+        width: 40px;
+        justify-content: center;
+    }
+    
+    .btn-schedule {
+        background: #E3F2FD;
+        color: #2196F3;
+        width: 40px;
+        justify-content: center;
+    }
+    
+    .btn-take:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+    }
+    
+    .medication-actions-footer {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    /* Hide tabs by default */
+    .medication-card.upcoming,
+    .appointment-card.past {
+        display: none;
+    }
+    
+    .tab-btn.active[data-tab="today"] ~ .medication-list .medication-card.today,
+    .tab-btn.active[data-tab="upcoming"] ~ .medication-list .medication-card.upcoming,
+    .tab-btn.active[data-tab="all"] ~ .medication-list .medication-card {
+        display: flex;
+    }
+    
+    .filter-btn.active[data-filter="upcoming"] ~ .appointments-list .appointment-card.upcoming,
+    .filter-btn.active[data-filter="past"] ~ .appointments-list .appointment-card.past,
+    .filter-btn.active[data-filter="all"] ~ .appointments-list .appointment-card {
+        display: flex;
+    }
+
+</style>
+
+<script>
+    // Form submission
+    document.getElementById('vitalsForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // In a real app, send data to server
+        // For now, just show success message
+        showToast('Health data saved successfully!', 'success');
+        document.getElementById('vitalsModal').style.display = 'none';
+    });
+    
+    function callDoctor(phoneNumber) {
+        if (confirm('Call ' + phoneNumber + '?')) {
+            window.location.href = 'tel:' + phoneNumber;
+        }
+    }
+</script>
+{% endblock %}
