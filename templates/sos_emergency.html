@@ -3,43 +3,6 @@
 {% block content %}
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<div class="dashboard-container">
-    <header class="app-header">
-        <div class="header-left">
-            <button class="btn-back" onclick="goBack()">
-                <i class="fa-solid fa-arrow-left"></i>
-            </button>
-            <div class="logo">
-                <div class="logo-text">m<span style="color:var(--primary)">❤️</span>m</div>
-            </div>
-        </div>
-        
-        <div class="header-right">
-            <button id="lang-toggle" class="btn-icon" onclick="toggleLanguage()" title="Toggle Language">
-                <i class="fa-solid fa-globe"></i>
-            </button>
-            <div class="profile-dropdown">
-                <div class="profile-avatar">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-                <div class="dropdown-menu">
-                    <a href="{{ url_for('profile') }}" class="dropdown-item">
-                        <i class="fa-solid fa-user-circle"></i>
-                        My Profile
-                    </a>
-                    <a href="{{ url_for('health_records') }}" class="dropdown-item">
-                        <i class="fa-solid fa-file-medical"></i>
-                        Health Records
-                    </a>
-                    <div class="dropdown-divider"></div>
-                    <a href="{{ url_for('logout') }}" class="dropdown-item text-danger">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        Logout
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
 
     <main class="app-main">
         <!-- Emergency Header -->
@@ -290,28 +253,7 @@
         <div class="bottom-spacing"></div>
     </main>
 
-    <nav class="bottom-navigation">
-        <a href="{{ url_for('dashboard') }}" class="nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="{{ url_for('health_records') }}" class="nav-item">
-            <i class="fa-solid fa-file-medical"></i>
-            <span>Records</span>
-        </a>
-        <a href="{{ url_for('nutrition_scanner') }}" class="nav-item">
-            <i class="fa-solid fa-camera"></i>
-            <span>Scan</span>
-        </a>
-        <a href="{{ url_for('child_development') }}" class="nav-item">
-            <i class="fa-solid fa-baby"></i>
-            <span>Baby</span>
-        </a>
-        <a href="{{ url_for('sos_emergency') }}" class="nav-item active">
-            <i class="fa-solid fa-bell"></i>
-            <span>Emergency</span>
-        </a>
-    </nav>
+   
 </div>
 
 <!-- Emergency Alert Modal -->
