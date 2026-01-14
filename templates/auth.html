@@ -1,24 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>m♡m - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<section id="auth-page">
-    <!-- Background with low opacity image -->
-    <div class="auth-background">
-        <div class="bg-overlay"></div>
-    </div>
+        :root {
+            --primary: #FF8FA3;
+            --primary-dark: #FF6B93;
+            --primary-light: #FFC2D1;
+            --secondary: #80CED7;
+            --secondary-dark: #5BB5C2;
+            --accent: #FFB347;
+            --success: #9ACD32;
+            --background: #FFF5F7;
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text: #2C3E50;
+            --text-light: #7F8C8D;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.15);
+            --radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFE5EC 0%, #E0F7FA 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 143, 163, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(128, 206, 215, 0.1) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            max-width: 1300px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Left Side */
+        .auth-left {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-left::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+
+        .logo-section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .logo-img {
+            height: 100px;
+            width: auto;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            letter-spacing: 2px;
+        }
+
+        .logo-text .heart {
+            color: #FFD700;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+        }
+
+        .logo-text p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .illustration-circle {
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 5rem;
+            color: white;
+            backdrop-filter: blur(20px);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .illustration-circle i {
+            animation: rotate 20s linear infinite reverse;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+
+        .language-toggle {
+            display: flex;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            width: fit-content;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lang-btn {
+            padding: 12px 28px;
+            border: none;
+            background: transparent;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Right Side */
+        .auth-right {
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tab-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            background: #F8F9FA;
+            padding: 8px;
+            border-radius: 16px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(255, 143, 163, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 143, 163, 0.1);
+            color: var(--primary);
+        }
+
+        /* Role Selection */
+        .role-selection {
+            margin-bottom: 35px;
+        }
+
+        .role-selection h3 {
+            color: var(--text);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .role-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 25px 20px;
+            border-radius: 16px;
+            transition: var(--transition);
+            border: 3px solid #E8E8E8;
+            background: #FAFAFA;
+        }
+
+        .role-option input {
+            display: none;
+        }
+
+        .role-option:has(input:checked) {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255, 143, 163, 0.1) 0%, rgba(255, 194, 209, 0.1) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 143, 163, 0.3);
+        }
+
+        .role-option:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-light);
+        }
+
+        .role-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .role-icon.mother {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .role-icon.chw {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            color: white;
+        }
+
+        .role-option:has(input:checked) .role-icon {
+            transform: scale(1.1);
+        }
+
+        .role-option span {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+
+        /* Input Groups */
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1.2rem;
+            z-index: 1;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 20px 22px 20px 60px;
+            border: 2px solid #E8E8E8;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            background: #FAFAFA;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.1);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-light);
+        }
+
+        /* Auth Button */
+        .btn-auth {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+            box-shadow: 0 6px 20px rgba(255, 143, 163, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 143, 163, 0.5);
+        }
+
+        .btn-auth:active {
+            transform: translateY(-1px);
+        }
+
+        /* Demo Credentials */
+        .demo-credentials {
+            background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 35px;
+            border: 2px dashed #CED4DA;
+        }
+
+        .demo-credentials h4 {
+            color: var(--text);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .demo-account {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px;
+            background: white;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .demo-account:hover {
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-color: var(--primary-light);
+        }
+
+        .demo-account i {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+        }
+
+        .demo-account.mother i {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .demo-account.chw i {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+        }
+
+        .demo-info {
+            flex: 1;
+        }
+
+        .demo-info strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .demo-info span {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-demo {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--accent) 0%, #FF9E2C 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(255, 179, 71, 0.3);
+        }
+
+        .btn-demo:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(255, 179, 71, 0.4);
+        }
+
+        /* Safety Message */
+        .safety-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+            color: var(--text);
+            font-size: 0.95rem;
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(154, 205, 50, 0.1) 0%, rgba(144, 238, 144, 0.1) 100%);
+            border-radius: 14px;
+            border: 2px solid rgba(154, 205, 50, 0.3);
+        }
+
+        .safety-message i {
+            color: var(--success);
+            font-size: 1.3rem;
+        }
+
+        .forgot-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .forgot-link:hover {
+            background: rgba(255, 143, 163, 0.1);
+            transform: translateX(5px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading State */
+        .btn-auth.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn-auth.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                padding: 40px 30px;
+            }
+
+            .logo-text h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .auth-right {
+                padding: 30px 20px;
+            }
+
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .role-options {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-btn span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
     <div class="auth-container">
-        <!-- Left side: Welcome & Logo -->
+        <!-- Left Side -->
         <div class="auth-left">
-            <div class="logo-container">
-                <img src="{{ url_for('static', filename='image/logo.png') }}" class="logo-img" alt="m❤️m Logo">
-                <div class="logo-text">
-                    <h1 class="logo-name">m<span class="heart">♡</span>m</h1>
-                    <p class="logo-subtitle" data-en="Caring for you and your little one" data-bn="আপনি এবং আপনার ছোট্টটির যত্নে">
-                        Caring for you and your little one
-                    </p>
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="/static/image/logo.png" class="logo-img" alt="m♡m Logo" onerror="this.style.display='none'">
+                    <div class="logo-text">
+                        <h1>m<span class="heart">♡</span>m</h1>
+                        <p data-en="Caring for you and your little one" data-bn="আপনি এবং আপনার ছোট্টটির যত্নে">
+                            Caring for you and your little one
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            <div class="welcome-illustration">
+            <div class="welcome-section">
                 <div class="illustration-circle">
                     <i class="fas fa-heartbeat"></i>
                 </div>
@@ -27,7 +649,6 @@
                 </h2>
             </div>
 
-            <!-- Language Toggle -->
             <div class="language-toggle">
                 <button class="lang-btn active" data-lang="en" onclick="switchLanguage('en')">
                     <span class="flag">🇺🇸</span> English
@@ -38,146 +659,144 @@
             </div>
         </div>
 
-        <!-- Right side: Auth Forms -->
+        <!-- Right Side -->
         <div class="auth-right">
-            <div class="auth-card">
-                <div class="tab-header">
-                    <button class="tab-btn active" onclick="switchAuthTab('login')">
-                        <i class="fas fa-sign-in-alt"></i>
-                        <span data-en="Login" data-bn="লগইন">Login</span>
-                    </button>
-                    <button class="tab-btn" onclick="switchAuthTab('signup')">
-                        <i class="fas fa-user-plus"></i>
-                        <span data-en="Signup" data-bn="নিবন্ধন">Signup</span>
-                    </button>
-                </div>
-
-                <!-- Login Form -->
-                <div id="login-form" class="auth-form">
-                    <div class="role-selection">
-                        <h3 data-en="Who are you?" data-bn="আপনি কে?">Who are you?</h3>
-                        <div class="role-options">
-                            <label class="role-option">
-                                <input type="radio" name="role" value="mother" checked>
-                                <div class="role-icon mother">
-                                    <i class="fas fa-person-dress"></i>
-                                </div>
-                                <span data-en="Mother" data-bn="মা">Mother</span>
-                            </label>
-                            <label class="role-option">
-                                <input type="radio" name="role" value="chw">
-                                <div class="role-icon chw">
-                                    <i class="fas fa-user-md"></i>
-                                </div>
-                                <span data-en="Health Worker" data-bn="স্বাস্থ্যকর্মী">Health Worker</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <div class="input-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <input type="text" id="username" placeholder="Phone Number" value="mother">
-                    </div>
-
-                    <div class="input-group">
-                        <div class="input-icon">
-                            <i class="fas fa-lock"></i>
-                        </div>
-                        <input type="password" id="password" placeholder="Password" value="mother123">
-                    </div>
-
-                    <button class="btn-auth" onclick="handleLogin()">
-                        <i class="fas fa-right-to-bracket"></i>
-                        <span data-en="Login" data-bn="লগইন করুন">Login</span>
-                    </button>
-
-                    <div class="auth-footer">
-                        <a href="#" class="forgot-link" onclick="showForgotPassword()">
-                            <i class="fas fa-key"></i>
-                            <span data-en="Forgot Password?" data-bn="পাসওয়ার্ড ভুলে গেছেন?">Forgot Password?</span>
-                        </a>
-                    </div>
-
-                    <!-- Demo Credentials -->
-                    <div class="demo-credentials">
-                        <h4 data-en="Try Demo Accounts" data-bn="ডেমো অ্যাকাউন্ট ব্যবহার করুন">Try Demo Accounts</h4>
-                        <div class="demo-account mother">
-                            <i class="fas fa-person-dress"></i>
-                            <div class="demo-info">
-                                <strong data-en="Mother" data-bn="মা">Mother</strong>
-                                <span>mother / mother123</span>
-                            </div>
-                            <button class="btn-demo" onclick="useDemo('mother')" data-en="Use" data-bn="ব্যবহার করুন">Use</button>
-                        </div>
-                        <div class="demo-account chw">
-                            <i class="fas fa-user-md"></i>
-                            <div class="demo-info">
-                                <strong data-en="Health Worker" data-bn="স্বাস্থ্যকর্মী">Health Worker</strong>
-                                <span>chw / chw123</span>
-                            </div>
-                            <button class="btn-demo" onclick="useDemo('chw')" data-en="Use" data-bn="ব্যবহার করুন">Use</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Signup Form -->
-                <div id="signup-form" class="auth-form hidden">
-                    <div class="role-selection">
-                        <h3 data-en="Register as" data-bn="নিবন্ধন করুন">Register as</h3>
-                        <div class="role-options">
-                            <label class="role-option">
-                                <input type="radio" name="role-s" value="mother" checked>
-                                <div class="role-icon mother">
-                                    <i class="fas fa-person-dress"></i>
-                                </div>
-                                <span data-en="Mother" data-bn="মা">Mother</span>
-                            </label>
-                            <label class="role-option">
-                                <input type="radio" name="role-s" value="chw">
-                                <div class="role-icon chw">
-                                    <i class="fas fa-user-md"></i>
-                                </div>
-                                <span data-en="Health Worker" data-bn="স্বাস্থ্যকর্মী">Health Worker</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <div class="input-icon">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <input type="text" placeholder="Full Name">
-                    </div>
-
-                    <div class="input-group">
-                        <div class="input-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <input type="text" placeholder="Phone Number">
-                    </div>
-
-                    <div class="input-group">
-                        <div class="input-icon">
-                            <i class="fas fa-lock"></i>
-                        </div>
-                        <input type="password" placeholder="Password">
-                    </div>
-
-                    <div class="input-group">
-                        <div class="input-icon">
-                            <i class="fas fa-lock"></i>
-                        </div>
-                        <input type="password" placeholder="Confirm Password">
-                    </div>
-
-                    <button class="btn-auth" onclick="handleSignup()">
-                        <i class="fas fa-user-plus"></i>
-                        <span data-en="Create Account" data-bn="অ্যাকাউন্ট তৈরি করুন">Create Account</span>
-                    </button>
-                </div>
+            <div class="tab-header">
+                <button class="tab-btn active" onclick="switchAuthTab('login')">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span data-en="Login" data-bn="লগইন">Login</span>
+                </button>
+                <button class="tab-btn" onclick="switchAuthTab('signup')">
+                    <i class="fas fa-user-plus"></i>
+                    <span data-en="Signup" data-bn="নিবন্ধন">Signup</span>
+                </button>
             </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="role-selection">
+                    <h3 data-en="Who are you?" data-bn="আপনি কে?">Who are you?</h3>
+                    <div class="role-options">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="mother" checked>
+                            <div class="role-icon mother">
+                                <i class="fas fa-person-dress"></i>
+                            </div>
+                            <span data-en="Mother" data-bn="মা">Mother</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="chw">
+                            <div class="role-icon chw">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <span data-en="Health Worker" data-bn="স্বাস্থ্যকর্মী">Health Worker</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <input type="text" name="username" id="username" placeholder="Phone Number" required>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" name="password" id="password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span data-en="Login" data-bn="লগইন করুন">Login</span>
+                </button>
+
+                <center>
+                    <a href="#" class="forgot-link" onclick="showForgotPassword(); return false;">
+                        <i class="fas fa-key"></i>
+                        <span data-en="Forgot Password?" data-bn="পাসওয়ার্ড ভুলে গেছেন?">Forgot Password?</span>
+                    </a>
+                </center>
+
+                <!-- Demo Credentials -->
+                <div class="demo-credentials">
+                    <h4 data-en="Try Demo Accounts" data-bn="ডেমো অ্যাকাউন্ট ব্যবহার করুন">Try Demo Accounts</h4>
+                    <div class="demo-account mother">
+                        <i class="fas fa-person-dress"></i>
+                        <div class="demo-info">
+                            <strong data-en="Mother" data-bn="মা">Mother</strong>
+                            <span>mother / mother123</span>
+                        </div>
+                        <button type="button" class="btn-demo" onclick="useDemo('mother')" data-en="Use" data-bn="ব্যবহার করুন">Use</button>
+                    </div>
+                    <div class="demo-account chw">
+                        <i class="fas fa-user-md"></i>
+                        <div class="demo-info">
+                            <strong data-en="Health Worker" data-bn="স্বাস্থ্যকর্মী">Health Worker</strong>
+                            <span>chw / chw123</span>
+                        </div>
+                        <button type="button" class="btn-demo" onclick="useDemo('chw')" data-en="Use" data-bn="ব্যবহার করুন">Use</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form hidden" onsubmit="handleSignup(event)">
+                <div class="role-selection">
+                    <h3 data-en="Register as" data-bn="নিবন্ধন করুন">Register as</h3>
+                    <div class="role-options">
+                        <label class="role-option">
+                            <input type="radio" name="role-s" value="mother" checked>
+                            <div class="role-icon mother">
+                                <i class="fas fa-person-dress"></i>
+                            </div>
+                            <span data-en="Mother" data-bn="মা">Mother</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role-s" value="chw">
+                            <div class="role-icon chw">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <span data-en="Health Worker" data-bn="স্বাস্থ্যকর্মী">Health Worker</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <input type="text" name="phone" placeholder="Phone Number" required>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus"></i>
+                    <span data-en="Create Account" data-bn="অ্যাকাউন্ট তৈরি করুন">Create Account</span>
+                </button>
+            </form>
 
             <!-- Safety Message -->
             <div class="safety-message">
@@ -186,716 +805,138 @@
             </div>
         </div>
     </div>
-</section>
 
-<style>
-    /* --- CSS Variables for Theming --- */
-    :root {
-        --primary: #FF8FA3; /* Soft Pink */
-        --primary-light: #FFC2D1;
-        --secondary: #80CED7; /* Mint Blue */
-        --accent: #FFB347; /* Warm Orange */
-        --success: #9ACD32; /* Soft Green */
-        --background: #F9F7F7;
-        --card-bg: rgba(255, 255, 255, 0.95);
-        --text: #5D5D5D;
-        --text-light: #888;
-        --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-        --radius: 20px;
-        --transition: all 0.3s ease;
-    }
-
-    /* --- Background Styling --- */
-    #auth-page {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .auth-background {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: url("{{ url_for('static', filename='image/auth-bg.jpg') }}");
-        background-size: cover;
-        background-position: center;
-        opacity: 0.15;
-        z-index: -2;
-    }
-
-    .bg-overlay {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, rgba(255, 143, 163, 0.1) 0%, rgba(128, 206, 215, 0.1) 100%);
-        z-index: -1;
-    }
-
-    /* --- Main Container --- */
-    .auth-container {
-        display: flex;
-        max-width: 1200px;
-        width: 100%;
-        background: var(--card-bg);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-        min-height: 700px;
-    }
-
-    /* --- Left Side --- */
-    .auth-left {
-        flex: 1;
-        padding: 50px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 100%);
-        position: relative;
-        color: white;
-    }
-
-    .logo-container {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        margin-bottom: 60px;
-    }
-
-    .logo-img {
-        height: 120px;
-        width: auto;
-        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-    }
-
-    .logo-text {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .logo-name {
-        font-size: 3.5rem;
-        font-weight: 800;
-        margin: 0;
-        color: white;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-    }
-
-    .logo-name .heart {
-        color: #FF3366;
-        animation: heartbeat 1.5s ease-in-out infinite;
-    }
-
-    .logo-subtitle {
-        font-size: 1.2rem;
-        font-weight: 400;
-        margin-top: 10px;
-        opacity: 0.9;
-    }
-
-    .welcome-illustration {
-        text-align: center;
-        margin: 40px 0;
-    }
-
-    .illustration-circle {
-        width: 150px;
-        height: 150px;
-        background: rgba(255, 255, 255, 0.2);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 30px;
-        font-size: 4rem;
-        color: white;
-        backdrop-filter: blur(10px);
-        border: 3px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .welcome-illustration h2 {
-        font-size: 2rem;
-        font-weight: 600;
-        margin: 0;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-    }
-
-    /* Language Toggle */
-    .language-toggle {
-        display: flex;
-        gap: 10px;
-        margin-top: 40px;
-        background: rgba(255, 255, 255, 0.2);
-        padding: 10px;
-        border-radius: 50px;
-        backdrop-filter: blur(10px);
-        width: fit-content;
-        align-self: center;
-    }
-
-    .lang-btn {
-        padding: 12px 25px;
-        border: none;
-        background: transparent;
-        border-radius: 25px;
-        color: white;
-        font-weight: 600;
-        cursor: pointer;
-        transition: var(--transition);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .lang-btn.active {
-        background: rgba(255, 255, 255, 0.3);
-        backdrop-filter: blur(20px);
-    }
-
-    .lang-btn:hover:not(.active) {
-        background: rgba(255, 255, 255, 0.1);
-    }
-
-    .flag {
-        font-size: 1.2rem;
-    }
-
-    /* --- Right Side --- */
-    .auth-right {
-        flex: 1.2;
-        padding: 50px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .auth-card {
-        background: white;
-        border-radius: var(--radius);
-        padding: 40px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    }
-
-    /* Tab Header */
-    .tab-header {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 40px;
-        border-bottom: 2px solid #f0f0f0;
-        padding-bottom: 10px;
-    }
-
-    .tab-btn {
-        flex: 1;
-        padding: 15px;
-        border: none;
-        background: none;
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: var(--text-light);
-        cursor: pointer;
-        transition: var(--transition);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .tab-btn.active {
-        color: var(--primary);
-        background: rgba(255, 143, 163, 0.1);
-        border-bottom: 3px solid var(--primary);
-    }
-
-    .tab-btn:hover:not(.active) {
-        background: #f9f9f9;
-    }
-
-    /* Role Selection */
-    .role-selection {
-        margin-bottom: 30px;
-    }
-
-    .role-selection h3 {
-        color: var(--text);
-        margin-bottom: 20px;
-        font-size: 1.2rem;
-        text-align: center;
-    }
-
-    .role-options {
-        display: flex;
-        gap: 15px;
-        justify-content: center;
-    }
-
-    .role-option {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-        padding: 15px 25px;
-        border-radius: 15px;
-        transition: var(--transition);
-        border: 2px solid transparent;
-        flex: 1;
-        max-width: 180px;
-    }
-
-    .role-option input {
-        display: none;
-    }
-
-    .role-option:has(input:checked) {
-        border-color: var(--primary);
-        background: rgba(255, 143, 163, 0.05);
-        transform: translateY(-5px);
-    }
-
-    .role-icon {
-        width: 70px;
-        height: 70px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        transition: var(--transition);
-    }
-
-    .role-icon.mother {
-        background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
-        color: white;
-    }
-
-    .role-icon.chw {
-        background: linear-gradient(135deg, var(--secondary) 0%, #5BB5C2 100%);
-        color: white;
-    }
-
-    .role-option span {
-        font-weight: 600;
-        color: var(--text);
-        font-size: 1rem;
-    }
-
-    /* Input Groups */
-    .input-group {
-        position: relative;
-        margin-bottom: 20px;
-    }
-
-    .input-icon {
-        position: absolute;
-        left: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--text-light);
-        font-size: 1.1rem;
-    }
-
-    .input-group input {
-        width: 100%;
-        padding: 18px 20px 18px 55px;
-        border: 2px solid #e0e0e0;
-        border-radius: 15px;
-        font-size: 1rem;
-        transition: var(--transition);
-        background: #fafafa;
-    }
-
-    .input-group input:focus {
-        outline: none;
-        border-color: var(--primary);
-        background: white;
-        box-shadow: 0 0 0 3px rgba(255, 143, 163, 0.1);
-    }
-
-    /* Auth Button */
-    .btn-auth {
-        width: 100%;
-        padding: 18px;
-        background: linear-gradient(135deg, var(--primary) 0%, #FF6B93 100%);
-        color: white;
-        border: none;
-        border-radius: 15px;
-        font-size: 1.1rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: var(--transition);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 10px;
-    }
-
-    .btn-auth:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(255, 143, 163, 0.3);
-    }
-
-    .btn-auth:active {
-        transform: translateY(0);
-    }
-
-    /* Auth Footer */
-    .auth-footer {
-        text-align: center;
-        margin: 20px 0 30px;
-    }
-
-    .forgot-link {
-        color: var(--primary);
-        text-decoration: none;
-        font-weight: 500;
-        transition: var(--transition);
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
-        border-radius: 10px;
-    }
-
-    .forgot-link:hover {
-        background: rgba(255, 143, 163, 0.1);
-    }
-
-    /* Demo Credentials */
-    .demo-credentials {
-        background: #f8f9fa;
-        border-radius: 15px;
-        padding: 25px;
-        margin-top: 30px;
-        border: 2px dashed #e0e0e0;
-    }
-
-    .demo-credentials h4 {
-        color: var(--text);
-        margin-bottom: 20px;
-        text-align: center;
-        font-size: 1.1rem;
-    }
-
-    .demo-account {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        padding: 15px;
-        background: white;
-        border-radius: 12px;
-        margin-bottom: 15px;
-        transition: var(--transition);
-    }
-
-    .demo-account:hover {
-        transform: translateX(5px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-
-    .demo-account i {
-        font-size: 1.5rem;
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        color: white;
-    }
-
-    .demo-account.mother i {
-        background: var(--primary);
-    }
-
-    .demo-account.chw i {
-        background: var(--secondary);
-    }
-
-    .demo-info {
-        flex: 1;
-    }
-
-    .demo-info strong {
-        display: block;
-        color: var(--text);
-        margin-bottom: 3px;
-    }
-
-    .demo-info span {
-        font-size: 0.9rem;
-        color: var(--text-light);
-    }
-
-    .btn-demo {
-        padding: 8px 20px;
-        background: var(--accent);
-        color: white;
-        border: none;
-        border-radius: 10px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: var(--transition);
-    }
-
-    .btn-demo:hover {
-        background: #FF9E2C;
-        transform: scale(1.05);
-    }
-
-    /* Safety Message */
-    .safety-message {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 30px;
-        color: var(--text-light);
-        font-size: 0.9rem;
-        padding: 15px;
-        background: rgba(144, 238, 144, 0.1);
-        border-radius: 12px;
-        border: 1px solid #90EE90;
-    }
-
-    .safety-message i {
-        color: var(--success);
-    }
-
-    /* Animations */
-    @keyframes heartbeat {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.1); }
-        100% { transform: scale(1); }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 992px) {
-        .auth-container {
-            flex-direction: column;
-            min-height: auto;
-        }
-
-        .auth-left, .auth-right {
-            padding: 30px;
-        }
-
-        .logo-name {
-            font-size: 2.8rem;
-        }
-
-        .logo-img {
-            height: 100px;
-        }
-    }
-
-    @media (max-width: 576px) {
-        .auth-container {
-            margin: 10px;
-        }
-
-        .auth-left, .auth-right {
-            padding: 20px;
-        }
-
-        .logo-container {
-            flex-direction: column;
-            text-align: center;
-            gap: 15px;
-        }
-
-        .logo-name {
-            font-size: 2.5rem;
-        }
-
-        .role-options {
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .role-option {
-            max-width: 100%;
-            width: 100%;
-        }
-
-        .tab-btn span {
-            display: none;
-        }
-
-        .tab-btn i {
-            font-size: 1.3rem;
-        }
-    }
-</style>
-
-<script>
-    // Make functions globally available
-    window.switchAuthTab = switchAuthTab;
-    window.handleLogin = handleLogin;
-    window.handleSignup = handleSignup;
-    window.useDemo = useDemo;
-    window.switchLanguage = switchLanguage;
-
-    let currentLanguage = 'en';
-
-    function switchAuthTab(tab) {
-        const loginForm = document.getElementById('login-form');
-        const signupForm = document.getElementById('signup-form');
-        const loginBtn = document.querySelector('.tab-btn:nth-child(1)');
-        const signupBtn = document.querySelector('.tab-btn:nth-child(2)');
-        
-        if (tab === 'login') {
-            loginForm.classList.remove('hidden');
-            signupForm.classList.add('hidden');
-            loginBtn.classList.add('active');
-            signupBtn.classList.remove('active');
-        } else {
-            loginForm.classList.add('hidden');
-            signupForm.classList.remove('hidden');
-            loginBtn.classList.remove('active');
-            signupBtn.classList.add('active');
-        }
-    }
-
-    function switchLanguage(lang) {
-        currentLanguage = lang;
-        
-        // Update language toggle buttons
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.remove('active');
-            if (btn.dataset.lang === lang) {
-                btn.classList.add('active');
-            }
-        });
-        
-        // Update all elements with data-en and data-bn attributes
-        document.querySelectorAll('[data-en]').forEach(element => {
-            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                element.placeholder = element.getAttribute(`data-${lang}`);
+    <script>
+        let currentLanguage = 'en';
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const loginBtn = document.querySelector('.tab-btn:nth-child(1)');
+            const signupBtn = document.querySelector('.tab-btn:nth-child(2)');
+            
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
             } else {
-                element.textContent = element.getAttribute(`data-${lang}`);
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                loginBtn.classList.remove('active');
+                signupBtn.classList.add('active');
             }
-        });
-    }
-
-    function useDemo(role) {
-        const username = document.getElementById('username');
-        const password = document.getElementById('password');
-        
-        if (role === 'mother') {
-            username.value = 'mother';
-            password.value = 'mother123';
-        } else {
-            username.value = 'chw';
-            password.value = 'chw123';
         }
-        
-        // Switch to mother role for mother demo, chw for chw demo
-        const roleInput = document.querySelector(`input[name="role"][value="${role}"]`);
-        if (roleInput) {
-            roleInput.checked = true;
-        }
-        
-        // Show success message in current language
-        const message = currentLanguage === 'en' 
-            ? `Demo ${role} account loaded! Click Login to continue.` 
-            : `ডেমো ${role === 'mother' ? 'মা' : 'স্বাস্থ্যকর্মী'} অ্যাকাউন্ট লোড করা হয়েছে! লগইন করতে ক্লিক করুন।`;
-        
-        alert(message);
-    }
 
-    function handleLogin() {
-        const username = document.getElementById('username').value;
-        const password = document.getElementById('password').value;
-        const role = document.querySelector('input[name="role"]:checked').value;
-        
-        // Simple validation
-        if (!username || !password) {
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                    element.placeholder = element.getAttribute(`data-${lang}`);
+                } else {
+                    element.textContent = element.getAttribute(`data-${lang}`);
+                }
+            });
+        }
+
+        function useDemo(role) {
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            
+            if (role === 'mother') {
+                username.value = 'mother';
+                password.value = 'mother123';
+            } else {
+                username.value = 'chw';
+                password.value = 'chw123';
+            }
+            
+            const roleInput = document.querySelector(`input[name="role"][value="${role}"]`);
+            if (roleInput) {
+                roleInput.checked = true;
+            }
+            
             const message = currentLanguage === 'en' 
-                ? 'Please enter both username and password' 
-                : 'দয়া করে ব্যবহারকারী নাম এবং পাসওয়ার্ড উভয়ই লিখুন';
+                ? `Demo ${role} account loaded! Click Login to continue.` 
+                : `ডেমো ${role === 'mother' ? 'মা' : 'স্বাস্থ্যকর্মী'} অ্যাকাউন্ট লোড করা হয়েছে! লগইন করতে ক্লিক করুন।`;
+            
             alert(message);
-            return;
         }
-        
-        // In a real application, this would be an API call
-        console.log('Login attempt:', { username, password, role });
-        
-        // For demo purposes, redirect based on role
-        if (role === 'mother') {
-            window.location.href = '/dashboard';
-        } else {
-            window.location.href = '/chw-dashboard';
-        }
-    }
 
-    function handleSignup() {
-        // Get form values
-        const role = document.querySelector('input[name="role-s"]:checked').value;
-        const inputs = document.querySelectorAll('#signup-form input[type="text"], #signup-form input[type="password"]');
-        
-        // Simple validation
-        for (let input of inputs) {
-            if (!input.value) {
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const btn = event.target.querySelector('.btn-auth');
+            btn.classList.add('loading');
+            
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch('/auth', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    if (data.role === 'mother') {
+                        window.location.href = '/dashboard';
+                    } else {
+                        window.location.href = '/chw-dashboard';
+                    }
+                } else {
+                    const message = currentLanguage === 'en' 
+                        ? 'Invalid credentials. Please try again.' 
+                        : 'ভুল তথ্য। অনুগ্রহ করে আবার চেষ্টা করুন।';
+                    alert(message);
+                    btn.classList.remove('loading');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
                 const message = currentLanguage === 'en' 
-                    ? 'Please fill in all fields' 
-                    : 'দয়া করে সমস্ত ফিল্ড পূরণ করুন';
+                    ? 'Login failed. Please try again.' 
+                    : 'লগইন ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
+                alert(message);
+                btn.classList.remove('loading');
+            }
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirm_password');
+            
+            if (password !== confirmPassword) {
+                const message = currentLanguage === 'en' 
+                    ? 'Passwords do not match' 
+                    : 'পাসওয়ার্ড মিলছে না';
                 alert(message);
                 return;
             }
-        }
-        
-        // Check if passwords match
-        if (inputs[2].value !== inputs[3].value) {
+            
             const message = currentLanguage === 'en' 
-                ? 'Passwords do not match' 
-                : 'পাসওয়ার্ড মিলছে না';
+                ? 'Signup functionality will be implemented with backend' 
+                : 'নিবন্ধন কার্যকারিতা ব্যাকএন্ড দিয়ে প্রয়োগ করা হবে';
             alert(message);
-            return;
         }
-        
-        // In a real application, this would be an API call
-        console.log('Signup attempt:', {
-            name: inputs[0].value,
-            username: inputs[1].value,
-            password: inputs[2].value,
-            role
-        });
-        
-        const message = currentLanguage === 'en' 
-            ? 'Signup functionality would be implemented here' 
-            : 'নিবন্ধন কার্যকারিতা এখানে প্রয়োগ করা হবে';
-        alert(message);
-    }
 
-    function showForgotPassword() {
-        const message = currentLanguage === 'en' 
-            ? 'Password reset feature would be implemented here. Please contact support.' 
-            : 'পাসওয়ার্ড রিসেট ফিচার এখানে প্রয়োগ করা হবে। দয়া করে সহায়তায় যোগাযোগ করুন।';
-        alert(message);
-    }
-
-    // Add enter key support
-    document.addEventListener('DOMContentLoaded', function() {
-        const inputs = document.querySelectorAll('input');
-        inputs.forEach(input => {
-            input.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    if (document.getElementById('login-form').classList.contains('hidden')) {
-                        handleSignup();
-                    } else {
-                        handleLogin();
-                    }
-                }
-            });
-        });
-    });
-</script>
+        function showForgotPassword() {
+            const message = currentLanguage === 'en' 
+                ? 'Password reset feature will be implemented. Please contact support.' 
+                : 'পাসওয়ার্ড রিসেট ফিচার প্রয়োগ করা হবে। দয়া করে সহায়তায় যোগাযোগ করুন।';
+            alert(message);
+        }
+    </script>
+</body>
+</html>
