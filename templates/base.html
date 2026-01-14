@@ -49,18 +49,18 @@
                 <li><a href="{{ url_for('fetal_monitoring') }}" class="nav-link"><i class="nav-icon fas fa-baby"></i> <span data-en="Fetal Monitor" data-bn="ভ্রূণ পর্যবেক্ষণ">Fetal Monitor</span></a></li>
                 <li><a href="{{ url_for('nutrition_scanner') }}" class="nav-link"><i class="nav-icon fas fa-apple-alt"></i> <span data-en="Nutrition" data-bn="পুষ্টি">Nutrition</span></a></li>
                 <li><a href="{{ url_for('tele_midwife') }}" class="nav-link"><i class="nav-icon fas fa-video"></i> <span data-en="Tele-Midwife" data-bn="টেলি-দাই">Tele-Midwife</span></a></li>
-                 </ul>
+            </ul>
             
             <!-- User Menu (Profile, Language, Logout) -->
             <div class="user-menu">
                 <!-- Profile Button -->
-                <div class="profile-dropdown" style="color: #FF6B95;">
-                    <button class="profile-btn">
+                <div class="profile-dropdown">
+                    <button class="profile-btn" id="profileDropdownBtn" aria-expanded="false">
                         <i class="fas fa-user-circle"></i>
                         <span class="profile-name" data-en="Profile" data-bn="প্রোফাইল">Profile</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
                     </button>
-                    <div class="dropdown-content">
+                    <div class="dropdown-content" id="profileDropdown">
                         <!-- Language Toggle INSIDE Dropdown -->
                         <div class="language-toggle-dropdown">
                             <div class="lang-label" data-en="Language" data-bn="ভাষা">Language</div>
@@ -76,10 +76,9 @@
                         
                         <a href="{{ url_for('profile') }}" class="dropdown-item">
                             <i class="fas fa-user-edit"></i>
-                            <span data-en="Edit Profile" data-bn="প্রোফাইল">Profile</span>
+                            <span data-en="Edit Profile" data-bn="প্রোফাইল সম্পাদনা">Edit Profile</span>
                         </a>
-                     
-                      
+                        
                         <div class="dropdown-divider"></div>
                         
                         <!-- Logout Button -->
@@ -142,27 +141,47 @@
             align-items: center;
             gap: 8px;
             padding: 8px 16px;
-            background: rgba(81, 40, 40, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 20px;
-            color: rgb(148, 122, 122);
+            color: rgb(202, 164, 164);
             cursor: pointer;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
+            font-size: 14px;
+            font-weight: 500;
         }
         
         .profile-btn:hover {
-            background: rgba(212, 14, 14, 0.2);
+            background: rgba(255, 255, 255, 0.25);
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profile-btn[aria-expanded="true"] {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .profile-btn[aria-expanded="true"] .dropdown-arrow {
+            transform: rotate(180deg);
         }
         
         .profile-btn i:first-child {
             font-size: 1.2rem;
+            color: #FF6B95;
         }
         
         .profile-name {
             font-weight: 500;
             font-size: 0.9rem;
+            color: rgb(255, 116, 116);
+        }
+        
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+            color: white;
         }
         
         .dropdown-content {
@@ -172,38 +191,39 @@
             right: 0;
             background: white;
             min-width: 250px;
-            min-height: auto;
             border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             z-index: 1000;
             overflow: hidden;
-            animation: dropdownSlide 0.3s ease;
+            animation: dropdownSlide 0.2s ease-out;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .dropdown-content.show {
+            display: block;
         }
         
         @keyframes dropdownSlide {
             from {
                 opacity: 0;
-                transform: translateY(-10px);
+                transform: translateY(-10px) scale(0.95);
             }
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
-        }
-        
-        .profile-dropdown:hover .dropdown-content {
-            display: block;
         }
         
         /* Language Toggle Inside Dropdown */
         .language-toggle-dropdown {
             padding: 15px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #f1f5f9;
+            background: #f8fafc;
         }
         
         .lang-label {
-            font-size: 0.8rem;
-            color: #666;
+            font-size: 0.75rem;
+            color: #64748b;
             margin-bottom: 8px;
             font-weight: 600;
             text-transform: uppercase;
@@ -218,26 +238,29 @@
         .lang-buttons .lang-btn {
             flex: 1;
             padding: 8px 12px;
-            border: 1px solid #ddd;
+            border: 1px solid #e2e8f0;
             background: white;
             border-radius: 8px;
             font-size: 0.85rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            color: #475569;
         }
         
         .lang-buttons .lang-btn.active {
             background: linear-gradient(135deg, #FF6B95, #6C63FF);
             color: white;
             border-color: transparent;
+            box-shadow: 0 2px 8px rgba(255, 107, 149, 0.3);
         }
         
         .lang-buttons .lang-btn:hover:not(.active) {
-            background: #f8f9fa;
+            background: #f8fafc;
+            border-color: #cbd5e1;
         }
         
         .flag {
@@ -250,21 +273,25 @@
             align-items: center;
             gap: 12px;
             padding: 12px 15px;
-            color: #333;
+            color: #334155;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             border-left: 3px solid transparent;
+            background: white;
+            font-size: 0.9rem;
         }
         
         .dropdown-item:hover {
-            background: #f8f9fa;
+            background: #bec7cf;
             border-left: 3px solid #FF6B95;
             padding-left: 18px;
+            color: #1e293b;
         }
         
         .dropdown-item i {
             width: 20px;
-            color: #666;
+            color: #64748b;
+            font-size: 0.9rem;
         }
         
         .dropdown-item:hover i {
@@ -273,21 +300,25 @@
         
         .dropdown-divider {
             height: 1px;
-            background: #eee;
-            margin: 8px 0;
+            background: #f1f5f9;
+            margin: 0;
         }
         
         .logout-btn {
-            color: #e53e3e;
+            color: #ef4444;
         }
         
         .logout-btn i {
-            color: #e53e3e;
+            color: #ef4444;
         }
         
         .logout-btn:hover {
-            background: #fff5f5;
-            color: #c53030;
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        .logout-btn:hover i {
+            color: #dc2626;
         }
         
         /* Voice Assistant Button (Fixed Position) */
@@ -341,6 +372,11 @@
             justify-content: flex-start;
         }
         
+        /* Close button for mobile dropdown */
+        .dropdown-close-btn {
+            display: none;
+        }
+        
         /* Responsive Design */
         @media (max-width: 768px) {
             .profile-name {
@@ -359,6 +395,28 @@
                 left: 20px;
                 max-width: 300px;
                 margin: 0 auto;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            }
+            
+            /* Add close button for mobile */
+            .dropdown-close-btn {
+                display: block;
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: none;
+                border: none;
+                color: #64748b;
+                font-size: 1.2rem;
+                cursor: pointer;
+                padding: 5px;
+                border-radius: 4px;
+                z-index: 1001;
+            }
+            
+            .dropdown-close-btn:hover {
+                background: #7ca5ce;
+                color: #334155;
             }
             
             .voice-btn {
@@ -374,6 +432,7 @@
             .dropdown-content {
                 min-width: 200px;
                 right: 10px;
+                left: 10px;
             }
             
             .lang-buttons .lang-btn span:not(.flag) {
@@ -387,11 +446,65 @@
         }
     </style>
     
-    <!-- JavaScript for Language Toggle -->
+    <!-- JavaScript for Language Toggle and Dropdown -->
     <script>
-        // Language Toggle Functionality
         document.addEventListener('DOMContentLoaded', function() {
-            // Get all language buttons
+            // Profile dropdown functionality
+            const profileBtn = document.getElementById('profileDropdownBtn');
+            const dropdown = document.getElementById('profileDropdown');
+            let isDropdownOpen = false;
+            
+            // Toggle dropdown function
+            function toggleDropdown() {
+                isDropdownOpen = !isDropdownOpen;
+                
+                if (isDropdownOpen) {
+                    dropdown.classList.add('show');
+                    profileBtn.setAttribute('aria-expanded', 'true');
+                    
+                    // Add click outside to close
+                    setTimeout(() => {
+                        document.addEventListener('click', closeOnClickOutside);
+                    }, 10);
+                    
+                    // Add escape key listener
+                    document.addEventListener('keydown', handleEscapeKey);
+                } else {
+                    dropdown.classList.remove('show');
+                    profileBtn.setAttribute('aria-expanded', 'false');
+                    
+                    // Remove event listeners
+                    document.removeEventListener('click', closeOnClickOutside);
+                    document.removeEventListener('keydown', handleEscapeKey);
+                }
+            }
+            
+            // Close dropdown when clicking outside
+            function closeOnClickOutside(event) {
+                if (!profileBtn.contains(event.target) && !dropdown.contains(event.target)) {
+                    toggleDropdown();
+                }
+            }
+            
+            // Handle escape key
+            function handleEscapeKey(event) {
+                if (event.key === 'Escape' && isDropdownOpen) {
+                    toggleDropdown();
+                }
+            }
+            
+            // Toggle dropdown on button click
+            profileBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleDropdown();
+            });
+            
+            // Prevent dropdown from closing when clicking inside
+            dropdown.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            // Language toggle functionality
             const langButtons = document.querySelectorAll('.lang-btn');
             let currentLang = 'en';
             
@@ -404,7 +517,8 @@
             
             // Add click event to all language buttons
             langButtons.forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
                     const lang = this.getAttribute('data-lang');
                     if (lang !== currentLang) {
                         currentLang = lang;
@@ -412,6 +526,11 @@
                         
                         // Save preference
                         localStorage.setItem('mom-care-lang', lang);
+                        
+                        // Close dropdown on mobile after language change
+                        if (window.innerWidth <= 768) {
+                            toggleDropdown();
+                        }
                     }
                 });
             });
@@ -432,7 +551,6 @@
                         if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                             element.placeholder = element.getAttribute('data-' + lang);
                         } else {
-                            // Force LTR direction for all text elements
                             element.style.textAlign = 'left';
                             element.style.direction = 'ltr';
                             element.textContent = element.getAttribute('data-' + lang);
@@ -440,7 +558,7 @@
                     }
                 });
                 
-                // IMPORTANT: Keep direction as LTR for both languages
+                // Keep direction as LTR for both languages
                 document.documentElement.dir = 'ltr';
                 document.documentElement.lang = lang;
                 
@@ -470,77 +588,71 @@
                     font-weight: 500;
                     text-align: left;
                     direction: ltr;
+                    font-size: 14px;
                 `;
                 feedback.textContent = message;
                 document.body.appendChild(feedback);
                 
                 // Remove after animation
                 setTimeout(() => {
-                    feedback.remove();
+                    if (feedback.parentElement) {
+                        feedback.remove();
+                    }
                 }, 2000);
-                
-                // Add keyframes for animation
-                const style = document.createElement('style');
-                style.textContent = `
-                    @keyframes slideIn {
-                        from { transform: translateX(100%); opacity: 0; }
-                        to { transform: translateX(0); opacity: 1; }
-                    }
-                    @keyframes fadeOut {
-                        from { opacity: 1; }
-                        to { opacity: 0; }
-                    }
-                `;
-                document.head.appendChild(style);
-                setTimeout(() => style.remove(), 2000);
             }
-            
-            // Dropdown functionality
-            const profileBtn = document.querySelector('.profile-btn');
-            const dropdown = document.querySelector('.dropdown-content');
-            
-            // Toggle dropdown on button click (for mobile)
-            profileBtn.addEventListener('click', function(e) {
-                if (window.innerWidth <= 768) {
-                    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-                    e.stopPropagation();
-                }
-            });
-            
-            // Close dropdown when clicking outside
-            document.addEventListener('click', function(e) {
-                if (!profileBtn.contains(e.target) && !dropdown.contains(e.target)) {
-                    dropdown.style.display = 'none';
-                }
-            });
             
             // Voice Assistant Button
             const voiceBtn = document.querySelector('.voice-btn');
-            voiceBtn.addEventListener('click', function() {
-                const lang = currentLang;
-                const message = lang === 'en' 
-                    ? "Voice assistance activated. How can I help you?" 
-                    : "ভয়েস সহায়তা সক্রিয় হয়েছে। আমি আপনাকে কীভাবে সাহায্য করতে পারি?";
-                
-                // Show voice prompt
-                alert(message);
-                
-                // In a real app, this would activate voice recognition
-                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                    const recognition = new SpeechRecognition();
+            if (voiceBtn) {
+                voiceBtn.addEventListener('click', function() {
+                    const lang = currentLang;
+                    const message = lang === 'en' 
+                        ? "Voice assistance activated. How can I help you?" 
+                        : "ভয়েস সহায়তা সক্রিয় হয়েছে। আমি আপনাকে কীভাবে সাহায্য করতে পারি?";
                     
-                    recognition.lang = lang === 'en' ? 'en-US' : 'bn-BD';
-                    recognition.start();
+                    // Show voice prompt
+                    alert(message);
                     
-                    recognition.onresult = function(event) {
-                        const transcript = event.results[0][0].transcript;
-                        alert(lang === 'en' 
-                            ? `You said: ${transcript}` 
-                            : `আপনি বলেছেন: ${transcript}`);
-                    };
+                    // In a real app, this would activate voice recognition
+                    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                        const recognition = new SpeechRecognition();
+                        
+                        recognition.lang = lang === 'en' ? 'en-US' : 'bn-BD';
+                        recognition.start();
+                        
+                        recognition.onresult = function(event) {
+                            const transcript = event.results[0][0].transcript;
+                            alert(lang === 'en' 
+                                ? `You said: ${transcript}` 
+                                : `আপনি বলেছেন: ${transcript}`);
+                        };
+                        
+                        recognition.onerror = function(event) {
+                            console.error('Speech recognition error:', event.error);
+                        };
+                    }
+                });
+            }
+            
+            // Close dropdown when window is resized
+            window.addEventListener('resize', function() {
+                if (isDropdownOpen && window.innerWidth <= 768) {
+                    // Keep it open on mobile, but ensure proper positioning
+                    dropdown.style.position = 'fixed';
+                    dropdown.style.bottom = '80px';
+                } else if (isDropdownOpen && window.innerWidth > 768) {
+                    // Reset to absolute positioning on desktop
+                    dropdown.style.position = 'absolute';
+                    dropdown.style.bottom = '';
                 }
             });
+            
+            // Initialize dropdown positioning
+            if (window.innerWidth <= 768) {
+                dropdown.style.position = 'fixed';
+                dropdown.style.bottom = '80px';
+            }
         });
     </script>
     

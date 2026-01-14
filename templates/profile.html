@@ -1,1023 +1,1448 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | m❤️m</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* ===== CORE VARIABLES ===== */
-        :root {
-            --primary: #FF6B95;
-            --primary-dark: #E55A81;
-            --primary-light: #FFE4EC;
-            --secondary: #6C63FF;
-            --accent-blue: #4FC3F7;
-            --accent-green: #4CAF50;
-            --accent-purple: #9C27B0;
-            --bg-primary: #F8FAFC;
-            --bg-card: #FFFFFF;
-            --text-primary: #2D3748;
-            --text-secondary: #718096;
-            --border-light: #E2E8F0;
-            --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
-        }
+<!-- profile.html -->
+{% extends "base.html" %}
 
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-        }
-        
-        body { 
-            background-color: var(--bg-primary); 
-            font-family: 'Quicksand', sans-serif; 
-            color: var(--text-primary); 
-            font-size: 16px; 
-            line-height: 1.5;
-        }
-        
-        .dashboard-container { 
-            max-width: 100%; 
-            min-height: 100vh; 
-            padding-bottom: 80px; 
-        }
+{% block title %}My Profile | MOM Care{% endblock %}
 
-        /* ===== HEADER ===== */
-        .app-header {
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 15px 20px; 
-            background: var(--bg-card); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
-        }
-        
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo-img {
-            height: 50px;
-            width: auto;
-            border-radius: 10px;
-            display: block;
-        }
-        
-        .logo-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .btn-icon, .profile-avatar { 
-            width: 40px; 
-            height: 40px; 
-            border-radius: 12px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            cursor: pointer; 
-            font-size: 1.1rem;
-        }
-        
-        .btn-icon { 
-            background: white; 
-            border: 1px solid var(--border-light); 
-            color: var(--text-secondary); 
-        }
-        
-        .profile-avatar { 
-            background: linear-gradient(135deg, var(--accent-blue), var(--secondary)); 
-            color: white; 
-        }
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    /* ===== CORE VARIABLES ===== */
+    :root {
+        --primary: #FF6B95;
+        --primary-dark: #E55A81;
+        --primary-light: #FFE4EC;
+        --primary-transparent: rgba(255, 107, 149, 0.1);
+        --secondary: #6C63FF;
+        --accent-blue: #4FC3F7;
+        --accent-green: #4CAF50;
+        --accent-purple: #9C27B0;
+        --accent-amber: #FFB74D;
+        --bg-primary: #F8FAFC;
+        --bg-card: #FFFFFF;
+        --text-primary: #2D3748;
+        --text-secondary: #718096;
+        --border-light: #E2E8F0;
+        --shadow-soft: 0 2px 20px rgba(0, 0, 0, 0.08);
+        --shadow-medium: 0 4px 25px rgba(0, 0, 0, 0.1);
+    }
 
-        /* Dropdown */
-        .profile-dropdown { 
-            position: relative; 
-        }
-        
-        .dropdown-menu { 
-            display: none; 
-            position: absolute; 
-            top: 45px; 
-            right: 0; 
-            background: white; 
-            width: 180px; 
-            border-radius: 12px; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
-            padding: 8px; 
-            border: 1px solid #eee; 
-            z-index: 101;
-        }
-        
-        .profile-dropdown:hover .dropdown-menu { 
-            display: block; 
-        }
-        
-        .dropdown-item { 
-            display: flex; 
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px; 
-            color: var(--text-primary); 
-            text-decoration: none; 
-            border-radius: 8px; 
-            font-size: 0.9rem; 
-        }
-        
-        .dropdown-item:hover { 
-            background: var(--bg-primary); 
-        }
-        
-        .dropdown-divider { 
-            border-top: 1px solid #eee; 
-            margin: 6px 0; 
-        }
-        
-        .text-danger { 
-            color: #e53e3e !important; 
-        }
+    /* ===== PROFILE LAYOUT ===== */
+    .profile-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
 
-        /* ===== MAIN CONTENT ===== */
-        .app-main { 
-            padding: 20px; 
-        }
+    /* ===== PROFILE HEADER ===== */
+    .profile-header-card {
+        background: linear-gradient(135deg, rgba(255, 107, 149, 0.15), rgba(108, 99, 255, 0.15));
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
 
-        /* Profile Header */
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 25px;
+    .profile-header-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        border-radius: 20px 20px 0 0;
+    }
+
+    .profile-main-info {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 20px;
+    }
+
+    .profile-avatar-large {
+        width: 100px;
+        height: 100px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-medium);
+        border: 3px solid white;
+    }
+
+    .profile-info {
+        flex: 1;
+    }
+
+    .profile-name {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: var(--text-primary);
+    }
+
+    .profile-tagline {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+
+    .profile-details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .profile-detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 15px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+
+    .profile-detail:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .profile-detail i {
+        color: var(--primary);
+        font-size: 1.1rem;
+        width: 24px;
+        text-align: center;
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-profile-action {
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        font-size: 0.95rem;
+    }
+
+    .btn-edit {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 107, 149, 0.3);
+    }
+
+    .btn-share {
+        background: white;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+    }
+
+    .btn-share:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+    }
+
+    /* ===== STATS CARDS ===== */
+    .stats-section {
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title i {
+        color: var(--primary);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: var(--shadow-soft);
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-medium);
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        opacity: 0.3;
+    }
+
+    .stat-card.health::before { background: var(--primary); border-left-color: var(--primary); }
+    .stat-card.baby::before { background: var(--accent-blue); border-left-color: var(--accent-blue); }
+    .stat-card.nutrition::before { background: var(--accent-green); border-left-color: var(--accent-green); }
+    .stat-card.activity::before { background: var(--accent-purple); border-left-color: var(--accent-purple); }
+
+    .stat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .stat-icon.health { background: linear-gradient(135deg, var(--primary), #FF9A9E); }
+    .stat-icon.baby { background: linear-gradient(135deg, var(--accent-blue), #89C2D9); }
+    .stat-icon.nutrition { background: linear-gradient(135deg, var(--accent-green), #A8E6CF); }
+    .stat-icon.activity { background: linear-gradient(135deg, var(--accent-purple), #CDB4DB); }
+
+    .stat-trend {
+        font-size: 0.85rem;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .trend-positive { background: rgba(76, 175, 80, 0.1); color: var(--accent-green); }
+    .trend-neutral { background: rgba(255, 183, 77, 0.1); color: var(--accent-amber); }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin: 5px 0;
+        color: var(--text-primary);
+    }
+
+    .stat-label {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+    }
+
+    .stat-progress {
+        margin-top: 15px;
+    }
+
+    .progress-bar {
+        height: 6px;
+        background: var(--border-light);
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 1s ease;
+    }
+
+    .progress-fill.health { background: var(--primary); }
+    .progress-fill.baby { background: var(--accent-blue); }
+    .progress-fill.nutrition { background: var(--accent-green); }
+    .progress-fill.activity { background: var(--accent-purple); }
+
+    .progress-text {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-top: 5px;
+    }
+
+    /* ===== PREGNANCY PROGRESS ===== */
+    .progress-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .progress-percentage {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .progress-visual {
+        position: relative;
+        margin: 30px 0;
+    }
+
+    .progress-circle {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .circle-bg {
+        fill: none;
+        stroke: var(--border-light);
+        stroke-width: 10;
+    }
+
+    .circle-progress {
+        fill: none;
+        stroke: var(--primary);
+        stroke-width: 10;
+        stroke-linecap: round;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dasharray 1s ease;
+    }
+
+    .circle-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .circle-percentage {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .circle-label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+    .trimester-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .trimester {
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s ease;
+        background: var(--bg-primary);
+        border: 2px solid transparent;
+    }
+
+    .trimester:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .trimester.active {
+        background: var(--primary-light);
+        border-color: var(--primary);
+    }
+
+    .trimester.completed {
+        background: rgba(76, 175, 80, 0.1);
+        border-color: var(--accent-green);
+    }
+
+    .trimester-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .trimester-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .trimester-dates {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+
+    /* ===== DAILY CHECK-IN ===== */
+    .checkin-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .checkin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .checkin-date {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+    .mood-section {
+        margin-bottom: 25px;
+    }
+
+    .mood-question {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        color: var(--text-primary);
+    }
+
+    .mood-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+    }
+
+    .mood-card {
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: var(--bg-primary);
+        border: 2px solid transparent;
+    }
+
+    .mood-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .mood-card.selected {
+        background: white;
+        border-color: var(--primary);
+        box-shadow: 0 4px 15px rgba(255, 107, 149, 0.2);
+    }
+
+    .mood-emoji {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .mood-label {
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .mood-description {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-top: 5px;
+    }
+
+    .journal-section textarea {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        font-family: 'Quicksand', sans-serif;
+        font-size: 1rem;
+        margin-bottom: 20px;
+        resize: none;
+        min-height: 100px;
+        transition: all 0.3s ease;
+    }
+
+    .journal-section textarea:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 107, 149, 0.1);
+    }
+
+    .btn-checkin {
+        width: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-checkin:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 107, 149, 0.3);
+    }
+
+    /* ===== AI ASSISTANT ===== */
+    .assistant-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .assistant-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .assistant-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, var(--accent-purple), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+    }
+
+    .assistant-info h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .assistant-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: var(--accent-green);
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-green);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+
+    .assistant-quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .quick-action {
+        padding: 15px;
+        border-radius: 12px;
+        background: var(--bg-primary);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quick-action:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+    }
+
+    .quick-action i {
+        font-size: 1.5rem;
+        color: var(--primary);
+    }
+
+    .quick-action span {
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .chat-container {
+        border: 1px solid var(--border-light);
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .chat-messages {
+        height: 300px;
+        overflow-y: auto;
+        padding: 20px;
+        background: #f9f9f9;
+    }
+
+    .message {
+        margin-bottom: 15px;
+        display: flex;
+        animation: messageSlide 0.3s ease;
+    }
+
+    @keyframes messageSlide {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message.bot {
+        justify-content: flex-start;
+    }
+
+    .message.user {
+        justify-content: flex-end;
+    }
+
+    .message-content {
+        max-width: 80%;
+        padding: 12px 18px;
+        border-radius: 18px;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .message.bot .message-content {
+        background: white;
+        border: 1px solid var(--border-light);
+        border-bottom-left-radius: 5px;
+    }
+
+    .message.user .message-content {
+        background: var(--primary);
+        color: white;
+        border-bottom-right-radius: 5px;
+    }
+
+    .chat-input-container {
+        display: flex;
+        gap: 10px;
+        padding: 15px;
+        background: white;
+        border-top: 1px solid var(--border-light);
+    }
+
+    .chat-input {
+        flex: 1;
+        padding: 12px 15px;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        font-family: 'Quicksand', sans-serif;
+        font-size: 1rem;
+    }
+
+    .chat-input:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(255, 107, 149, 0.1);
+    }
+
+    .btn-send {
+        background: var(--primary);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-send:hover {
+        background: var(--primary-dark);
+        transform: scale(1.05);
+    }
+
+    .doctor-connect {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .btn-doctor {
+        background: linear-gradient(135deg, var(--accent-green), #43A047);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-doctor:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+        .profile-container {
+            padding: 15px;
+        }
+        
+        .profile-main-info {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .profile-details-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .mood-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .trimester-info {
+            grid-template-columns: 1fr;
+        }
+        
+        .progress-circle {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .circle-percentage {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .profile-header-card {
+            padding: 20px;
         }
         
         .profile-avatar-large {
             width: 80px;
             height: 80px;
-            border-radius: 20px;
-            background: linear-gradient(135deg, var(--accent-blue), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
             font-size: 2rem;
-            flex-shrink: 0;
-        }
-        
-        .profile-info {
-            flex: 1;
         }
         
         .profile-name {
             font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 5px;
         }
         
-        .profile-details {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 8px;
-        }
-        
-        .profile-detail {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-        
-        .edit-profile-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .edit-profile-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        /* Quick Check-in */
-        .checkin-section {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-        }
-        
-        .section-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--text-primary);
-        }
-        
-        .checkin-question {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            color: var(--text-primary);
-        }
-        
-        .mood-selector {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-        
-        .mood-option {
-            display: flex;
+        .profile-actions {
             flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            padding: 10px;
-            border-radius: 12px;
-            transition: all 0.3s ease;
         }
         
-        .mood-option:hover {
-            background: var(--bg-primary);
-        }
-        
-        .mood-option.selected {
-            background: var(--primary-light);
-        }
-        
-        .mood-icon {
-            font-size: 2rem;
-        }
-        
-        .mood-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-        
-        .moment-input {
+        .btn-profile-action {
             width: 100%;
-            padding: 15px;
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.95rem;
-            margin-bottom: 15px;
-            resize: none;
-            min-height: 80px;
-        }
-        
-        .moment-input:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(255, 107, 149, 0.2);
-        }
-        
-        .btn-checkin {
-            width: 100%;
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-checkin:hover {
-            background: var(--primary-dark);
-        }
-
-        /* Pregnancy Progress */
-        .progress-section {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-        }
-        
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        
-        .progress-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-        
-        .progress-bar-container {
-            background: #E2E8F0;
-            border-radius: 10px;
-            height: 12px;
-            overflow: hidden;
-            margin: 15px 0;
-        }
-        
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 10px;
-            width: 65%;
-            transition: width 0.5s ease;
-        }
-        
-        .trimester-info {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        .trimester {
-            text-align: center;
-            padding: 10px;
-            border-radius: 10px;
-            background: var(--bg-primary);
-            transition: all 0.3s ease;
-        }
-        
-        .trimester.active {
-            background: var(--primary-light);
-            color: var(--primary);
-            font-weight: 600;
-        }
-        
-        .trimester.completed {
-            background: var(--accent-green);
-            color: white;
-        }
-        
-        .trimester-icon {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-        }
-
-        /* Health Stats */
-        .stats-section {
-            margin-bottom: 25px;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        
-        .stat-card {
-            background: white;
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-        }
-        
-        .stat-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        
-        .stat-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 1.2rem;
         }
         
-        .stat-title {
-            font-size: 1rem;
-            font-weight: 600;
+        .assistant-quick-actions {
+            grid-template-columns: 1fr;
         }
-        
-        .stat-value {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin: 5px 0;
-        }
-        
-        .stat-subtitle {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
+    }
+</style>
+{% endblock %}
 
-        /* Chatbot */
-        .chatbot-section {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-        }
-        
-        .chatbot-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        
-        .chatbot-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--accent-purple), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-        }
-        
-        .chatbot-info h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-        
-        .chatbot-info p {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-        
-        .chatbot-status {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.8rem;
-            color: var(--accent-green);
-        }
-        
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent-green);
-        }
-        
-        .chatbot-messages {
-            height: 200px;
-            overflow-y: auto;
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            background: #f9f9f9;
-        }
-        
-        .message {
-            margin-bottom: 12px;
-            display: flex;
-        }
-        
-        .message.bot {
-            justify-content: flex-start;
-        }
-        
-        .message.user {
-            justify-content: flex-end;
-        }
-        
-        .message-content {
-            max-width: 80%;
-            padding: 10px 15px;
-            border-radius: 18px;
-            font-size: 0.9rem;
-        }
-        
-        .message.bot .message-content {
-            background: white;
-            border: 1px solid var(--border-light);
-            border-bottom-left-radius: 5px;
-        }
-        
-        .message.user .message-content {
-            background: var(--primary);
-            color: white;
-            border-bottom-right-radius: 5px;
-        }
-        
-        .chatbot-input {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .chatbot-input input {
-            flex: 1;
-            padding: 12px 15px;
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.95rem;
-        }
-        
-        .chatbot-input input:focus {
-            border-color: var(--primary);
-            outline: none;
-        }
-        
-        .btn-send {
-            background: var(--primary);
-            color: white;
-            border: none;
-            width: 45px;
-            height: 45px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-send:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-        }
-        
-        .doctor-connect {
-            margin-top: 15px;
-            text-align: center;
-        }
-        
-        .btn-doctor {
-            background: var(--accent-green);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-doctor:hover {
-            background: #3d8b40;
-            transform: translateY(-2px);
-        }
-
-        /* Colors */
-        .pink { background: #FF9A9E; } 
-        .green { background: #A8E6CF; } 
-        .blue { background: #89C2D9; }
-        .purple { background: #CDB4DB; } 
-        .teal { background: #48CAE4; } 
-        .orange { background: #FFB4A2; }
-        .indigo { background: #9FA8DA; }
-        .amber { background: #FFD54F; color: #333; }
-
-        /* Bottom Nav */
-        .bottom-navigation { 
-            position: fixed; 
-            bottom: 0; 
-            left: 0; 
-            width: 100%; 
-            background: white; 
-            display: flex; 
-            justify-content: space-around; 
-            padding: 12px 10px; 
-            border-top: 1px solid #eee; 
-            z-index: 99; 
-        }
-        
-        .nav-item { 
-            text-decoration: none; 
-            color: #A0AEC0; 
-            font-size: 0.75rem; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            gap: 5px; 
-            transition: all 0.3s ease;
-        }
-        
-        .nav-item.active { 
-            color: var(--primary); 
-        }
-        
-        .nav-item i { 
-            font-size: 1.3rem; 
-        }
-
-        .bottom-spacing {
-            height: 20px;
-        }
-    </style>
-</head>
-<body>
-    <div class="dashboard-container">
-        <header class="app-header">
-            <div class="logo-container">
-                <img src="../image/logo.png" alt="m❤️m Logo" class="logo-img" onerror="this.onerror=null; this.style.display='none'; document.querySelector('.logo-text').style.display='block';">
-                <div class="logo-text" style="display: none;">m❤️m</div>
+{% block content %}
+<div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header-card">
+        <div class="profile-main-info">
+            <div class="profile-avatar-large">
+                <i class="fa-solid fa-user-circle"></i>
             </div>
-            
-            <div class="header-right">
-                <button id="lang-toggle" class="btn-icon" onclick="toggleLanguage()" title="Toggle Language">
-                    <i class="fa-solid fa-globe"></i>
-                </button>
-                <div class="profile-dropdown">
-                    <div class="profile-avatar">
-                        <i class="fa-solid fa-user"></i>
+            <div class="profile-info">
+                <h1 class="profile-name" data-en="Sultana" data-bn="সুলতানা">Sultana</h1>
+                <p class="profile-tagline" data-en="Expecting mother | 24 weeks | First pregnancy" data-bn="গর্ভবতী মা | ২৪ সপ্তাহ | প্রথম সন্তান">
+                    Expecting mother | 24 weeks | First pregnancy
+                </p>
+                
+                <div class="profile-details-grid">
+                    <div class="profile-detail">
+                        <i class="fa-solid fa-calendar-alt"></i>
+                        <span data-en="Due Date: June 15, 2024" data-bn="প্রসবের তারিখ: ১৫ জুন, ২০২৪">Due Date: June 15, 2024</span>
                     </div>
-                    <div class="dropdown-menu">
-                        <a href="/profile" class="dropdown-item">
-                            <i class="fa-solid fa-user-circle"></i>
-                            My Profile
-                        </a>
-                        <a href="/health-records" class="dropdown-item">
-                            <i class="fa-solid fa-file-medical"></i>
-                            Health Records
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="/logout" class="dropdown-item text-danger">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            Logout
-                        </a>
+                    <div class="profile-detail">
+                        <i class="fa-solid fa-cake-candles"></i>
+                        <span data-en="Age: 28 years" data-bn="বয়স: ২৮ বছর">Age: 28 years</span>
+                    </div>
+                    <div class="profile-detail">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span data-en="Dhaka, Bangladesh" data-bn="ঢাকা, বাংলাদেশ">Dhaka, Bangladesh</span>
+                    </div>
+                    <div class="profile-detail">
+                        <i class="fa-solid fa-heart"></i>
+                        <span data-en="Blood Type: O+" data-bn="রক্তের গ্রুপ: ও পজিটিভ">Blood Type: O+</span>
                     </div>
                 </div>
             </div>
-        </header>
-
-        <main class="app-main">
-            <!-- Profile Header -->
-            <section class="profile-header">
-                <div class="profile-avatar-large">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-                <div class="profile-info">
-                    <h1 class="profile-name">Sultana</h1>
-                    <div class="profile-details">
-                        <div class="profile-detail">
-                            <i class="fa-solid fa-baby"></i>
-                            <span>24 Weeks Pregnant</span>
-                        </div>
-                        <div class="profile-detail">
-                            <i class="fa-solid fa-cake-candles"></i>
-                            <span>28 Years Old</span>
-                        </div>
-                        <div class="profile-detail">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <span>Dhaka, Bangladesh</span>
-                        </div>
-                    </div>
-                </div>
-                <button class="edit-profile-btn">
-                    <i class="fa-solid fa-pen"></i>
-                    Edit Profile
-                </button>
-            </section>
-
-            <!-- Quick Check-in -->
-            <section class="checkin-section">
-                <h2 class="section-title">How are you feeling today?</h2>
-                <p class="checkin-question">Select your current mood:</p>
-                
-                <div class="mood-selector">
-                    <div class="mood-option" data-mood="excited">
-                        <div class="mood-icon">😊</div>
-                        <div class="mood-label">Great</div>
-                    </div>
-                    <div class="mood-option" data-mood="happy">
-                        <div class="mood-icon">😄</div>
-                        <div class="mood-label">Good</div>
-                    </div>
-                    <div class="mood-option" data-mood="neutral">
-                        <div class="mood-icon">😐</div>
-                        <div class="mood-label">Okay</div>
-                    </div>
-                    <div class="mood-option" data-mood="tired">
-                        <div class="mood-icon">😴</div>
-                        <div class="mood-label">Tired</div>
-                    </div>
-                    <div class="mood-option" data-mood="anxious">
-                        <div class="mood-icon">😰</div>
-                        <div class="mood-label">Anxious</div>
-                    </div>
-                </div>
-                
-                <p class="checkin-question">Any special moments to share today?</p>
-                <textarea class="moment-input" placeholder="Today my baby kicked for the first time! It felt like tiny butterflies..."></textarea>
-                
-                <button class="btn-checkin" id="saveCheckin">
-                    <i class="fa-solid fa-check"></i>
-                    Save My Check-in
-                </button>
-            </section>
-
-            <!-- Pregnancy Progress -->
-            <section class="progress-section">
-                <div class="progress-header">
-                    <h2 class="progress-title">Pregnancy Progress</h2>
-                    <div class="progress-percentage">65%</div>
-                </div>
-                <div class="progress-bar-container">
-                    <div class="progress-bar" id="pregnancyProgress"></div>
-                </div>
-                <div class="trimester-info">
-                    <div class="trimester completed">
-                        <div class="trimester-icon">1️⃣</div>
-                        <div>First Trimester</div>
-                    </div>
-                    <div class="trimester active">
-                        <div class="trimester-icon">2️⃣</div>
-                        <div>Second Trimester</div>
-                    </div>
-                    <div class="trimester">
-                        <div class="trimester-icon">3️⃣</div>
-                        <div>Third Trimester</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Health Stats -->
-            <section class="stats-section">
-                <h2 class="section-title">Health Overview</h2>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon pink">
-                                <i class="fa-solid fa-weight-scale"></i>
-                            </div>
-                            <div class="stat-title">Weight</div>
-                        </div>
-                        <div class="stat-value">68.5 kg</div>
-                        <div class="stat-subtitle">+6.5 kg from pre-pregnancy</div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon blue">
-                                <i class="fa-solid fa-heart-pulse"></i>
-                            </div>
-                            <div class="stat-title">Blood Pressure</div>
-                        </div>
-                        <div class="stat-value">118/76</div>
-                        <div class="stat-subtitle">Normal range</div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon green">
-                                <i class="fa-solid fa-baby"></i>
-                            </div>
-                            <div class="stat-title">Baby Movements</div>
-                        </div>
-                        <div class="stat-value">12/day</div>
-                        <div class="stat-subtitle">Active & healthy</div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <div class="stat-icon purple">
-                                <i class="fa-solid fa-wine-glass"></i>
-                            </div>
-                            <div class="stat-title">Water Intake</div>
-                        </div>
-                        <div class="stat-value">2.1 L</div>
-                        <div class="stat-subtitle">Goal: 3.0 L</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Chatbot -->
-            <section class="chatbot-section">
-                <div class="chatbot-header">
-                    <div class="chatbot-avatar">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <div class="chatbot-info">
-                        <h3>Mom Assistant</h3>
-                        <p>Your pregnancy companion</p>
-                        <div class="chatbot-status">
-                            <div class="status-dot"></div>
-                            <span>Online</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="chatbot-messages" id="chatMessages">
-                    <div class="message bot">
-                        <div class="message-content">
-                            Hello Sultana! How can I help you today? I can answer pregnancy questions, track symptoms, or connect you with a doctor.
-                        </div>
-                    </div>
-                    <div class="message user">
-                        <div class="message-content">
-                            Is it normal to feel back pain at 24 weeks?
-                        </div>
-                    </div>
-                    <div class="message bot">
-                        <div class="message-content">
-                            Yes, back pain is common during pregnancy as your baby grows. Try gentle stretches, warm compresses, and maintain good posture. Would you like specific exercises?
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="chatbot-input">
-                    <input type="text" id="chatInput" placeholder="Type your message here...">
-                    <button class="btn-send" id="sendMessage">
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </div>
-                
-                <div class="doctor-connect">
-                    <button class="btn-doctor" onclick="connectToDoctor()">
-                        <i class="fa-solid fa-user-md"></i>
-                        Talk to a Real Doctor
-                    </button>
-                </div>
-            </section>
-
-            <div class="bottom-spacing"></div>
-        </main>
-
-        <nav class="bottom-navigation">
-            <a href="/dashboard" class="nav-item">
-                <i class="fa-solid fa-house"></i>
-                <span>Home</span>
-            </a>
-            <a href="/health-records" class="nav-item">
-                <i class="fa-solid fa-file-medical"></i>
-                <span>Records</span>
-            </a>
-            <a href="/tele-midwife" class="nav-item">
-                <i class="fa-solid fa-comment-medical"></i>
-                <span>Chat</span>
-            </a>
-            <a href="/postpartum-health" class="nav-item">
-                <i class="fa-solid fa-person-breastfeeding"></i>
-                <span>Recovery</span>
-            </a>
-            <a href="/profile" class="nav-item active">
-                <i class="fa-solid fa-user"></i>
-                <span>Profile</span>
-            </a>
-        </nav>
+        </div>
+        
+        <div class="profile-actions">
+            <button class="btn-profile-action btn-edit" onclick="editProfile()">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span data-en="Edit Profile" data-bn="প্রোফাইল সম্পাদনা">Edit Profile</span>
+            </button>
+            <button class="btn-profile-action btn-share" onclick="shareProfile()">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span data-en="Share Updates" data-bn="হালনাগাদ শেয়ার করুন">Share Updates</span>
+            </button>
+        </div>
     </div>
 
-    <script>
-        // Navigation function
-        function navTo(endpoint) {
-            window.location.href = '/' + endpoint;
-        }
-
-        // Language toggle
-        function toggleLanguage() {
-            const btn = document.getElementById('lang-toggle');
-            const isEN = btn.innerHTML.includes('globe');
-            alert("Language toggle would switch between English and Bengali");
-        }
-
-        // Connect to doctor
-        function connectToDoctor() {
-            alert("Connecting you to an available doctor...\n\nDr. Rahman will be with you shortly.");
-        }
-
-        // Initialize page functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            // Animate progress bar
-            setTimeout(() => {
-                document.getElementById('pregnancyProgress').style.width = '65%';
-            }, 500);
+    <!-- Health Stats -->
+    <div class="stats-section">
+        <h2 class="section-title">
+            <i class="fa-solid fa-chart-line"></i>
+            <span data-en="Health Overview" data-bn="স্বাস্থ্যের সারসংক্ষেপ">Health Overview</span>
+        </h2>
+        
+        <div class="stats-grid">
+            <div class="stat-card health">
+                <div class="stat-header">
+                    <div class="stat-icon health">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="stat-trend trend-positive">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span data-en="Stable" data-bn="স্থিতিশীল">Stable</span>
+                    </div>
+                </div>
+                <div class="stat-value">118/76</div>
+                <div class="stat-label" data-en="Blood Pressure" data-bn="রক্তচাপ">Blood Pressure</div>
+                <div class="stat-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill health" style="width: 85%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span data-en="Normal" data-bn="স্বাভাবিক">Normal</span>
+                        <span>85%</span>
+                    </div>
+                </div>
+            </div>
             
-            // Mood selection
-            const moodOptions = document.querySelectorAll('.mood-option');
-            moodOptions.forEach(option => {
-                option.addEventListener('click', function() {
-                    moodOptions.forEach(opt => opt.classList.remove('selected'));
-                    this.classList.add('selected');
-                });
+            <div class="stat-card baby">
+                <div class="stat-header">
+                    <div class="stat-icon baby">
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                    <div class="stat-trend trend-positive">
+                        <i class="fa-solid fa-check"></i>
+                        <span data-en="Active" data-bn="সক্রিয়">Active</span>
+                    </div>
+                </div>
+                <div class="stat-value">12/day</div>
+                <div class="stat-label" data-en="Baby Movements" data-bn="শিশুর নড়াচড়া">Baby Movements</div>
+                <div class="stat-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill baby" style="width: 90%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span data-en="Healthy" data-bn="সুস্থ">Healthy</span>
+                        <span>90%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card nutrition">
+                <div class="stat-header">
+                    <div class="stat-icon nutrition">
+                        <i class="fa-solid fa-apple-alt"></i>
+                    </div>
+                    <div class="stat-trend trend-neutral">
+                        <i class="fa-solid fa-minus"></i>
+                        <span data-en="Need more" data-bn="আরও প্রয়োজন">Need more</span>
+                    </div>
+                </div>
+                <div class="stat-value">2.1L</div>
+                <div class="stat-label" data-en="Water Intake" data-bn="পানি পান">Water Intake</div>
+                <div class="stat-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill nutrition" style="width: 70%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span data-en="Goal: 3.0L" data-bn="লক্ষ্য: ৩.০ লিটার">Goal: 3.0L</span>
+                        <span>70%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card activity">
+                <div class="stat-header">
+                    <div class="stat-icon activity">
+                        <i class="fa-solid fa-person-walking"></i>
+                    </div>
+                    <div class="stat-trend trend-positive">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span data-en="Good" data-bn="ভাল">Good</span>
+                    </div>
+                </div>
+                <div class="stat-value">45 min</div>
+                <div class="stat-label" data-en="Daily Activity" data-bn="দৈনিক কার্যকলাপ">Daily Activity</div>
+                <div class="stat-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill activity" style="width: 75%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span data-en="Target: 60 min" data-bn="লক্ষ্য: ৬০ মিনিট">Target: 60 min</span>
+                        <span>75%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pregnancy Progress -->
+    <div class="progress-section">
+        <div class="progress-header">
+            <h2 class="section-title">
+                <i class="fa-solid fa-baby-carriage"></i>
+                <span data-en="Pregnancy Journey" data-bn="গর্ভাবস্থার যাত্রা">Pregnancy Journey</span>
+            </h2>
+            <div class="progress-percentage">65%</div>
+        </div>
+        
+        <div class="progress-visual">
+            <div class="progress-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="circle-progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="99"></circle>
+                </svg>
+                <div class="circle-text">
+                    <div class="circle-percentage">65%</div>
+                    <div class="circle-label" data-en="Complete" data-bn="সম্পূর্ণ">Complete</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="trimester-info">
+            <div class="trimester completed">
+                <div class="trimester-icon">🤰</div>
+                <div class="trimester-title" data-en="First Trimester" data-bn="প্রথম ট্রাইমেস্টার">First Trimester</div>
+                <div class="trimester-dates">Weeks 1-12</div>
+                <div class="trimester-status" data-en="Completed" data-bn="সম্পন্ন">Completed</div>
+            </div>
+            
+            <div class="trimester active">
+                <div class="trimester-icon">👶</div>
+                <div class="trimester-title" data-en="Second Trimester" data-bn="দ্বিতীয় ট্রাইমেস্টার">Second Trimester</div>
+                <div class="trimester-dates">Weeks 13-24</div>
+                <div class="trimester-status" data-en="Current" data-bn="বর্তমান">Current</div>
+            </div>
+            
+            <div class="trimester">
+                <div class="trimester-icon">🎉</div>
+                <div class="trimester-title" data-en="Third Trimester" data-bn="তৃতীয় ট্রাইমেস্টার">Third Trimester</div>
+                <div class="trimester-dates">Weeks 25-40</div>
+                <div class="trimester-status" data-en="Upcoming" data-bn="আসন্ন">Upcoming</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Check-in -->
+    <div class="checkin-section">
+        <div class="checkin-header">
+            <h2 class="section-title">
+                <i class="fa-solid fa-sun"></i>
+                <span data-en="Daily Check-in" data-bn="দৈনিক চেক-ইন">Daily Check-in</span>
+            </h2>
+            <div class="checkin-date" id="currentDate"></div>
+        </div>
+        
+        <div class="mood-section">
+            <p class="mood-question" data-en="How are you feeling today?" data-bn="আপনি আজ কেমন অনুভব করছেন?">How are you feeling today?</p>
+            
+            <div class="mood-grid" id="moodSelector">
+                <div class="mood-card" data-mood="excited">
+                    <div class="mood-emoji">😊</div>
+                    <div class="mood-label" data-en="Great" data-bn="অসাধারণ">Great</div>
+                    <div class="mood-description" data-en="Energetic & happy" data-bn="শক্তিশালী ও খুশি">Energetic & happy</div>
+                </div>
+                
+                <div class="mood-card" data-mood="good">
+                    <div class="mood-emoji">🙂</div>
+                    <div class="mood-label" data-en="Good" data-bn="ভাল">Good</div>
+                    <div class="mood-description" data-en="Feeling positive" data-bn="ইতিবাচক অনুভূতি">Feeling positive</div>
+                </div>
+                
+                <div class="mood-card" data-mood="okay">
+                    <div class="mood-emoji">😐</div>
+                    <div class="mood-label" data-en="Okay" data-bn="ঠিক আছে">Okay</div>
+                    <div class="mood-description" data-en="Neutral day" data-bn="নিরপেক্ষ দিন">Neutral day</div>
+                </div>
+                
+                <div class="mood-card" data-mood="tired">
+                    <div class="mood-emoji">😴</div>
+                    <div class="mood-label" data-en="Tired" data-bn="ক্লান্ত">Tired</div>
+                    <div class="mood-description" data-en="Need rest" data-bn="বিশ্রাম প্রয়োজন">Need rest</div>
+                </div>
+                
+                <div class="mood-card" data-mood="anxious">
+                    <div class="mood-emoji">😰</div>
+                    <div class="mood-label" data-en="Anxious" data-bn="উদ্বিগ্ন">Anxious</div>
+                    <div class="mood-description" data-en="Worried or stressed" data-bn="চিন্তিত বা চাপে">Worried or stressed</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="journal-section">
+            <p class="mood-question" data-en="Any special moments or concerns today?" data-bn="আজ কোনো বিশেষ মুহূর্ত বা উদ্বেগ আছে কি?">Any special moments or concerns today?</p>
+            <textarea id="dailyJournal" placeholder="Share your thoughts, feelings, or special moments..." data-en-placeholder="Share your thoughts, feelings, or special moments..." data-bn-placeholder="আপনার চিন্তাভাবনা, অনুভূতি বা বিশেষ মুহূর্তগুলি শেয়ার করুন..."></textarea>
+            
+            <button class="btn-checkin" id="saveCheckin">
+                <i class="fa-solid fa-check-circle"></i>
+                <span data-en="Save My Check-in" data-bn="আমার চেক-ইন সংরক্ষণ করুন">Save My Check-in</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="assistant-section">
+        <div class="assistant-header">
+            <div class="assistant-avatar">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="assistant-info">
+                <h3 data-en="Mom Assistant" data-bn="মা সহকারী">Mom Assistant</h3>
+                <div class="assistant-status">
+                    <div class="status-dot"></div>
+                    <span data-en="Ready to help" data-bn="সাহায্য করতে প্রস্তুত">Ready to help</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="assistant-quick-actions">
+            <button class="quick-action" onclick="askAbout('symptoms')">
+                <i class="fa-solid fa-stethoscope"></i>
+                <span data-en="Symptoms Check" data-bn="লক্ষণ পরীক্ষা">Symptoms Check</span>
+            </button>
+            
+            <button class="quick-action" onclick="askAbout('nutrition')">
+                <i class="fa-solid fa-apple-alt"></i>
+                <span data-en="Nutrition Tips" data-bn="পুষ্টি পরামর্শ">Nutrition Tips</span>
+            </button>
+            
+            <button class="quick-action" onclick="askAbout('exercises')">
+                <i class="fa-solid fa-person-walking"></i>
+                <span data-en="Safe Exercises" data-bn="নিরাপদ ব্যায়াম">Safe Exercises</span>
+            </button>
+            
+            <button class="quick-action" onclick="askAbout('baby')">
+                <i class="fa-solid fa-baby"></i>
+                <span data-en="Baby Development" data-bn="শিশুর বিকাশ">Baby Development</span>
+            </button>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-content">
+                        <span data-en="Hello Sultana! How can I help you today? I can answer pregnancy questions, track symptoms, or connect you with a doctor." data-bn="হ্যালো সুলতানা! আমি আজ আপনাকে কিভাবে সাহায্য করতে পারি? আমি গর্ভাবস্থার প্রশ্নের উত্তর দিতে পারি, লক্ষণ ট্র্যাক করতে পারি বা আপনাকে ডাক্তারের সাথে সংযোগ করতে পারি।">
+                            Hello Sultana! How can I help you today? I can answer pregnancy questions, track symptoms, or connect you with a doctor.
+                        </span>
+                    </div>
+                </div>
+                <div class="message user">
+                    <div class="message-content">
+                        <span data-en="Is it normal to feel back pain at 24 weeks?" data-bn="২৪ সপ্তাহে পিঠে ব্যথা অনুভব করা কি স্বাভাবিক?">
+                            Is it normal to feel back pain at 24 weeks?
+                        </span>
+                    </div>
+                </div>
+                <div class="message bot">
+                    <div class="message-content">
+                        <span data-en="Yes, back pain is common during pregnancy as your baby grows. Try gentle stretches, warm compresses, and maintain good posture. Would you like specific exercises?" data-bn="হ্যাঁ, আপনার শিশু বড় হওয়ার সাথে সাথে গর্ভাবস্থায় পিঠে ব্যথা সাধারণ। মৃদু স্ট্রেচিং, গরম কম্প্রেস চেষ্টা করুন এবং ভাল অঙ্গবিন্যাস বজায় রাখুন। আপনি কি নির্দিষ্ট ব্যায়াম চান?">
+                            Yes, back pain is common during pregnancy as your baby grows. Try gentle stretches, warm compresses, and maintain good posture. Would you like specific exercises?
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here..." data-en-placeholder="Type your message here..." data-bn-placeholder="এখানে আপনার বার্তা টাইপ করুন...">
+                <button class="btn-send" id="sendMessage">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="doctor-connect">
+            <button class="btn-doctor" onclick="connectToDoctor()">
+                <i class="fa-solid fa-user-md"></i>
+                <span data-en="Connect with Real Doctor" data-bn="প্রকৃত ডাক্তারের সাথে সংযোগ করুন">Connect with Real Doctor</span>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize page functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set current date
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const currentLang = localStorage.getItem('mom-care-lang') || 'en';
+        
+        let dateText;
+        if (currentLang === 'bn') {
+            // Bengali date formatting
+            const days = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            dateText = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+        } else {
+            dateText = now.toLocaleDateString('en-US', options);
+        }
+        
+        document.getElementById('currentDate').textContent = dateText;
+        
+        // Animate progress circles
+        setTimeout(() => {
+            const progressCircles = document.querySelectorAll('.circle-progress');
+            progressCircles.forEach(circle => {
+                circle.style.strokeDashoffset = '99';
             });
             
-            // Save check-in
-            document.getElementById('saveCheckin').addEventListener('click', function() {
-                const selectedMood = document.querySelector('.mood-option.selected');
-                const momentText = document.querySelector('.moment-input').value;
-                
-                if (!selectedMood) {
-                    alert("Please select how you're feeling today.");
-                    return;
-                }
-                
-                const mood = selectedMood.getAttribute('data-mood');
-                const moodLabel = selectedMood.querySelector('.mood-label').textContent;
-                
-                let message = `Your check-in has been saved!\n\nMood: ${moodLabel}`;
-                if (momentText) {
-                    message += `\nSpecial Moment: ${momentText}`;
-                }
-                
-                alert(message);
-                
-                // Reset form
-                moodOptions.forEach(opt => opt.classList.remove('selected'));
-                document.querySelector('.moment-input').value = '';
-            });
-            
-            // Chatbot functionality
-            const chatMessages = document.getElementById('chatMessages');
-            const chatInput = document.getElementById('chatInput');
-            const sendButton = document.getElementById('sendMessage');
-            
-            // Auto-scroll to bottom of chat
-            function scrollToBottom() {
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }
-            
-            // Add message to chat
-            function addMessage(text, isUser) {
-                const messageDiv = document.createElement('div');
-                messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
-                
-                const contentDiv = document.createElement('div');
-                contentDiv.className = 'message-content';
-                contentDiv.textContent = text;
-                
-                messageDiv.appendChild(contentDiv);
-                chatMessages.appendChild(messageDiv);
-                
-                scrollToBottom();
-            }
-            
-            // Send message
-            function sendMessage() {
-                const text = chatInput.value.trim();
-                if (!text) return;
-                
-                addMessage(text, true);
-                chatInput.value = '';
-                
-                // Simulate bot response
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
                 setTimeout(() => {
-                    let response = "I'm here to help with your pregnancy journey!";
-                    
-                    if (text.toLowerCase().includes('pain') || text.toLowerCase().includes('hurt')) {
-                        response = "I'm sorry you're experiencing discomfort. Can you describe the pain location and intensity? For emergencies, please contact your doctor immediately.";
-                    } else if (text.toLowerCase().includes('food') || text.toLowerCase().includes('eat')) {
-                        response = "Focus on nutrient-rich foods like leafy greens, lean proteins, and whole grains. Avoid raw seafood and unpasteurized dairy. Would you like specific meal ideas?";
-                    } else if (text.toLowerCase().includes('sleep') || text.toLowerCase().includes('tired')) {
-                        response = "Fatigue is common during pregnancy. Try sleeping on your left side with a pillow between your knees. Establishing a bedtime routine can also help.";
-                    } else if (text.toLowerCase().includes('exercise') || text.toLowerCase().includes('workout')) {
-                        response = "Gentle exercises like walking, swimming, and prenatal yoga are great. Aim for 30 minutes most days, but listen to your body and don't overexert.";
-                    } else if (text.toLowerCase().includes('doctor') || text.toLowerCase().includes('appointment')) {
-                        response = "I can help you schedule an appointment. Would you like to connect with Dr. Rahman?";
-                    }
-                    
-                    addMessage(response, false);
-                }, 1000);
+                    bar.style.width = width;
+                }, 300);
+            });
+        }, 500);
+        
+        // Mood selection
+        const moodCards = document.querySelectorAll('.mood-card');
+        moodCards.forEach(card => {
+            card.addEventListener('click', function() {
+                moodCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // Save check-in
+        document.getElementById('saveCheckin').addEventListener('click', function() {
+            const selectedMood = document.querySelector('.mood-card.selected');
+            const journalText = document.getElementById('dailyJournal').value.trim();
+            
+            if (!selectedMood) {
+                showNotification(
+                    currentLang === 'en' 
+                        ? 'Please select how you\'re feeling today.' 
+                        : 'আপনি আজ কেমন অনুভব করছেন তা নির্বাচন করুন।',
+                    'warning'
+                );
+                return;
             }
             
-            // Send message on button click
-            sendButton.addEventListener('click', sendMessage);
+            const mood = selectedMood.getAttribute('data-mood');
+            const moodLabel = selectedMood.querySelector('.mood-label').textContent;
             
-            // Send message on Enter key
-            chatInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    sendMessage();
-                }
-            });
+            // Show success message
+            showNotification(
+                currentLang === 'en'
+                    ? 'Daily check-in saved successfully!'
+                    : 'দৈনিক চেক-ইন সফলভাবে সংরক্ষণ করা হয়েছে!',
+                'success'
+            );
             
-            // Initial scroll to bottom
-            scrollToBottom();
+            // Reset form
+            moodCards.forEach(card => card.classList.remove('selected'));
+            document.getElementById('dailyJournal').value = '';
         });
-    </script>
-</body>
-</html>
+        
+        // Chatbot functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendButton = document.getElementById('sendMessage');
+        
+        // Auto-scroll to bottom of chat
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Add message to chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            // Handle multi-language text
+            const currentLang = localStorage.getItem('mom-care-lang') || 'en';
+            const span = document.createElement('span');
+            if (currentLang === 'en') {
+                span.setAttribute('data-en', text);
+                span.setAttribute('data-bn', text); // In real app, you would have translations
+            } else {
+                span.setAttribute('data-en', text);
+                span.setAttribute('data-bn', text); // In real app, you would have translations
+            }
+            span.textContent = text;
+            
+            contentDiv.appendChild(span);
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            
+            // Update language attributes for new messages
+            updateLanguage();
+            
+            scrollToBottom();
+        }
+        
+        // Send message
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            
+            addMessage(text, true);
+            chatInput.value = '';
+            
+            // Simulate bot response
+            setTimeout(() => {
+                const currentLang = localStorage.getItem('mom-care-lang') || 'en';
+                let response = currentLang === 'en'
+                    ? "I'm here to help with your pregnancy journey!"
+                    : "আমি আপনার গর্ভাবস্থার যাত্রায় সাহায্য করতে এখানে আছি!";
+                
+                const textLower = text.toLowerCase();
+                
+                if (textLower.includes('pain') || textLower.includes('hurt')) {
+                    response = currentLang === 'en'
+                        ? "I'm sorry you're experiencing discomfort. Can you describe the pain location and intensity? For emergencies, please contact your doctor immediately."
+                        : "আমি দুঃখিত যে আপনি অস্বস্তি অনুভব করছেন। আপনি কি ব্যথার অবস্থান এবং তীব্রতা বর্ণনা করতে পারেন? জরুরী অবস্থার জন্য, অনুগ্রহ করে অবিলম্বে আপনার ডাক্তারের সাথে যোগাযোগ করুন।";
+                } else if (textLower.includes('food') || textLower.includes('eat')) {
+                    response = currentLang === 'en'
+                        ? "Focus on nutrient-rich foods like leafy greens, lean proteins, and whole grains. Avoid raw seafood and unpasteurized dairy. Would you like specific meal ideas?"
+                        : "পালং শাক, লীন প্রোটিন এবং সম্পূর্ণ শস্যের মতো পুষ্টি সমৃদ্ধ খাবারের উপর ফোকাস করুন। কাঁচা সীফুড এবং অপরিশোধিত দুগ্ধজাত দ্রব্য এড়িয়ে চলুন। আপনি কি নির্দিষ্ট খাবারের ধারণা চান?";
+                } else if (textLower.includes('sleep') || textLower.includes('tired')) {
+                    response = currentLang === 'en'
+                        ? "Fatigue is common during pregnancy. Try sleeping on your left side with a pillow between your knees. Establishing a bedtime routine can also help."
+                        : "গর্ভাবস্থায় ক্লান্তি সাধারণ। আপনার হাঁটুর মধ্যে একটি বালিশ দিয়ে বাম দিকে ঘুমানোর চেষ্টা করুন। একটি ঘুমানোর রুটিন প্রতিষ্ঠা করাও সাহায্য করতে পারে।";
+                } else if (textLower.includes('exercise') || textLower.includes('workout')) {
+                    response = currentLang === 'en'
+                        ? "Gentle exercises like walking, swimming, and prenatal yoga are great. Aim for 30 minutes most days, but listen to your body and don't overexert."
+                        : "হাঁটা, সাঁতার এবং প্রিনেটাল যোগব্যায়ামের মতো মৃদু ব্যায়ামগুলি দুর্দান্ত। বেশিরভাগ দিন 30 মিনিটের লক্ষ্য রাখুন, তবে আপনার শরীরের কথা শুনুন এবং অতিরিক্ত পরিশ্রম করবেন না।";
+                } else if (textLower.includes('doctor') || textLower.includes('appointment')) {
+                    response = currentLang === 'en'
+                        ? "I can help you schedule an appointment. Would you like to connect with Dr. Rahman?"
+                        : "আমি আপনাকে একটি অ্যাপয়েন্টমেন্ট নির্ধারণ করতে সাহায্য করতে পারি। আপনি কি ডাঃ রহমানের সাথে সংযোগ করতে চান?";
+                }
+                
+                addMessage(response, false);
+            }, 1000);
+        }
+        
+        // Send message on button click
+        sendButton.addEventListener('click', sendMessage);
+        
+        // Send message on Enter key
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Initial scroll to bottom
+        scrollToBottom();
+    });
+    
+    // Profile actions
+    function editProfile() {
+        showNotification(
+            localStorage.getItem('mom-care-lang') === 'bn'
+                ? 'প্রোফাইল সম্পাদনা পৃষ্ঠা খোলা হচ্ছে...'
+                : 'Opening edit profile page...',
+            'info'
+        );
+        setTimeout(() => {
+            // In real app, this would navigate to edit profile page
+            // window.location.href = '/profile/edit';
+        }, 500);
+    }
+    
+    function shareProfile() {
+        showNotification(
+            localStorage.getItem('mom-care-lang') === 'bn'
+                ? 'আপনার গর্ভাবস্থার আপডেট শেয়ার করুন...'
+                : 'Share your pregnancy updates...',
+            'info'
+        );
+        // In real app, this would open sharing options
+    }
+    
+    function askAbout(topic) {
+        const currentLang = localStorage.getItem('mom-care-lang') || 'en';
+        let question = '';
+        
+        switch(topic) {
+            case 'symptoms':
+                question = currentLang === 'en'
+                    ? "What symptoms are you experiencing?"
+                    : "আপনি কি লক্ষণগুলি অনুভব করছেন?";
+                break;
+            case 'nutrition':
+                question = currentLang === 'en'
+                    ? "What are the best foods for my current trimester?"
+                    : "আমার বর্তমান ট্রাইমেস্টারের জন্য সেরা খাবারগুলি কি?";
+                break;
+            case 'exercises':
+                question = currentLang === 'en'
+                    ? "What are safe exercises for 24 weeks pregnant?"
+                    : "২৪ সপ্তাহের গর্ভবতীর জন্য নিরাপদ ব্যায়ামগুলি কি?";
+                break;
+            case 'baby':
+                question = currentLang === 'en'
+                    ? "What is my baby's development stage at 24 weeks?"
+                    : "২৪ সপ্তাহে আমার শিশুর বিকাশের পর্যায় কি?";
+                break;
+        }
+        
+        const chatInput = document.getElementById('chatInput');
+        chatInput.value = question;
+        chatInput.focus();
+    }
+    
+    function connectToDoctor() {
+        const currentLang = localStorage.getItem('mom-care-lang') || 'en';
+        const message = currentLang === 'en'
+            ? "Connecting you to an available doctor...\n\nDr. Rahman will be with you shortly."
+            : "আপনাকে একটি উপলব্ধ ডাক্তারের সাথে সংযুক্ত করা হচ্ছে...\n\nডাঃ রহমান শীঘ্রই আপনার সাথে যোগাযোগ করবেন।";
+        
+        showNotification(message, 'info');
+        
+        // In real app, this would initiate a video call or chat
+        setTimeout(() => {
+            // window.location.href = '/tele-midwife';
+        }, 2000);
+    }
+    
+    // Helper function to show notifications
+    function showNotification(message, type) {
+        // Remove any existing notifications
+        const existingNotif = document.querySelector('.custom-notification');
+        if (existingNotif) {
+            existingNotif.remove();
+        }
+        
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `custom-notification ${type}`;
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${type === 'success' ? '#4CAF50' : type === 'warning' ? '#FFB74D' : '#2196F3'};
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+            font-weight: 500;
+            max-width: 350px;
+            text-align: left;
+            direction: ltr;
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Remove after animation
+        setTimeout(() => {
+            if (notification.parentElement) {
+                notification.remove();
+            }
+            style.remove();
+        }, 3000);
+    }
+</script>
+{% endblock %}
